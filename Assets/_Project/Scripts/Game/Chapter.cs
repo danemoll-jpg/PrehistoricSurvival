@@ -29,7 +29,7 @@ namespace Prehistoric
         {
             P.leg = Has(Trait.Legs) ? 1.17f : 1; P.breath = Has(Trait.Breath) ? .55f : 1; P.quiet = Has(Trait.Feet) ? .62f : 1; P.grip = Has(Trait.Grip); Daylight.I.nightEyes = Has(Trait.Eyes) ? 1 : 0; ShowYoung();
         }
-        void ShowYoung() { if (young == null) return; for (int i = 0; i < young.Length; i++) { bool on = i < D.young && !Epilogue; if (young[i].gameObject.activeSelf != on) young[i].gameObject.SetActive(on); if (nestLight) nestLight.enabled = D.young > 0 && !Epilogue; young[i].Size(.36f + .34f * Mathf.Clamp01(D.fed / (float)GrownAt)); } }
+        void ShowYoung() { if (young == null) return; for (int i = 0; i < young.Length; i++) { bool on = i < D.young && !Epilogue; if (young[i].gameObject.activeSelf != on) young[i].gameObject.SetActive(on); if (nestLight) nestLight.enabled = D.young > 0 && !Epilogue; young[i].Size(.52f + .28f * Mathf.Clamp01(D.fed / (float)GrownAt)); } }
 
         /// <summary>A new day: the family has eaten, the young have grown, the season moves on.</summary>
         void Morning(bool slept)
