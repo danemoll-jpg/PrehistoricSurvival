@@ -1,0 +1,93 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using UnityEngine;
+
+namespace Prehistoric
+{
+    // -psCheck <dir>: plays the game through the real controls from the animal's view, takes pictures, writes report.txt and quits. Does nothing otherwise.
+    public sealed class Check : MonoBehaviour
+    {
+        string dir; readonly StringBuilder rep = new StringBuilder(); int shot, bad; float worst; readonly List<float> ft = new List<float>(); Climber P; Survival S; int errors; float lost;
+        void Awake() { dir = GameArgs.Value("-psCheck"); if (dir == null) { enabled = false; return; } Directory.CreateDirectory(dir); Pad.Scripted = true; Application.logMessageReceived += (m, st, t) => { if (t == LogType.Error || t == LogType.Exception || t == LogType.Assert) { if (m.StartsWith("Failed to get first mouse")) return; /* only because the test desktop has no mouse */ errors++; if (errors < 9) rep.AppendLine("ERROR " + m + " " + (st.Length > 300 ? st.Substring(0, 300) : st)); } }; StartCoroutine(Go()); }
+        void Update() { if (dir == null) return; ft.Add(Time.unscaledDeltaTime); if (P && !P.Grounded) lost += Time.deltaTime; }
+        void Ok(string n, bool b, string x = "") { if (!b) bad++; rep.AppendLine((b ? "ok    " : "FAIL  ") + n + "  " + x); }
+        void Fps(string n) { if (ft.Count < 20) return; ft.Sort(); float sum = 0; foreach (var f in ft) sum += f; rep.AppendLine($"fps   {n}: {ft.Count / sum:0} average, {1 / ft[(int)(ft.Count * .99f)]:0} in the slowest 1%"); ft.Clear(); }
+        IEnumerator Pic(string n) { yield return new WaitForEndOfFrame(); var t = ScreenCapture.CaptureScreenshotAsTexture(); File.WriteAllBytes(Path.Combine(dir, $"{++shot:00}_{n}.jpg"), t.EncodeToJPG(90)); Destroy(t); yield return null; ft.Clear(); }
+        static void Stop() { Pad.SMove = Vector2.zero; Pad.SRun = false; Pad.SLook = Vector2.zero; }
+        // turn the head like a stick would, then walk; pitch is held level with the bark unless told
+        bool Steer(Vector3 to, float pitch = 8)
+        {
+            Vector3 f = P.Fwd, u = P.Up, d = Vector3.ProjectOnPlane(to - P.transform.position, u); if (d.sqrMagnitude < .01f) d = f; float a = Vector3.SignedAngle(Vector3.ProjectOnPlane(f, u), d, u); Pad.SLook = new Vector2(Mathf.Clamp(a * 7, -260, 260), Mathf.Clamp((P.Pitch - pitch) * 5, -120, 120)); return Mathf.Abs(a) < 40;
+        }
+        IEnumerator Walk(Vector3 to, bool run, float near, float time, bool pics = false)
+        { float t = 0, tp = 0; while (t < time && (P.transform.position - to).magnitude > near) { bool ok = Steer(to); Pad.SMove = ok ? Vector2.up : Vector2.zero; Pad.SRun = run && ok; t += Time.deltaTime; tp += Time.deltaTime; if (pics && tp > 1.3f) { tp = 0; yield return Pic("run"); } yield return null; } Stop(); reached = (P.transform.position - to).magnitude <= near; }
+        bool reached;
+        IEnumerator Look(Vector3 at, float s = .6f) { float t = 0; while (t < s) { Vector3 d = at - P.Eye; float pi = Mathf.Asin(Mathf.Clamp(Vector3.Dot(d.normalized, P.cam.transform.up * 0 + P.Up), -1, 1)) * -Mathf.Rad2Deg; Steer(at, pi); t += Time.deltaTime; yield return null; } Stop(); }
+        static Vector3 Top(Vector3 p, float up = 6) => Physics.Raycast(p + Vector3.up * up, Vector3.down, out var h, 30, ~(1 << 2), QueryTriggerInteraction.Ignore) ? h.point : p;
+        IEnumerator Take(int want, float time)
+        {   // the nearest food, through the real prompt and button
+            float t = 0; while (t < time && S.Mouth.Count < want) { Vector3 best = Vector3.zero; float bd = 1e9f; foreach (Transform c in transform) { if (!c.gameObject.activeSelf || c.name.StartsWith("Loop") || !c.GetComponentInChildren<MeshRenderer>() || W.InDen(c.position) || tried.Contains(c)) continue; float d = (c.position - P.transform.position).magnitude; if (Mathf.Abs(c.position.y - P.transform.position.y) > 12) d += 100; if (d < bd) { bd = d; best = c.position; last = c; } } if (bd > 60) yield break; int had = S.Mouth.Count; yield return Walk(best, false, 1.7f, 9); yield return Look(best, .5f); if (S.Prompt != null && had == 0) yield return Pic("food"); Pad.SUse = true; yield return null; yield return null; Pad.SUse = false; if (S.Mouth.Count == had) tried.Add(last); t += 5; }
+        }
+        Transform last; readonly HashSet<Transform> tried = new HashSet<Transform>(); WorldInfo W;
+        static readonly Vector3[] Limb = { new Vector3(.3f, 119, 8), new Vector3(.8f, 119, 18), new Vector3(3.5f, 120, 30), new Vector3(4, 120, 42), new Vector3(12, 120, 55), new Vector3(28, 121, 67), new Vector3(42, 120, 78) };
+
+        IEnumerator Go()
+        {
+            yield return null; P = Climber.I; S = Survival.I; W = WorldInfo.I; Daylight.I.running = false; Daylight.I.hour = 7.4f; rep.AppendLine($"{Screen.width}x{Screen.height} {SystemInfo.graphicsDeviceName} low={Quality.Low}");
+            yield return new WaitForSeconds(3.5f); foreach (var x in new (string n, System.Func<IEnumerator> f)[] { ("walk", Walking), ("leap", Leaping), ("trunk", Trunk), ("ground", Hunter), ("giants", Giants), ("snake", Serpent), ("sky", Skies), ("photos", Photos) }) if (GameArgs.Value("-part") == null || GameArgs.Value("-part").Contains(x.n)) yield return x.f();
+            foreach (var kv in Sfx.Played) rep.Append(kv.Key + " " + kv.Value + ", "); rep.AppendLine();
+            Ok("no errors", errors == 0, errors + ""); rep.AppendLine(bad == 0 ? "ALL OK" : bad + " FAILED"); File.WriteAllText(Path.Combine(dir, "report.txt"), rep.ToString()); Application.Quit();
+        }
+        IEnumerator Walking()
+        {
+            float t; yield return Pic("start"); yield return new WaitForSeconds(2); Fps("hollow"); yield return Look(new Vector3(-2.5f, 119.2f, -4.5f), 1); yield return Pic("family"); yield return Look(new Vector3(3.3f, 118.3f, 2.6f), 1); yield return Pic("floor");
+            lost = 0; foreach (var p in new[] { Limb[0], Limb[1], Limb[2] }) { yield return Walk(Top(p), false, 1.6f, 9); Ok("walk to " + p, reached, $"at {P.transform.position:0.0}"); yield return Pic("walk"); } Fps("walking out"); Ok("feet stay on the bark", lost < .4f, $"{lost:0.00} s in the air");
+            yield return Look(P.Eye + new Vector3(-20, -30, 40), .8f); yield return Pic("down"); yield return Look(new Vector3(0, 121, 9), 1.2f); yield return Pic("home"); yield return Take(2, 40); Ok("take food on the home limb", S.Mouth.Count > 0, S.Mouth.Count + " in the cheeks");
+            for (int i = 2; i < 7; i++) { yield return Walk(Top(Limb[i]), true, 2, 6, i == 3 || i == 5); } Ok("run to the end of the right limb", reached, $"at {P.transform.position:0.0}"); Fps("running");
+        }
+        IEnumerator Leaping()
+        {
+            P.Place(Top(Limb[6]), new Vector3(1, 0, 1)); Vector3 g = Top(new Vector3(58, 114, 91)); yield return Look(g + Vector3.up * 4, .8f); yield return Pic("gap"); Pad.SMove = Vector2.up; Pad.SRun = true; yield return new WaitForSeconds(.12f); Pad.SJump = true; yield return new WaitForSeconds(.3f); yield return Pic("leap"); float t = 0; while (!P.Grounded && t < 5) { t += Time.deltaTime; yield return null; } Stop(); Ok("leap to the ginkgo", P.transform.position.y > 80, $"at {P.transform.position:0.0} life {S.D.health:0.00}"); yield return Pic("landed");
+            if (P.transform.position.y < 80) P.Place(g, new Vector3(1, 0, 1)); yield return Take(4, 45); Ok("fill the cheeks in the ginkgo", S.Mouth.Count >= 3, S.Mouth.Count + ""); yield return Pic("ginkgo");
+            // home with it
+            P.Place(Top(new Vector3(3.5f, 120, 34)), Vector3.back); foreach (int i in new[] { 1, 0 }) yield return Walk(Top(Limb[i]), true, 2, 8); yield return Walk(new Vector3(1.5f, 118.6f, 1), false, 1.5f, 6); Ok("home", S.Safe, $"at {P.transform.position:0.0}"); yield return Look(new Vector3(3.3f, 118.3f, 2.6f)); int st = S.D.stored; Pad.SUse = true; yield return null; yield return null; Ok("put it in the store", S.D.stored > st, $"{st} > {S.D.stored}"); while (S.D.stored < 9) S.TestStore(9); yield return new WaitForSeconds(.5f); yield return Pic("store"); float fd = S.D.food; S.D.food = .4f; Pad.SEat = true; yield return new WaitForSeconds(.5f); yield return Pic("eating"); yield return new WaitForSeconds(.6f); Ok("eat", S.D.food > .5f, $"{S.D.food:0.00}");
+        }
+        IEnumerator Trunk()
+        {
+            float t; P.Place(Top(new Vector3(1, 119, 13)), new Vector3(-1, 0, 0)); Pad.SMove = Vector2.up; t = 0; float low = 999; while (t < 14) { Vector3 to = P.transform.position + Vector3.down * 10; Steer(to, 12); Pad.SMove = Vector2.up; Pad.SRun = t > 3; t += Time.deltaTime; low = P.transform.position.y; if (Mathf.Abs(t - 5) < Time.deltaTime * .6f) yield return Pic("trunk"); if (low < 12) break; yield return null; } Stop(); Ok("climb down the trunk", low < 14, $"height {low:0}"); Fps("climbing down");
+        }
+        IEnumerator Hunter()
+        {
+            float t; P.Place(Top(new Vector3(20, 6, 66), 20), new Vector3(.6f, 0, -.7f)); S.D.health = 1; yield return Look(new Vector3(30, 6, 44), .8f); yield return Pic("ground"); var R = S.raptor; R.transform.position = Top(new Vector3(-28, 6, 78), 20); float hp = S.D.health; bool chase = false; t = 0; int n = 0; float close = 999; while (t < 16 && S.D.health >= hp) { Vector3 e = R.transform.position + Vector3.up * 6; Steer(e, -Mathf.Asin((e - P.Eye).normalized.y) * Mathf.Rad2Deg); Pad.SMove = R.State == Raptor.S.Chase || R.State == Raptor.S.Strike ? Vector2.zero : new Vector2(0, .5f); chase |= R.State == Raptor.S.Chase; float dd = (e - P.Eye).magnitude; close = Mathf.Min(close, dd); if (n == 0 && dd < 44) { n++; yield return Pic("raptor_far"); } if (n == 1 && dd < 20) { n++; yield return Pic("raptor_near"); } if (n == 2 && dd < 10) { n++; yield return Pic("raptor_close"); } t += Time.deltaTime; yield return null; } Stop();
+            Ok("the hunter sees you and runs", chase, $"closest {close:0}"); Ok("the hunter bites", S.D.health < hp, $"life {S.D.health:0.00}"); yield return Pic("bitten"); Fps("hunter"); S.D.health = 1;
+            P.Place(Top(new Vector3(38, 3, 40), 0), new Vector3(1, 0, -.5f)); yield return new WaitForSeconds(1.5f); Ok("the log hides you", W.InLog(P.transform.position), $"at {P.transform.position:0.0}"); yield return Look(P.Eye + new Vector3(-10, 0, 6), 1); yield return Pic("in_the_log"); hp = S.D.health; yield return new WaitForSeconds(5); Ok("safe in the log", S.D.health >= hp - .01f); R.Restart();
+        }
+        IEnumerator Giants()
+        {
+            foreach (var gi in new[] { S.rex, S.trike }) { P.Place(Top(new Vector3(38, 95, 160)), new Vector3(0, 0, 1)); gi.Go(330); yield return new WaitForSeconds(3); yield return Look(gi.body.transform.position + Vector3.up * 40, .8f); yield return Pic(gi.name.Replace(' ', '_')); P.Place(Top(new Vector3(20, 6, 205), 20), new Vector3(0, 0, 1)); yield return Look(gi.body.transform.position + Vector3.up * 40, 1); yield return Pic(gi.name.Replace(' ', '_') + "_ground"); Fps(gi.name); Ok(gi.name + " walks", gi.Walking); gi.Hide(); }
+        }
+        IEnumerator Serpent()
+        {
+            float t; int n; { var k = W.snakeTrack; P.Place(k[k.Length - 4], k[k.Length - 14] - k[k.Length - 4]); S.D.health = 1; t = 0; bool warn = false, hit = false; n = 0; while (t < 40 && !hit) { Vector3 h = S.snake.Head; Steer(h, 10); Pad.SMove = (h - P.Eye).magnitude > 8 ? new Vector2(0, .5f) : Vector2.zero; warn |= S.snake.State == "warn"; if (S.snake.State == "warn" && n == 0) { n = 1; yield return Look(S.snake.Head, .8f); yield return Pic("snake"); } hit = S.D.health < .9f; t += Time.deltaTime; yield return null; } Stop(); Ok("the snake warns", warn); Ok("the snake strikes", hit); yield return Pic("snake_after"); Fps("snake"); }
+        }
+        IEnumerator Skies()
+        {
+            S.D.health = 1; P.Place(Top(Limb[2]), Vector3.forward); Daylight.I.hour = 10; S.TestRain(); yield return new WaitForSeconds(15); yield return Look(P.Eye + new Vector3(4, -1, 20), .6f); yield return Pic("rain"); Fps("rain"); S.TestRain(false); Daylight.I.rain = 0; Daylight.I.hour = 13; yield return new WaitForSeconds(1); yield return Pic("noon"); Daylight.I.hour = 18.9f; yield return new WaitForSeconds(1); yield return Pic("dusk"); Daylight.I.hour = 22; yield return new WaitForSeconds(1); yield return Pic("night");
+            P.Place(W.den + new Vector3(-1.6f, .3f, 1), new Vector3(-.4f, 0, -1)); yield return new WaitForSeconds(1.2f); yield return Pic("den_night"); int day = S.D.day; S.Mouth.Clear(); yield return null; yield return null; Pad.SUse = true; yield return new WaitForSeconds(5.5f); Ok("sleep to the next day", S.D.day == day + 1, $"day {S.D.day}, store {S.D.stored}, food {S.D.food:0.00}"); yield return Pic("new_day");
+            S.D.health = .01f; S.Hurt(1, "Test.", Vector3.up); yield return new WaitForSeconds(9); Ok("a new life after death", !S.Dead && S.D.health > .9f && S.Safe);
+        }
+        IEnumerator Photos()
+        {   // portraits from a free camera: how the animals really stand and look
+            P.enabled = false; P.transform.position = new Vector3(0, 300, 0); foreach (var r in FindObjectsByType<Paws>()) r.gameObject.SetActive(false); var c = P.cam.transform; Daylight.I.hour = 9.5f; P.cam.fieldOfView = 40;
+            IEnumerator Shot(string n, Vector3 at, Vector3 off) { c.position = at + off; c.LookAt(at); for (int i = 0; i < 25; i++) { c.position = at + off; c.LookAt(at); yield return null; } yield return Pic(n); }
+            var k = FindAnyObjectByType<Kin>(); yield return Shot("kin", k.transform.position + Vector3.up * .6f, new Vector3(2.6f, 1.1f, 3)); var kb = k.gameObject; kb.transform.SetPositionAndRotation(Top(new Vector3(4, 121, 40)), Quaternion.Euler(0, 60, 0)); yield return new WaitForSeconds(1.2f); yield return Shot("mammal_side", kb.transform.position + Vector3.up * .55f, new Vector3(3, 1.2f, -3.4f)); yield return Shot("mammal_front", kb.transform.position + Vector3.up * .55f, new Vector3(3.6f, .8f, 1));
+            var R = S.raptor; R.enabled = false; R.transform.SetPositionAndRotation(Top(new Vector3(20, 6, 80), 20), Quaternion.Euler(0, 90, 0)); R.body.speed = 0; R.body.lookAt = null; yield return new WaitForSeconds(.8f); yield return Shot("raptor_side", R.transform.position + Vector3.up * 5.5f, new Vector3(-3, 1, -26)); yield return Shot("raptor_front", R.transform.position + Vector3.up * 5.5f, new Vector3(22, 0, -8)); R.body.lookAt = R.transform.position + new Vector3(14, 0, 0); for (float q = 0; q < .5f; q += .02f) { R.body.lunge = Mathf.Sin(q * Mathf.PI); yield return null; } yield return Shot("raptor_lunge", R.transform.position + Vector3.up * 5, new Vector3(10, 0, -20));
+            foreach (var g in new[] { S.rex, S.trike }) { g.Go(430); yield return new WaitForSeconds(1.5f); var b = g.body; yield return Foot(g.name, b, "foot"); for (int i = 0; i < 40; i++) { c.position = b.transform.position + new Vector3(20, 14, -150); c.LookAt(b.transform.position + Vector3.up * 26); yield return null; } yield return Pic(g.name.Replace(' ', '_')); g.Hide(); }
+            yield return Shot("snake_side", S.snake.Head, new Vector3(7, 6, -6)); yield return Shot("snake_top", S.snake.Head + new Vector3(0, 0, 0), new Vector3(-3, 16, 3));
+        }
+        IEnumerator Foot(string n, Animal b, string bone) { float lo = 999, hi = -999; for (int i = 0; i < 60; i++) { yield return new WaitForEndOfFrame(); foreach (var s in new[] { ".L", ".R" }) { var f = b.Bone(bone + s); if (!f) continue; float y = f.position.y - Top(f.position, 20).y; lo = Mathf.Min(lo, y); hi = Mathf.Max(hi, y); } } rep.AppendLine($"feet  {n}: {lo:0.0} to {hi:0.0} above the ground"); }
+        void OnApplicationQuit() { if (dir != null) File.WriteAllText(Path.Combine(dir, "report.txt"), rep.ToString()); }
+    }
+}

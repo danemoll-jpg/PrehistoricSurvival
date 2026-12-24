@@ -1,0 +1,54 @@
+# Bones for the Meshy animals (Mixamo only knows people).  blender -b -P Tools/Blender/rig.py -- [names]   -> Assets/_Project/Art/Animals/<name>/<name>.fbx + textures
+# Coordinates are (y, z) in the model's own measure (views.py); animals face -y. "x" = distance of the left / right pair from the middle.
+import bpy, sys, os, shutil
+from mathutils import Vector
+R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+A={
+ 'mammal':dict(src='c_mammal',length=2.4,
+  mid=[('hips',None,(.27,.12),(.05,.13)),('spine','hips',(.05,.13),(-.22,.12)),('chest','spine',(-.22,.12),(-.45,.12)),('neck','chest',(-.45,.12),(-.60,.17)),('head','neck',(-.60,.17),(-.93,.17)),
+       ('tail1','hips',(.36,-.08),(.47,-.23)),('tail2','tail1',(.47,-.23),(.62,-.31)),('tail3','tail2',(.62,-.31),(.78,-.31)),('tail4','tail3',(.78,-.31),(.92,-.20)),('tail5','tail4',(.92,-.20),(.84,-.02))],
+  pair=[('armU','chest',(.13,-.42,.02),(.14,-.33,-.13)),('armL','armU',(.14,-.33,-.13),(.14,-.41,-.29)),('hand','armL',(.14,-.41,-.29),(.17,-.56,-.33)),
+        ('legU','hips',(.14,.24,.0),(.17,.08,-.12)),('legL','legU',(.17,.08,-.12),(.16,.20,-.28)),('foot','legL',(.16,.20,-.28),(.21,.0,-.33))]),
+ 'raptor':dict(src='c_raptor',length=17,
+  mid=[('hips',None,(.0,.17),(-.18,.17)),('spine','hips',(-.18,.17),(-.36,.16)),('chest','spine',(-.36,.16),(-.50,.16)),('neck','chest',(-.50,.16),(-.59,.28)),('neck2','neck',(-.59,.28),(-.65,.39)),('head','neck2',(-.65,.39),(-.94,.35)),
+       ('tail1','hips',(.03,.20),(.2,.24)),('tail2','tail1',(.2,.24),(.4,.29)),('tail3','tail2',(.4,.29),(.6,.33)),('tail4','tail3',(.6,.33),(.94,.36))],
+  pair=[('armU','chest',(.10,-.44,.10),(.16,-.30,.0)),('armL','armU',(.16,-.30,.0),(.17,-.45,-.06)),('hand','armL',(.17,-.45,-.06),(.17,-.36,-.26))],
+  left=[('legU','hips',(.09,-.13,.10),(.10,-.17,-.10)),('legL','legU',(.10,-.17,-.10),(.09,.01,-.22)),('meta','legL',(.09,.01,-.22),(.09,-.01,-.41)),('foot','meta',(.09,-.01,-.41),(.16,-.12,-.45))],
+  right=[('legU','hips',(-.09,-.16,.10),(-.10,-.25,-.10)),('legL','legU',(-.10,-.25,-.10),(-.09,-.13,-.24)),('meta','legL',(-.09,-.13,-.24),(-.10,-.21,-.41)),('foot','meta',(-.10,-.21,-.41),(-.16,-.32,-.45))]),
+ 'rex':dict(src='c_rex',length=122,
+  mid=[('hips',None,(-.0,.12),(-.18,.12)),('spine','hips',(-.18,.12),(-.36,.12)),('chest','spine',(-.36,.12),(-.50,.14)),('neck','chest',(-.50,.14),(-.60,.22)),('head','neck',(-.60,.22),(-.94,.24)),
+       ('tail1','hips',(.05,.13),(.24,.13)),('tail2','tail1',(.24,.13),(.44,.12)),('tail3','tail2',(.44,.12),(.64,.11)),('tail4','tail3',(.64,.11),(.94,.01))],
+  pair=[('armU','chest',(.08,-.46,.06),(.10,-.42,-.01)),('armL','armU',(.10,-.42,-.01),(.10,-.44,-.10)),
+        ('legU','hips',(.12,-.10,.08),(.13,-.14,-.09)),('legL','legU',(.13,-.14,-.09),(.12,-.02,-.23)),('meta','legL',(.12,-.02,-.23),(.12,-.05,-.36)),('foot','meta',(.12,-.05,-.36),(.16,-.19,-.38))]),
+ 'trike':dict(src='c_trike',length=82,
+  mid=[('hips',None,(.28,.10),(.05,.10)),('spine','hips',(.05,.10),(-.18,.08)),('chest','spine',(-.18,.08),(-.36,.07)),('neck','chest',(-.36,.07),(-.46,.08)),('head','neck',(-.46,.08),(-.85,.0)),
+       ('tail1','hips',(.42,.05),(.56,-.05)),('tail2','tail1',(.56,-.05),(.72,-.14)),('tail3','tail2',(.72,-.14),(.94,-.18))],
+  pair=[('armU','chest',(.14,-.24,.0),(.15,-.20,-.20)),('armL','armU',(.15,-.20,-.20),(.15,-.23,-.38)),('hand','armL',(.15,-.23,-.38),(.16,-.32,-.43)),
+        ('legU','hips',(.14,.20,.08),(.16,.16,-.16)),('legL','legU',(.16,.16,-.16),(.15,.27,-.37)),('foot','legL',(.15,.27,-.37),(.17,.17,-.43))]),
+}
+names=sys.argv[sys.argv.index('--')+1:] or list(A)
+for n in names:
+    a=A[n]; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=f"{R}/SourceArt/Meshy/{a['src']}/model.glb")
+    ob=[o for o in bpy.data.objects if o.type=='MESH'][0]; bpy.context.view_layer.objects.active=ob; ob.select_set(True); m=ob.matrix_world.copy(); ob.parent=None; ob.matrix_world=m; bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+    for o in list(bpy.data.objects):
+        if o!=ob: bpy.data.objects.remove(o)
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.remove_doubles(threshold=1e-5); bpy.ops.mesh.customdata_custom_splitnormals_clear(); bpy.ops.object.mode_set(mode='OBJECT'); ob.data.use_auto_smooth=False
+    for p in ob.data.polygons: p.use_smooth=True
+    ad=bpy.data.armatures.new(n); ar=bpy.data.objects.new(n,ad); bpy.context.collection.objects.link(ar); bpy.context.view_layer.objects.active=ar; bpy.ops.object.mode_set(mode='EDIT'); eb=ad.edit_bones
+    def bone(name,par,h,t): b=eb.new(name); b.head=h; b.tail=t; b.parent=eb.get(par) if par else None; return b
+    for name,par,h,t in a['mid']: bone(name,par,(0,*h),(0,*t))
+    P={'hips','chest','spine'}
+    for name,par,h,t in a.get('pair',[]):
+        for s,k in(('.L',1),('.R',-1)): bone(name+s,par if par in P else par+s,(h[0]*k,h[1],h[2]),(t[0]*k,t[1],t[2]))
+    for side,s in(('left','.L'),('right','.R')):
+        for name,par,h,t in a.get(side,[]): bone(name+s,par if par in P else par+s,h,t)
+    bpy.ops.object.mode_set(mode='OBJECT'); bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); ar.select_set(True); bpy.context.view_layer.objects.active=ar; bpy.ops.object.parent_set(type='ARMATURE_AUTO')
+    # anything the heat method missed (whiskers, loose feathers) goes to the nearest bone; legs keep to their own side
+    seg=[(b.name,b.head_local,b.tail_local) for b in ad.bones]; miss=0
+    for v in ob.data.vertices:
+        if sum(g.weight for g in v.groups)>.01: continue
+        miss+=1; best=min(seg,key=lambda s:(v.co-(s[1]+(s[2]-s[1])*max(0,min(1,(v.co-s[1]).dot(s[2]-s[1])/(s[2]-s[1]).length_squared)))).length); (ob.vertex_groups.get(best[0]) or ob.vertex_groups.new(name=best[0])).add([v.index],1,'REPLACE')
+    k=a['length']/1.9; ar.scale=(k,k,k); bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+    out=f"{R}/Assets/_Project/Art/Animals/{n}"; os.makedirs(out,exist_ok=True); ob.name=n+'_mesh'
+    bpy.ops.export_scene.fbx(filepath=f"{out}/{n}.fbx",use_selection=True,object_types={'ARMATURE','MESH'},add_leaf_bones=False,bake_anim=False,mesh_smooth_type='FACE',apply_scale_options='FBX_SCALE_ALL',path_mode='STRIP')
+    print("RIGGED",n,"verts",len(ob.data.vertices),"unweighted fixed",miss,"bones",len(ad.bones))

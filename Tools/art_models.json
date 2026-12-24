@@ -1,0 +1,36 @@
+{
+ "ginkgo_seed": {
+  "tris": 1500
+ },
+ "cone": {
+  "tris": 6000
+ },
+ "fruit": {
+  "tris": 2500
+ },
+ "beetle": {
+  "tris": 7000
+ },
+ "grub": {
+  "tris": 3000
+ },
+ "fungus": {
+  "tris": 6000
+ },
+ "c_mammal": {
+  "tris": 40000,
+  "tex": "4k"
+ },
+ "c_raptor": {
+  "tris": 40000,
+  "tex": "4k"
+ },
+ "c_rex": {
+  "tris": 45000,
+  "tex": "4k"
+ },
+ "c_trike": {
+  "tris": 40000,
+  "tex": "2k"
+ }
+}

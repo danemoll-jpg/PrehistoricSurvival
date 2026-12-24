@@ -1,0 +1,65 @@
+# The game's sounds, made with ElevenLabs. The key comes only from the environment (ELEVENLABS_API_KEY) and is never printed or stored.
+#   python Tools/make_audio.py            makes what is missing or whose description changed (Tools/audio_manifest.json) -> Assets/_Project/Resources/Sfx
+import hashlib, json, os, subprocess, sys, tempfile, urllib.request, urllib.error
+from concurrent.futures import ThreadPoolExecutor
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(ROOT, "Assets", "_Project", "Resources", "Sfx"); MAN = os.path.join(ROOT, "Tools", "audio_manifest.json")
+# name: (what it sounds like, seconds, loop, loudness LUFS, variations)
+S = {
+ "step_bark": ("one tiny quick scratch of a squirrel's claws on dry tree bark, close, dry, no voice, no ambience", .5, 0, -27, 3),
+ "step_litter": ("one tiny animal footstep in dry fallen leaves, a small crisp rustle, close", .5, 0, -27, 3),
+ "step_nest": ("one very soft tiny footstep on dry grass and moss bedding, muffled", .5, 0, -31, 2),
+ "jump": ("a small animal springing off a branch: a quick claw scrape and a soft whoosh", .6, 0, -24, 2),
+ "land": ("a small light animal landing on a mossy branch, soft thump with claws gripping bark", .6, 0, -21, 2),
+ "pickup": ("a small seed plucked quickly from a twig, tiny snap and rustle", .5, 0, -22, 2),
+ "store": ("several nuts and seeds dropped on to a pile of nuts inside a hollow tree", 1.0, 0, -20, 2),
+ "eat": ("a small rodent gnawing and crunching a seed quickly, close up", 1.6, 0, -20, 2),
+ "curl": ("a small animal turning round and settling into dry grass and moss bedding, soft rustle", 1.8, 0, -24, 1),
+ "squeal": ("a short high frightened squeak of a small mammal", .6, 0, -18, 2),
+ "hiss": ("a big snake's long low warning hiss, close", 1.8, 0, -18, 2),
+ "snake_strike": ("a snake striking: sudden sharp hiss and a snap of jaws", .7, 0, -15, 1),
+ "raptor_step": ("one footstep of a large bird-like animal on soft forest floor with leaves", .5, 0, -24, 3),
+ "raptor_call": ("a feathered predatory dinosaur: a harsh rasping bird-like shriek with a low rattle, natural, no reverb", 1.6, 0, -14, 2),
+ "raptor_snap": ("jaws of a large predatory bird snapping shut with a breathy growl", .7, 0, -15, 2),
+ "giant_step": ("one enormous heavy dinosaur footstep on earth, deep sub bass thud, twigs cracking, leaves shaking", 1.6, 0, -13, 3),
+ "rex_voice": ("a gigantic dinosaur, a deep closed-mouth rumbling boom like a huge crocodile and a distant bittern, very low, realistic documentary", 4.0, 0, -14, 2),
+ "trike_voice": ("a huge horned dinosaur, a low resonant grunting bellow like a bison and a rhinoceros, realistic documentary", 3.0, 0, -15, 2),
+ "forest_day": ("deep warm humid forest in the morning: soft insects, a few strange distant primitive bird calls, gentle leaves, no human sounds, no songbirds", 20, 1, -27, 1),
+ "forest_night": ("deep warm forest at night: crickets, many frogs, distant low hoots, no human sounds", 20, 1, -27, 1),
+ "rain": ("steady rain falling on broad leaves high in a forest", 15, 1, -23, 1),
+ "den": ("inside a hollow tree: muffled quiet outside forest, faint wood creak, very soft and close", 12, 1, -32, 1),
+ "heart": ("a small animal's fast heartbeat, close, deep and soft, steady, very quick", 4, 1, -20, 1),
+ "wind": ("soft wind through high tree tops, steady", 14, 1, -26, 1),
+}
+def main():
+    key = os.environ.get("ELEVENLABS_API_KEY")
+    if not key: sys.exit("ELEVENLABS_API_KEY is not set")
+    os.makedirs(OUT, exist_ok=True); man = json.load(open(MAN)) if os.path.exists(MAN) else {}; jobs = []
+    for n, (p, sec, loop, lu, k) in S.items():
+        for i in range(k):
+            f = n + ("" if i == 0 else f"_{i+1}"); h = hashlib.sha1(json.dumps([p, sec, loop, lu, i]).encode()).hexdigest()[:12]
+            if man.get(f) != h or not os.path.exists(os.path.join(OUT, f + ".ogg")): jobs.append((f, h, p, sec, loop, lu))
+    def one(j):
+        f, h, p, sec, loop, lu = j; b = json.dumps({"text": p, "duration_seconds": max(.5, sec), "loop": bool(loop), "prompt_influence": .5, "model_id": "eleven_text_to_sound_v2"}).encode()
+        for t in range(3):
+            try:
+                r = urllib.request.Request("https://api.elevenlabs.io/v1/sound-generation", b, {"xi-api-key": key, "Content-Type": "application/json"}); d = urllib.request.urlopen(r, timeout=180).read(); break
+            except urllib.error.HTTPError as e:
+                if t == 2: return f"FAIL {f} {e.code}"
+            except Exception as e:
+                if t == 2: return f"FAIL {f} {type(e).__name__}"
+        tmp = os.path.join(tempfile.gettempdir(), "ps_" + f + ".mp3"); open(tmp, "wb").write(d)
+        # short sounds lose the silence in front; loops are left whole so that they still join up
+        # mean loudness to the target with a limiter: loudnorm needs 3 s and pumps on short sounds
+        fl = "" if loop else "silenceremove=start_periods=1:start_threshold=-45dB,"
+        def measure(fl): return subprocess.run(["ffmpeg", "-hide_banner", "-i", tmp, "-af", fl + "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
+        q = measure(fl)
+        if "mean_volume:" not in q: fl = ""; q = measure(fl)   # a very soft sound: keep it whole
+        if "mean_volume:" not in q: return f"FAIL {f} silent"
+        mean = float(q.split("mean_volume:")[1].split("dB")[0]); g = lu - mean
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", tmp, "-af", f"{fl}volume={g:.1f}dB,alimiter=limit=0.9:level=0", "-ac", "1" if not loop else "2", "-c:a", "libvorbis", "-q:a", "5", os.path.join(OUT, f + ".ogg")], capture_output=True, text=True); os.remove(tmp)
+        if r.returncode: return f"FAIL {f} ffmpeg"
+        man[f] = h; return f"ok {f} gain {g:.0f}"
+    with ThreadPoolExecutor(3) as ex:
+        for m in ex.map(one, jobs): print(m, flush=True); json.dump(man, open(MAN, "w"), indent=1)
+    json.dump(man, open(MAN, "w"), indent=1)
+main()
