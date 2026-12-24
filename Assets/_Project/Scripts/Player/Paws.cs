@@ -6,7 +6,7 @@ namespace Prehistoric
     // The player's own forepaws: the arms of the mammal model, cut free of the body, reaching out in front of the eyes and stepping with the stride.
     public sealed class Paws : MonoBehaviour
     {
-        public Climber who; public SkinnedMeshRenderer skin; public Shader fur; public float size = 1.2f; public GameObject held;
+        public Climber who; public Digger digger; public float big = 1, strands = 420; public SkinnedMeshRenderer skin; public Shader fur; public float size = 1.2f; public GameObject held;
         readonly Transform[] a = new Transform[2], b = new Transform[2], c = new Transform[2]; readonly Quaternion[] ra = new Quaternion[2], rb = new Quaternion[2], rc = new Quaternion[2]; readonly Vector3[] hand = new Vector3[2]; readonly Vector3[] norm = { Vector3.up, Vector3.up }; float l1, l2; float eat; Vector3 eyeWas; int mask = ~(1 << 2); bool init;
         public void EatNow() => eat = 1;
 
@@ -15,7 +15,7 @@ namespace Prehistoric
             var t = new Dictionary<string, Transform>(); foreach (var x in GetComponentsInChildren<Transform>()) t[x.name] = x; int k = 0;
             foreach (var s in new[] { ".L", ".R" }) { a[k] = t["armU" + s]; b[k] = t["armL" + s]; c[k] = t["hand" + s]; ra[k] = Quaternion.Inverse(transform.rotation) * a[k].rotation; rb[k] = Quaternion.Inverse(transform.rotation) * b[k].rotation; rc[k] = Quaternion.Inverse(transform.rotation) * c[k].rotation; k++; }
             for (int i = 0; i < 2; i++) { a[i].SetParent(transform, true); a[i].localScale *= size; } l1 = Vector3.Distance(a[0].position, b[0].position); l2 = Vector3.Distance(b[0].position, c[0].position);
-            skin.sharedMesh = Cut(skin.sharedMesh, skin.bones); skin.updateWhenOffscreen = true; Fur.Dress(skin, fur, 26, .024f, 420); foreach (var r in GetComponentsInChildren<Renderer>()) if (r != skin) r.enabled = false; gameObject.AddComponent<SkyProbe>().up = .7f; init = true;
+            skin.sharedMesh = Cut(skin.sharedMesh, skin.bones); skin.updateWhenOffscreen = true; Fur.Dress(skin, fur, 26, (big > 1 ? .021f : .024f) * big, strands); foreach (var r in GetComponentsInChildren<Renderer>()) if (r != skin) r.enabled = false; gameObject.AddComponent<SkyProbe>().up = .7f; init = true;
         }
         public static Mesh Cut(Mesh m, Transform[] bones)
         {
@@ -26,20 +26,24 @@ namespace Prehistoric
         }
         void LateUpdate()
         {
-            if (!init || !who) return; float dt = Time.deltaTime; Vector3 moved = who.Eye - eyeWas; eyeWas = who.Eye; if (!who.Grounded) { hand[0] += moved; hand[1] += moved; } var cam = who.cam.transform; Vector3 up = Vector3.Slerp(who.Up, cam.up, .25f).normalized, f = Vector3.ProjectOnPlane(who.Fwd, up).normalized, r = Vector3.Cross(up, f); eat = Mathf.MoveTowards(eat, 0, dt * .75f);
-            float go = Mathf.Clamp01(who.Speed / 5), half = who.Running ? .62f : .34f; if (held) held.SetActive(eat > .25f);
+            IWalker w = digger ? digger : (IWalker)who; if (!init || w == null || !w.Cam) return; float dt = Time.deltaTime; Vector3 moved = w.Eye - eyeWas; eyeWas = w.Eye; if (!w.Grounded) { hand[0] += moved; hand[1] += moved; } var cam = w.Cam.transform; Vector3 up = Vector3.Slerp(w.Up, cam.up, .25f).normalized, f = Vector3.ProjectOnPlane(w.Fwd, up).normalized, r = Vector3.Cross(up, f); eat = Mathf.MoveTowards(eat, 0, dt * .75f);
+            float go = Mathf.Clamp01(w.Speed / 5), half = (w.Running ? .62f : .34f) * big; if (held) held.SetActive(eat > .25f);
             for (int i = 0; i < 2; i++)
             {
-                float s = i == 0 ? -1 : 1, ph = Mathf.Repeat(who.Stride + (who.Running ? i * .14f : i * .5f), 1), duty = .58f; Vector3 home = who.transform.position + f * 1.08f + r * (s * .21f); float raise = 0, x = 0; Vector3 n = who.Up, at;
-                if (who.Grounded)
+                float s = i == 0 ? -1 : 1, ph = Mathf.Repeat(w.Stride + (w.Running ? i * .14f : i * .5f), 1), duty = .58f; Vector3 home = w.Feet + f * (1.08f * big) + r * (s * .21f * big); float raise = 0, x = 0; Vector3 n = w.Up, at;
+                if (w.Grounded)
                 {
                     if (go > .05f) { if (ph < duty) x = Mathf.Lerp(half, -half, ph / duty); else { float u = (ph - duty) / (1 - duty); x = Mathf.Lerp(-half, half, Mathf.SmoothStep(0, 1, u)); raise = Mathf.Sin(u * Mathf.PI); } }
-                    at = home + f * (x * go * .8f); if (Physics.Raycast(at + up * .9f, -up, out var h, 1.9f, mask, QueryTriggerInteraction.Ignore)) { at = h.point; n = h.normal; } at += up * (raise * .22f * go + .085f);
+                    at = home + f * (x * go * .8f); if (Physics.Raycast(at + up * (.9f * big), -up, out var h, 1.9f * big, mask, QueryTriggerInteraction.Ignore)) { at = h.point; n = h.normal; } at += up * ((raise * .22f * go + .085f) * big);
                 }
-                else at = who.Eye + cam.forward * 1.0f + r * (s * .24f) - cam.up * .42f;
-                if (eat > 0) { float e = Mathf.Sin(Mathf.Clamp01(eat * 1.6f) * Mathf.PI * .5f); at = Vector3.Lerp(at, who.Eye + cam.forward * .62f - cam.up * (.30f + Mathf.Sin(Time.time * 22) * .012f) + r * (s * .10f), e); n = Vector3.Slerp(n, (r * -s + up * .2f).normalized, e); }
-                hand[i] = dt <= 0 || (hand[i] - at).sqrMagnitude > 9 ? at : Vector3.Lerp(hand[i], at, 1 - Mathf.Exp(-dt * (who.Grounded ? 42 : 14))); norm[i] = Vector3.Slerp(norm[i], n, 1 - Mathf.Exp(-dt * 16)).normalized;
-                Vector3 sh = cam.position - cam.up * .44f - cam.forward * .26f + r * (s * .22f) /* always just out of sight below the eyes */, d = hand[i] - sh; float D = Mathf.Clamp(d.magnitude, .1f, 10); d /= D; float k = Mathf.Max(1, D / ((l1 + l2) * .97f)), L1 = l1 * k, L2 = l2 * k, cs = Mathf.Clamp((L1 * L1 + D * D - L2 * L2) / (2 * L1 * D), -1, 1); // a long reach stretches a little, unseen
+                else at = w.Eye + cam.forward * big + r * (s * .24f * big) - cam.up * (.42f * big);
+                if (w.Claw > 0)
+                {   // digging: one paw reaches out and tears down while the other swings back
+                    float q = w.Claw * Mathf.PI * 2 + i * Mathf.PI; at = w.Eye + cam.forward * (big * (1.02f + .22f * Mathf.Cos(q))) + r * (s * big * (.26f + .05f * Mathf.Sin(q))) + cam.up * (big * (-.30f + .24f * Mathf.Sin(q))); n = Vector3.Slerp(cam.up, -cam.forward, .35f + .35f * Mathf.Sin(q)); raise = .5f + .5f * Mathf.Sin(q);
+                }
+                if (eat > 0) { float e = Mathf.Sin(Mathf.Clamp01(eat * 1.6f) * Mathf.PI * .5f); at = Vector3.Lerp(at, w.Eye + cam.forward * (.62f * big) - cam.up * ((.30f + Mathf.Sin(Time.time * 22) * .012f) * big) + r * (s * .10f * big), e); n = Vector3.Slerp(n, (r * -s + up * .2f).normalized, e); }
+                hand[i] = dt <= 0 || (hand[i] - at).sqrMagnitude > 9 ? at : Vector3.Lerp(hand[i], at, 1 - Mathf.Exp(-dt * (w.Grounded ? 42 : 14) * (w.Claw > 0 ? .55f : 1))); norm[i] = Vector3.Slerp(norm[i], n, 1 - Mathf.Exp(-dt * 16)).normalized;
+                Vector3 sh = cam.position - cam.up * (.44f * big) - cam.forward * (.26f * big) + r * (s * .22f * big) /* always just out of sight below the eyes */, d = hand[i] - sh; float D = Mathf.Clamp(d.magnitude, .1f, 10); d /= D; float k = Mathf.Max(1, D / ((l1 + l2) * .97f)), L1 = l1 * k, L2 = l2 * k, cs = Mathf.Clamp((L1 * L1 + D * D - L2 * L2) / (2 * L1 * D), -1, 1); // a long reach stretches a little, unseen
                 Vector3 el = sh + d * (cs * L1) + Vector3.ProjectOnPlane(-up + r * (s * .35f), d).normalized * (Mathf.Sqrt(1 - cs * cs) * L1); var baseRot = Quaternion.LookRotation(f, up); a[i].position = sh; a[i].rotation = baseRot * ra[i]; b[i].rotation = baseRot * rb[i];
                 a[i].rotation = Quaternion.FromToRotation(b[i].position - a[i].position, el - sh) * a[i].rotation; b[i].position = el; b[i].rotation = Quaternion.FromToRotation(c[i].position - b[i].position, hand[i] - el) * b[i].rotation; c[i].position = hand[i];
                 c[i].rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(f + r * (s * .12f), norm[i]), norm[i]) * Quaternion.AngleAxis(raise * go * 38, Vector3.right) * rc[i];

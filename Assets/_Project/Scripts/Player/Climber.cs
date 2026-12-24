@@ -4,11 +4,11 @@ namespace Prehistoric
 {
     // Moves the way a small tree-living mammal does: the feet hold on to any bark, so limbs, trunks and roots are all ground. "Up" is the surface's own up.
     // 1 unit = 10 cm. The eye is 7 cm above the feet.
-    public sealed class Climber : MonoBehaviour
+    public sealed class Climber : MonoBehaviour, IWalker
     {
         public static Climber I { get; private set; }
         public float walk = 9f, run = 27f, gravity = 72f, jumpUp = 21f, jumpOut = 27f;
-        public Camera cam; public Animal body;
+        public Camera cam; public Animal body; public Camera Cam => cam; public Vector3 Feet => transform.position; public float Claw => 0;
         public Vector3 Up { get; private set; } = Vector3.up; public Vector3 Fwd { get; private set; } = Vector3.forward; public float Pitch { get; private set; }
         public Vector3 Vel { get; private set; } public bool Grounded { get; private set; } = true; public bool Frozen { get; private set; } public bool Running { get; private set; } public float Speed { get; private set; }
         public float Stamina = 1; public float leg = 1, breath = 1, quiet = 1; public bool grip; /* traits, see Chapter.cs */ public Vector3 Eye => cam.transform.position; public float Stride => stride; public bool Locked; public string Ground { get; private set; } = "bark";

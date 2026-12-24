@@ -91,8 +91,8 @@ namespace Prehistoric
         void End(float dt)
         {
             Black = Mathf.MoveTowards(Black, 1, dt * .35f); Prompt = null; if (Black < .9f) return; if ((cardT -= dt) > 0) return; if (reel.Count > 0) { var (s, t) = reel.Dequeue(); Card = s; cardT = t; return; }
-            if (!Summary) { Card = null; if (!Choosing) { Choosing = true; OfferAt = 0; } int d = Pad.Pick + Pad.Flick; if (d != 0) { OfferAt = (OfferAt + (d > 0 ? 1 : -1) + Gifts.Length) % Gifts.Length; Sfx.Play("pickup", .4f); } if (Pad.Use || Pad.Jump) { Chapters.Keep(Gifts[OfferAt].t); Choosing = false; Summary = true; Sfx.Play("grown", .8f); Card = $"END OF THE RIVER CHAPTER\n \nHanded on: {Gifts[OfferAt].name.ToLower()}. {Gifts[OfferAt].what}.\n \nTiktaalik was found in 2004 in the Canadian Arctic, which lay near the equator then.\nIt had gills and scales like a fish, and a neck, ribs and shoulders like yours.\nHyneria is a liberty: it lived a little later, and somewhere else.\n \n{Pad.N("A", "Space")}   On to the next chapter, 309 million years later"; } return; }
-            if (Pad.Jump) Chapters.Open("Forest");
+            if (!Summary) { Card = null; if (!Choosing) { Choosing = true; OfferAt = 0; } int d = Pad.Pick + Pad.Flick; if (d != 0) { OfferAt = (OfferAt + (d > 0 ? 1 : -1) + Gifts.Length) % Gifts.Length; Sfx.Play("pickup", .4f); } if (Pad.Use || Pad.Jump) { Chapters.Keep("River", Gifts[OfferAt].t); Choosing = false; Summary = true; Sfx.Play("grown", .8f); Card = $"END OF THE RIVER CHAPTER\n \nHanded on: {Gifts[OfferAt].name.ToLower()}. {Gifts[OfferAt].what}.\n \nTiktaalik was found in 2004 in the Canadian Arctic, which lay near the equator then.\nIt had gills and scales like a fish, and a neck, ribs and shoulders like yours.\nHyneria is a liberty: it lived a little later, and somewhere else.\n \n{Pad.N("A", "Space")}   On to the next chapter, 124 million years later"; } return; }
+            if (Pad.Jump) Chapters.Open("Burrow");
         }
         void Sounds(float dt)
         {

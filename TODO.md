@@ -1,5 +1,14 @@
 # Active plan: Primal Legacy
 
+## Round 5 (2026-12-24): the burrower
+- Chapter "After the great dying": Thrinaxodon in the Karoo, 251 million years ago, hunted by two Proterosuchus (Dan's two pictures). The land can really be dug: hold X, any direction, tunnels stay and are saved.
+- Goal: put on 18 fat and own a burrow 1.2 m deep, then sleep through the drought. A flood ends it: dig up, reach high ground, another of its kind, green land, one gift (fur, nose, warm blood).
+- Dangers, each announced first: noon heat, thirst while the waterholes shrink (wells in the dry riverbed work), a dust storm on day 3, the hunter (bite the snout, or be deeper than it can reach).
+- Dying keeps the fat and the burrow. Order on the first page: Tiktaalik, Thrinaxodon, Cimolodon.
+- Liberty taken: fur on Thrinaxodon is a good guess; the hunter pushing its snout into burrows is made up.
+For Dan to check: is digging fun, can the way be found in the dark, is the hunter fair, is the noon rest dull, is the flood tense or annoying, sounds (never listened to), Steam Deck (never tried).
+Waiting for Dan's pictures (prompts 4 to 6 in `Docs/MODELS-NEEDED.md`): Lystrosaurus herd, Broomistega as a guest in the burrow, Procolophon as prey.
+
 ## Round 4 (2026-12-24): fish to land, the new name, the new launcher
 - New name and two posters from Dan. Launcher as in 7: The Observer; Steam pictures; the poster is the first page of the game.
 - Chapter "Out of the water": Tiktaalik in a drying river. Hunt small fish by drifting in slowly, come up for air, haul out on to the mud, eat worms and millipedes there, rest in hollow logs. Hyneria feels movement: warned first, safe in the shallows, on land, in a log or lying still. The water falls every day; cross the dry run to the small pool, then over land by three wet hollows to the lake; full grown at 24 meals, lay eggs, choose one gift (stronger legs, breath, grip) that later chapters keep.
@@ -37,4 +46,4 @@ Dan chose "A": finish this chapter so that later chapters can reuse it ("keep go
 For Dan to check: is winter too hard or too easy, is three and a half minutes on the last day right, are the traits worth it, sounds (never listened to).
 
 ## Later chapters (agreed as ideas, not started)
-Single cell; burrowing ancestor after the worst extinction (Thrinaxodon, hunted by Proterosuchus); after the dinosaurs (Teilhardina). Dan's pictures are in `SourceArt/Images/c_*.png`. Watch out: in the Tiktaalik picture the far hind fin shows above the back; it must not become a back fin in 3D.
+Single cell; after the dinosaurs (Teilhardina). Dan's pictures are in `SourceArt/Images/c_*.png`. Watch out: in the Tiktaalik picture the far hind fin shows above the back; it must not become a back fin in 3D.

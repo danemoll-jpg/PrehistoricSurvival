@@ -23,3 +23,16 @@ save("gravel",c,H,2.4)
 # dried mud: plates curling up at their edges, dark cracks between
 d1,d2,i=cells(95,2.2); w=d2-d1; crack=np.clip(1-w/7,0,1); d3,d4,_=cells(520,1.5); fine=np.clip(1-(d4-d3)/2.6,0,1)*.45*(w>6); curl=np.exp(-((w-13)/9)**2); h=curl*.55-crack*2.6-fine*.8+mid*.12+fin*.06
 t=np.clip(.55+.10*mid+.07*fin+.25*curl+.10*r.standard_normal(95)[i],0,1)[...,None]; c=C(.34,.28,.205)*(1-t)+C(.60,.52,.40)*t; c*=1-.80*np.clip(crack+fine*.6,0,1)[...,None]; save("cracked",c,h,2.3)
+# sand: grains, faint wind ripples that wander, small stones. Red-brown, as the beds of the Karoo are
+r=np.random.default_rng(251); y,x=np.mgrid[:N,:N]/N*2*np.pi; big,mid,fin,gr=noise(45),noise(12),noise(2),noise(.8); ph=14*y+1.5*np.sin(x*2+.6*big)+.55*big+.35*mid; rip=np.sin(ph)+.28*np.sin(2*ph+.8); rip*=np.clip(.62+.30*noise(60),0,1); d1,d2,i=cells(700,1); sz=2.2+4.2*r.random(700)[i]**3; peb=np.clip(1-d1/sz,0,1); on=(r.random(700)<.5)[i]; peb=np.sqrt(peb)*on
+h=rip*.42+mid*.16+fin*.10+gr*.09+peb*1.1; t=np.clip(.5+.13*rip+.10*mid+.10*fin+.13*gr,0,1)[...,None]; c=C(.40,.285,.200)*(1-t)+C(.69,.54,.395)*t; k=np.clip(peb*3,0,1)[...,None]; c=c*(1-k)+(C(.42,.33,.27)*(.6+.7*r.random(700)[i])[...,None]*(.7+.4*peb[...,None]))*k; save("sand",c,h,.85)
+# earth cut by claws: clods, crumbs, stones, dead rootlets
+big,mid,fin,gr=noise(36),noise(9),noise(2.4),noise(.9); d1,d2,i=cells(520,3); clod=np.clip((d2-d1)/26,0,1)**.6; h=clod*.9+mid*.45+fin*.28+gr*.1; t=np.clip(.42+.12*mid+.12*fin+.09*gr+.16*(clod-.5),0,1)[...,None]; c=C(.215,.118,.072)*(1-t)+C(.50,.315,.20)*t; c*=(.72+.28*clod)[...,None]
+d3,d4,i=cells(240,1.5); s1=3+11*r.random(240)[i]**2.5; st=np.sqrt(np.clip(1-(d3/s1)**2,0,1))*(r.random(240)<.55)[i]; k=np.clip(st*4,0,1)[...,None]; c=c*(1-k)+(C(.46,.38,.31)*(.55+.75*r.random(240))[i][...,None]*(.6+.5*st[...,None]))*k; h=h*(1-k[...,0]*.7)+st*2.0
+rt=np.zeros((N,N))
+for _ in range(46):
+    p=r.random(2)*N; a=r.random()*6.28; L=int(120+r.random()*260); w=r.standard_normal(L).cumsum()*.035
+    for q in range(L): rt[int(p[0])%N,int(p[1])%N]=1; p+=np.array([np.sin(a+w[q]),np.cos(a+w[q])])
+rt=np.clip(nd.gaussian_filter(rt,1.1,mode="wrap")*4.2,0,1); c=c*(1-rt[...,None]*.8)+C(.36,.27,.18)*rt[...,None]*.8; h+=rt*.7; save("earth",c,h,2.4)
+# rock: weathered sandstone in thin beds
+big,mid,fin,gr=noise(50),noise(10),noise(2),noise(.8); bed=np.sin(y*11+.5*big+.15*mid)+.5*np.sin(y*27+.9*big); d1,d2,_=cells(26,1.6); cr=np.clip(1-(d2-d1)/4,0,1)*np.clip(.4+.6*noise(70),0,1); h=bed*.4+mid*.4+fin*.2+gr*.08-cr*1.5; t=np.clip(.5+.13*bed+.11*mid+.08*fin+.06*gr,0,1)[...,None]; c=C(.27,.20,.155)*(1-t)+C(.56,.44,.34)*t; li=np.clip(noise(16)*.9+fin*.5-1.35,0,1)[...,None]; c=c*(1-li*.7)+C(.50,.49,.40)*li*.7; c*=(1-.6*cr)[...,None]; save("rock",c,h,2.4)

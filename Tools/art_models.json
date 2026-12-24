@@ -50,5 +50,13 @@
  },
  "c_hyneria": {
   "tris": 30000
+ },
+ "c_thrinaxodon": {
+  "tris": 40000,
+  "tex": "4k"
+ },
+ "c_proterosuchus": {
+  "tris": 40000,
+  "tex": "4k"
  }
 }

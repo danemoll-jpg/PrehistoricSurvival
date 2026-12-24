@@ -26,7 +26,7 @@ namespace Prehistoric
             new Look{h=24,   sun=C(.45f,.6f,1f), inten=.35f, top=C(.010f,.017f,.045f), low=C(.03f,.05f,.10f), amb=C(.05f,.075f,.14f), mist=C(.018f,.03f,.058f), dens=.0045f},
         };
         public bool Night => hour < 5.6f || hour > 19.9f;
-        public int day = 1; public float autumn, winter, flash, fire, ash, nightEyes; public float haze = 1; public static float LeafLoss, Char; // season and the last day, all 0..1
+        public int day = 1; public float autumn, winter, flash, fire, ash, nightEyes; public float haze = 1; public float desert, dust, cover; /* open dry land; a dust storm; how deep under the ground you are, 0..1 */ public static float LeafLoss, Char; // season and the last day, all 0..1
         int frame;
 
         void OnEnable() { I = this; Apply(); }
@@ -45,6 +45,8 @@ namespace Prehistoric
             amb = Color.Lerp(amb, new Color(amb.r * .92f, amb.g * .98f, amb.b * 1.18f), winter); mist = Color.Lerp(mist, new Color(mist.r * 1.25f, mist.g * 1.2f, mist.b * 1.6f), winter * .8f); mist = Color.Lerp(mist, new Color(mist.r * 1.35f, mist.g * 1.02f, mist.b * .72f), autumn * (1 - winter) * .8f); thick += winter * .35f; inten *= 1 - winter * .25f; amb *= 1 + 1.1f * lift; mist *= 1 + .8f * lift;
             if (fire > 0) { float k = fire; amb = Color.Lerp(amb, new Color(.62f, .25f, .11f), k * .85f); mist = Color.Lerp(mist, new Color(.40f, .115f, .035f), k * .9f); skT = Color.Lerp(skT, new Color(1.1f, .22f, .06f), k); skL = Color.Lerp(skL, new Color(3.2f, .85f, .2f), k); sc = Color.Lerp(sc, new Color(1, .32f, .1f), k); inten = Mathf.Lerp(inten, 2.6f, k); thick += k * .6f; }
             if (ash > 0) { amb = Color.Lerp(amb, new Color(.33f, .34f, .36f), ash); mist = Color.Lerp(mist, new Color(.155f, .16f, .17f), ash); skT = Color.Lerp(skT, new Color(.32f, .33f, .35f), ash); skL = Color.Lerp(skL, new Color(.52f, .52f, .52f), ash); sc = Color.Lerp(sc, new Color(1, .93f, .82f), ash); inten = Mathf.Lerp(inten, 1.5f, ash); thick += ash * .5f; }
+            if (desert > 0) { float k = desert, lit = Mathf.Clamp01(inten / 3); skL = Color.Lerp(skL, new Color(skL.r * 1.02f + .05f * lit, skL.g * .90f + .02f * lit, skL.b * .72f), k); skT = Color.Lerp(skT, new Color(skT.r * 1.25f, skT.g * 1.08f, skT.b * .86f), k); mist = Color.Lerp(mist, new Color(mist.r * 1.55f, mist.g * 1.12f, mist.b * .98f), k * lit); amb = Color.Lerp(amb, new Color(amb.r * 1.05f, amb.g * .97f, amb.b * .92f), k * lit); inten *= 1 + .16f * k * lit; }
+            if (dust > 0) { float lit = Mathf.Lerp(.12f, 1, Mathf.Clamp01(inten / 3)); amb = Color.Lerp(amb, new Color(.50f, .31f, .17f) * lit, dust * .9f); mist = Color.Lerp(mist, new Color(.30f, .165f, .078f) * lit, dust); skT = Color.Lerp(skT, new Color(.62f, .36f, .18f) * lit, dust); skL = Color.Lerp(skL, new Color(.80f, .47f, .24f) * lit, dust); sc = Color.Lerp(sc, new Color(1, .62f, .32f), dust); inten *= 1 - .82f * dust; }
             if (flash > 0) { sc = Color.Lerp(sc, new Color(1, .97f, .92f), flash); inten += 15 * flash; skL += new Color(9, 8.6f, 8) * flash; skT += new Color(1.6f, 1.7f, 2) * flash; }
             if (sun)
             {   // the sun crosses in front of the hollow's opening (+z); the moon takes the same path at night
@@ -57,7 +59,7 @@ namespace Prehistoric
             if (door) { door.color = Color.Lerp(amb, sc, .45f); door.intensity = 46f * (amb.g + inten * .07f); }
             Shader.SetGlobalVector("_PsWind", new Vector4(.8f, .6f, 0, Mathf.Lerp(.35f, 1f, rain))); Shader.SetGlobalVector("_PsWet", new Vector4(rain, 0, 0, 0));
             Shader.SetGlobalVector("_MistSun", sc * inten * 0.42f); Shader.SetGlobalVector("_MistSky", mist * dim);
-            float dens = Mathf.Lerp(a.dens, b.dens, t) * (1 + rain * .8f) * thick * haze;
+            float dens = Mathf.Lerp(a.dens, b.dens, t) * (1 + rain * .8f) * thick * haze; if (desert > 0) dens = (dens * (1 + rain * 2) + dust * .11f) * (1 - .93f * cover);
             Shader.SetGlobalVector("_MistP", new Vector4(dens, 0.0035f, 0, 0.62f)); Shader.SetGlobalVector("_MistQ", new Vector4(300f, dens * 0.8f, Application.isPlaying ? Time.frameCount % 32 : 0, 0));
             Shader.SetGlobalVector("_PsSkyTop", skT * dim); Shader.SetGlobalVector("_PsSkyLow", skL * dim); if (sky) { sky.SetVector("_SkyTop", skT * dim); sky.SetVector("_SkyLow", skL * dim); sky.SetVector("_SkySun", sc * inten * .3f * (1 - rain)); }
         }
