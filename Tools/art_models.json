@@ -58,5 +58,9 @@
  "c_proterosuchus": {
   "tris": 40000,
   "tex": "4k"
+ },
+ "c_teilhardina": {
+  "tris": 40000,
+  "tex": "4k"
  }
 }
