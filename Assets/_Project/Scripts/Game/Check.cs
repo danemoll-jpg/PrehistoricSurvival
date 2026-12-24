@@ -56,7 +56,14 @@ namespace Prehistoric
         }
         IEnumerator Trunk()
         {
-            float t; P.Place(Top(new Vector3(1, 119, 13)), new Vector3(-1, 0, 0)); Pad.SMove = Vector2.up; t = 0; float low = 999; while (t < 14) { Vector3 to = P.transform.position + Vector3.down * 10; Steer(to, 12); Pad.SMove = Vector2.up; Pad.SRun = t > 3; t += Time.deltaTime; low = P.transform.position.y; if (Mathf.Abs(t - 5) < Time.deltaTime * .6f) yield return Pic("trunk"); if (low < 12) break; yield return null; } Stop(); Ok("climb down the trunk", low < 14, $"height {low:0}"); Fps("climbing down");
+            // three starts on the outside of the home tree, head first to the ground; the slowest one counts
+            float t; int k = 0; foreach (var from in new[] { new Vector3(9.5f, 112, 3), new Vector3(-9.5f, 112, 3), new Vector3(8, 112, 6) })
+            {
+                P.Place(from, new Vector3(-1, 0, 0)); { Vector3 c = new Vector3(0, from.y, 0); if (Physics.Raycast(c + (from - c).normalized * 30, (c - from).normalized, out var h, 30, ~(1 << 2))) P.transform.position = h.point + h.normal * .3f; } t = 0; float tr = 0; var sb = new StringBuilder(); ft.Clear();
+                while (t < 12) { Vector3 to = P.transform.position + Vector3.down * 10; Steer(to, 12); Pad.SMove = Vector2.up; Pad.SRun = t > 1; t += Time.deltaTime; if ((tr += Time.deltaTime) > 1) { tr = 0; sb.Append($"{P.transform.position:0} {P.Ground}{(P.Grounded ? "" : " AIR")} up {P.Up:0.0} | "); } if (k == 0 && Mathf.Abs(t - 3) < Time.deltaTime * .6f) yield return Pic("trunk"); if (P.transform.position.y < 12) break; yield return null; }
+                Stop(); Ok($"climb down the trunk {++k}", P.transform.position.y < 14, $"height {P.transform.position.y:0} in {t:0.0} s, life {S.D.health:0.00}"); if (P.transform.position.y >= 14) rep.AppendLine("      " + sb); S.D.health = 1;
+            }
+            Fps("climbing down");
         }
         IEnumerator Hunter()
         {
@@ -66,7 +73,7 @@ namespace Prehistoric
         }
         IEnumerator Giants()
         {
-            foreach (var gi in new[] { S.rex, S.trike }) { P.Place(Top(new Vector3(38, 95, 160)), new Vector3(0, 0, 1)); gi.Go(330); yield return new WaitForSeconds(3); yield return Look(gi.body.transform.position + Vector3.up * 40, .8f); yield return Pic(gi.name.Replace(' ', '_')); P.Place(Top(new Vector3(20, 6, 205), 20), new Vector3(0, 0, 1)); yield return Look(gi.body.transform.position + Vector3.up * 40, 1); yield return Pic(gi.name.Replace(' ', '_') + "_ground"); Fps(gi.name); Ok(gi.name + " walks", gi.Walking); gi.Hide(); }
+            foreach (var gi in new[] { S.rex, S.trike }) { P.Place(Top(new Vector3(38, 95, 160)), new Vector3(0, 0, 1)); if (gi.Walking) rep.AppendLine($"note  {gi.name} was already walking by itself, x {gi.body.transform.position.x:0}"); gi.Hide(); gi.Go(330); yield return new WaitForSeconds(3); yield return Look(gi.body.transform.position + Vector3.up * 40, .8f); yield return Pic(gi.name.Replace(' ', '_')); P.Place(Top(new Vector3(20, 6, 205), 20), new Vector3(0, 0, 1)); yield return Look(gi.body.transform.position + Vector3.up * 40, 1); yield return Pic(gi.name.Replace(' ', '_') + "_ground"); Fps(gi.name); Ok(gi.name + " walks", gi.Walking); gi.Hide(); }
         }
         IEnumerator Serpent()
         {
