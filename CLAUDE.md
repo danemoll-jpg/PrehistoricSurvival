@@ -6,7 +6,7 @@ Realistic look, broadly true to the fossils, liberties allowed (no fossil shows 
 ## Tech Stack
 - Unity 6000.6.1f1, URP 17 (Forward+, render graph), Input System only, linear colour, Windows + Steam Deck (Proton).
 - Blender 3.6 by script (`Tools/Blender`), Meshy for image-to-3D only, ElevenLabs for sounds. Keys only from the environment; never in the repo, logs or chat. The repo is public.
-- **Art rule (owner):** no concept pictures through Meshy. Write a prompt in `Docs/MODELS-NEEDED.md`; the owner has the picture made; Meshy credits are for 3D models only (`Tools/meshy.py` refuses pictures).
+- **Art rule (owner):** no concept pictures through Meshy. Write a prompt in `Docs/MODELS-NEEDED.md`, one separate block per picture, each complete by itself (never shared notes above them); the owner has the picture made; Meshy credits are for 3D models only (`Tools/meshy.py` refuses pictures).
 
 ## Code Style & Architecture
 - 1 unit = 10 cm. Home tree at the origin, hollow 12 m up, opening towards +z where the sun rises.
