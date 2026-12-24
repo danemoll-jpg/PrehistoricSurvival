@@ -6,7 +6,7 @@ namespace Prehistoric
     // All controls, controller first. The check (Check.cs) can press them too.
     public static class Pad
     {
-        public static bool Scripted; public static Vector2 SMove, SLook; public static bool SJump, SRun, SUse, SEat, SFreeze, SSniff;
+        public static bool Scripted; public static Vector2 SMove, SLook; public static bool SJump, SRun, SUse, SEat, SFreeze, SSniff; public static int SPick;
         static Gamepad G => Gamepad.current; static Keyboard K => Keyboard.current;
         public static bool UsingPad => Gamepad.all.Count > 0;
         static Vector2 Dead(Vector2 v, float d) { float m = v.magnitude; return m < d ? Vector2.zero : v / m * Mathf.Clamp01((m - d) / (.95f - d)); }
@@ -18,6 +18,11 @@ namespace Prehistoric
         public static bool Run => Scripted ? SRun : (G != null && (G.rightTrigger.ReadValue() > .35f || G.leftStickButton.isPressed)) || (K != null && K.leftShiftKey.isPressed);
         public static bool Freeze => Scripted ? SFreeze : (G != null && (G.leftTrigger.ReadValue() > .35f || G.buttonEast.isPressed)) || (K != null && K.leftCtrlKey.isPressed);
         public static bool Sniff => Scripted ? Tap(ref SSniff) : (G != null && (G.rightShoulder.wasPressedThisFrame || G.leftShoulder.wasPressedThisFrame)) || (K != null && K.rKey.wasPressedThisFrame);
+        /// <summary>-1 / +1: choose the one before or after among what is in the cheeks</summary>
+        public static int Pick { get { if (Scripted) { int v = SPick; SPick = 0; return v; } int r = 0; if (G != null) r += (G.dpad.right.wasPressedThisFrame ? 1 : 0) - (G.dpad.left.wasPressedThisFrame ? 1 : 0); if (K != null) r += (K.rightArrowKey.wasPressedThisFrame ? 1 : 0) - (K.leftArrowKey.wasPressedThisFrame ? 1 : 0); return Mathf.Clamp(r, -1, 1); } }
+        static float flickWas; static int flickFrame = -1, flickVal;
+        /// <summary>-1 / +1 once per push of the left stick, for choosing on a card</summary>
+        public static int Flick { get { if (flickFrame == Time.frameCount) return flickVal; flickFrame = Time.frameCount; float x = Move.x; flickVal = Mathf.Abs(x) > .6f && Mathf.Abs(flickWas) < .4f ? (int)Mathf.Sign(x) : 0; if (Mathf.Abs(x) < .4f || flickVal != 0) flickWas = x; return flickVal; } }
         public static bool Use => Scripted ? Tap(ref SUse) : (G != null && G.buttonWest.wasPressedThisFrame) || (K != null && K.eKey.wasPressedThisFrame);
         public static bool Eat => Scripted ? Tap(ref SEat) : (G != null && G.buttonNorth.wasPressedThisFrame) || (K != null && K.qKey.wasPressedThisFrame);
         public static bool Pause => (G != null && G.startButton.wasPressedThisFrame) || (K != null && K.escapeKey.wasPressedThisFrame);

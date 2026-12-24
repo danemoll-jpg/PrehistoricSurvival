@@ -78,6 +78,8 @@ Shader "PS/Surface"
                 half tone = i.l.w * lerp(0.62, 1.38, SAMPLE_TEXTURE2D(_BaseA, sampler_BaseA, i.l.yz * _Scale.x * 0.13 + i.l.x * 0.01).a); c.rgb *= tone;
                 half3 nn = normalize(N + n * 1.15);
                 half ao = lerp(0.35, 1, c.a);
+                half out0 = saturate(i.c.a * 1.6 - 0.15) * (1 - saturate(i.c.b * 2)); half lum = dot(c.rgb, half3(0.3, 0.55, 0.15)); c.rgb = lerp(c.rgb, lum * half3(0.30, 0.28, 0.27) + half3(0.10, 0.10, 0.10) * saturate(nn.y) * _PsSeason2.y, _PsSeason.w * out0);
+                half fr = _PsSeason.y * out0 * smoothstep(0.25, 0.85, nn.y + (c.a - 0.5) * 0.7); c.rgb = lerp(c.rgb, half3(0.62, 0.68, 0.76), fr * 0.72); sm = lerp(sm, 0.3, fr);
                 half wet = _PsWet.x * i.c.a; c.rgb *= 1 - 0.35 * wet; sm = lerp(sm, 0.72, wet * (0.4 + 0.6 * (1 - c.a)));
                 return PsLit(i.wp, i.cs, nn, c.rgb, sm, ao, i.c.a, 0);
             }

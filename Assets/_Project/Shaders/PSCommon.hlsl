@@ -5,6 +5,7 @@
 // set every frame by Daylight.cs
 half4 _PsAmbTop, _PsAmbMid, _PsAmbLow, _PsBounce; // sky light from above, the side, below; warm light bounced around inside hollows
 float4 _PsWind;   // xz direction, w strength
+half4 _PsSeason, _PsSeason2; // autumn, frost, share of leaves gone, burnt; spring, the year after
 half4 _PsWet;     // x = how wet everything is
 
 half3 PsAmbient(half3 n) { return n.y > 0 ? lerp(_PsAmbMid.rgb, _PsAmbTop.rgb, n.y) : lerp(_PsAmbMid.rgb, _PsAmbLow.rgb, -n.y); }

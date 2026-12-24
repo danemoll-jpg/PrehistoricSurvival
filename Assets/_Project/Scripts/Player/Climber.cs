@@ -11,12 +11,12 @@ namespace Prehistoric
         public Camera cam; public Animal body;
         public Vector3 Up { get; private set; } = Vector3.up; public Vector3 Fwd { get; private set; } = Vector3.forward; public float Pitch { get; private set; }
         public Vector3 Vel { get; private set; } public bool Grounded { get; private set; } = true; public bool Frozen { get; private set; } public bool Running { get; private set; } public float Speed { get; private set; }
-        public float Stamina = 1; public Vector3 Eye => cam.transform.position; public float Stride => stride; public bool Locked; public string Ground { get; private set; } = "bark";
+        public float Stamina = 1; public float leg = 1, breath = 1, quiet = 1; public bool grip; /* traits, see Chapter.cs */ public Vector3 Eye => cam.transform.position; public float Stride => stride; public bool Locked; public string Ground { get; private set; } = "bark";
         public System.Action<float> Landed; public System.Action Jumped; public System.Action<float> Stepped;
         const float R = .30f; int mask; Vector3 smoothUp = Vector3.up, vel; float air, bob, stride, eyeH = .72f, dip, roll, shake; Vector3 lastSafe; float grabWait;
         public float Shake { set => shake = Mathf.Max(shake, value); }
         // 0..1: how easy to see and hear
-        public float Notice => Frozen && Speed < .5f ? .12f : Speed < 1 ? .35f : Running ? 1f : .6f;
+        public float Notice => quiet * NoticeRaw; float NoticeRaw => Frozen && Speed < .5f ? .12f : Speed < 1 ? .35f : Running ? 1f : .6f;
 
         void Awake() { I = this; mask = ~(1 << 2); smoothUp = Up; }
         public void Place(Vector3 p, Vector3 fwd) { transform.position = p; vel = Vector3.zero; Up = smoothUp = Vector3.up; Fwd = Vector3.ProjectOnPlane(fwd, Up).normalized; Pitch = 0; Grounded = true; Snap(3); lastSafe = transform.position; Pose(1); }
@@ -30,10 +30,10 @@ namespace Prehistoric
             float dt = Mathf.Min(Time.deltaTime, .04f); if (dt <= 0) return;
             var look = Locked ? Vector2.zero : Pad.Look; Fwd = Quaternion.AngleAxis(look.x, smoothUp) * Fwd; Pitch = Mathf.Clamp(Pitch - look.y, -82, 82);
             Vector2 mv = Locked ? Vector2.zero : Pad.Move; Frozen = !Locked && Pad.Freeze && Grounded; if (Frozen) mv = Vector2.zero;
-            Running = Pad.Run && mv.sqrMagnitude > .1f && Stamina > .02f && Grounded; Stamina = Mathf.Clamp01(Stamina + dt * (Running ? -.085f : Frozen || mv == Vector2.zero ? .22f : .12f));
+            Running = Pad.Run && mv.sqrMagnitude > .1f && Stamina > .02f && Grounded; Stamina = Mathf.Clamp01(Stamina + dt * (Running ? -.085f * breath : Frozen || mv == Vector2.zero ? .22f : .12f));
             if (Grounded)
             {
-                Vector3 f = Vector3.ProjectOnPlane(Fwd, Up).normalized, r = Vector3.Cross(Up, f); float steep = Mathf.Clamp01(Up.y * .5f + .5f); Vector3 want = (f * mv.y + r * mv.x) * (Running ? run : walk) * Mathf.Lerp(.62f, 1, steep);
+                Vector3 f = Vector3.ProjectOnPlane(Fwd, Up).normalized, r = Vector3.Cross(Up, f); float steep = Mathf.Clamp01(Up.y * .5f + .5f); Vector3 want = (f * mv.y + r * mv.x) * (Running ? run : walk) * Mathf.Lerp(grip ? .92f : .62f, 1, steep);
                 vel = Vector3.MoveTowards(vel, want, (want.sqrMagnitude > vel.sqrMagnitude ? 95 : 130) * dt); vel = Vector3.ProjectOnPlane(vel, Up); Speed = vel.magnitude;
                 if (!Locked && Pad.Jump && !Frozen) { Leap(mv); }
                 else { float left = Speed * dt; int n = Mathf.Clamp(Mathf.CeilToInt(left / .22f), 1, 8); for (int i = 0; i < n && Grounded; i++) Crawl(dt / n); }
@@ -71,7 +71,7 @@ namespace Prehistoric
         void Leap(Vector2 mv)
         {
             Vector3 look = cam.transform.forward, up = Vector3.Slerp(Vector3.up, Up, .45f).normalized; float k = Mathf.Lerp(.55f, 1, mv.magnitude) * (Running ? 1.12f : 1) * Mathf.Lerp(.75f, 1, Stamina); Vector3 o = Vector3.Slerp(Vector3.ProjectOnPlane(look, Up), look, .5f).normalized;
-            vel = o * jumpOut * k + up * jumpUp * (.7f + .3f * k) + Up * 4; Grounded = false; air = 0; grabWait = .12f; Stamina = Mathf.Max(0, Stamina - .10f); transform.position += Up * .35f; Jumped?.Invoke();
+            vel = o * jumpOut * leg * k + up * jumpUp * (.5f + .5f * leg) * (.7f + .3f * k) + Up * 4; Grounded = false; air = 0; grabWait = .12f; Stamina = Mathf.Max(0, Stamina - .10f); transform.position += Up * .35f; Jumped?.Invoke();
         }
         void Fly(float dt)
         {

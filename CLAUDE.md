@@ -14,12 +14,14 @@ Realistic look, broadly true to the fossils, liberties allowed (no fossil shows 
 - `Editor/GameRig.cs` puts in everything alive, the food, rules and screen. `Editor/ProjectSetup.cs` = settings and build.
 - Animals have no recorded animation: `Scripts/World/Animal.cs` plants the feet by raycast and bends the legs; the snake is a tube along a track (`Snake.cs`). Model must be child 0 and face +z.
 - `Climber.cs` walks on any surface; `Paws.cs` = your forepaws cut from the mammal model; `Survival.cs` = rules and save; `Daylight.cs` = everything about time of day and light; `Mist.shader` = mist and light shafts.
+- The chapter: `Chapter.cs` (second half of `Survival`: seasons, young, traits, ending), `Impact.cs` (the last day by its clock `T`), `Seasons.cs` (what the season does to the picture). Shader globals `_PsSeason` (autumn, frost, leaves gone, burnt) and `_PsSeason2` (spring, the year after). Particle colours are cut off at 1: brightness of fire is in `Mote.shader`.
+- No saving during the last day; dying then starts that day again.
 - Controller first. Prompts show controller buttons when one is connected. Food models and colliders: food has no collider.
 - Do not name a MonoBehaviour method `Reset` (the editor calls it when the component is added).
 
 ## Commands (Git Bash, from the repo)
 - `bash Tools/u.sh WorldBuilder.Run` builds the whole scene (about 75 s; needed after cloning). `GameRig.Again` only the living things. `ProjectSetup.Build` makes `Builds/Windows/PrehistoricSurvival.exe`. `Shots.Run` takes pictures without a build.
-- `bash Tools/check.sh <name> [w h] ["-part walk,leap,trunk,ground,giants,snake,sky,photos"]` plays the built game by itself, hidden and muted: pictures + `report.txt` in `local/<name>`. AUDIO PEAK and FOCUS TAKEN must be 0.
+- `bash Tools/check.sh <name> [w h] ["-part walk,leap,trunk,ground,giants,snake,sky,photos,eating,thief,bird,smell,alone,family,seasons,impact"]` plays the built game by itself, hidden and muted: pictures + `report.txt` in `local/<name>`. AUDIO PEAK and FOCUS TAKEN must be 0.
 - `python Tools/make_audio.py` makes missing sounds. `python Tools/meshy.py balance` shows credits.
 - Tests on the owner's PC: hidden, muted, one heavy job at a time, stop only processes started here by PID.
 

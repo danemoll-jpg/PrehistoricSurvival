@@ -20,3 +20,14 @@ Launcher and updates; the three animals in `Docs/MODELS-NEEDED.md`; more places 
 ## Round 2 (2026-12-24): three new animals, finding your way
 Dan's pictures made into 3D and rigged: Didelphodon (`Thief.cs`: once a day climbs the home tree and eats the store; bite its nose), Avisaurus (`Bird.cs`: swoops on open limbs; hold still, or hide), Edmontosaurus herd (`Giant.cs`, grazes). Dan after playing: "its cool but there needs to be some sort of indicator of where my home is ... some sort of sense of where collectibles are": home marker with distance and a sense of smell (`Hud.Senses`, right bumper sniffs further).
 For Dan to check: are the marker and the smell clear, is the bird fair, does the rival come too often, the new sounds.
+
+## Round 3 (2026-12-24): fairer rules, and the whole Cimolodon chapter
+Dan's play feedback: eat without picking up or choose what to eat; dying cost too much food; the raid was unrecognisable and could not be fought. Fixed: Y eats off the branch, D-pad chooses, what will not keep goes first; dying keeps the store and the forest regrows; the rival is named, announced about 45 seconds ahead, takes three at most, not on day 1, can be bitten at any time.
+Dan chose "A": finish this chapter so that later chapters can reuse it ("keep going without me around").
+- Four seasons of three days (`Survival.SeasonDays`, `Night`, `Share` in `Chapter.cs`; looks in `Seasons.cs` and the shaders).
+- Young: three at a time, feed 8 points (fruit and insects count 2), at most 4 a day; grown by morning, then you play one of them and pick one trait of three. Ten traits, kept in the save as bits for later chapters.
+- Day 12: the asteroid (`Impact.cs`). Burrow under the log from day 10; 1 survivor + 1 per 4 buried. Then the year after, an end card, and a new line that keeps the traits.
+For Dan to check: is winter too hard or too easy, is three and a half minutes on the last day right, are the traits worth it, sounds (never listened to).
+
+## Later chapters (agreed as ideas, not started)
+Single cell; fish to land (Tiktaalik, hunted by Hyneria); burrowing ancestor after the worst extinction (Thrinaxodon, hunted by Proterosuchus); after the dinosaurs (Teilhardina). Dan's pictures are in `SourceArt/Images/c_*.png`. Watch out: in the Tiktaalik picture the far hind fin shows above the back; it must not become a back fin in 3D.

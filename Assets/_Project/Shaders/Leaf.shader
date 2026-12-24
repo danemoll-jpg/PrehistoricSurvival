@@ -25,6 +25,9 @@ Shader "PS/Leaf"
             half4 t = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv); float2 d = fwidth(uv * _MainTex_TexelSize.zw); float mip = max(0, log2(max(d.x, d.y)));
             t.a *= 1 + mip * 0.22; clip(t.a - _Cut); return t;
         }
+        half Moss(float2 uv) { return step(0.75, uv.x) * step(0.5, uv.y) * step(uv.y, 0.75); }
+        // autumn, winter and fire take whole leaves, never moss, and little of what grows on the ground
+        void Gone(float2 uv, half shade, float3 wp) { half h = frac(shade * 97.31), high = saturate((wp.y - 9) / 6); clip(h - _PsSeason.z * lerp(lerp(0.15, 0.45, _PsSeason2.y), 1.02, high) + Moss(uv) * 2); }
         ENDHLSL
         Pass
         {
@@ -41,7 +44,10 @@ Shader "PS/Leaf"
             #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
             half4 frag(V i, bool front:SV_IsFrontFace):SV_Target
             {
-                Near(i); half4 t = Tex(i.uv); half3 c = t.rgb * _Tint.rgb * i.c.g; half moss = step(0.75, i.uv.x) * step(0.5, i.uv.y) * step(i.uv.y, 0.75); c *= lerp(1, half3(0.66, 0.82, 0.50) * lerp(0.25, 1.05, saturate((frac(i.uv.y * 4) - 0.03) * 2.6)), moss); c = lerp(c, c * half3(1.5, 1.05, 0.4), i.c.b);
+                Near(i); Gone(i.uv, i.c.g, i.wp); half4 t = Tex(i.uv); half3 c = t.rgb * _Tint.rgb * i.c.g; half moss = step(0.75, i.uv.x) * step(0.5, i.uv.y) * step(i.uv.y, 0.75); c *= lerp(1, half3(0.66, 0.82, 0.50) * lerp(0.25, 1.05, saturate((frac(i.uv.y * 4) - 0.03) * 2.6)), moss); half h = frac(i.c.g * 41.7), lum = dot(c, half3(0.3, 0.55, 0.15)); half3 fall = h > 0.6 ? half3(2.1, 0.62, 0.22) : half3(2.0, 1.25, 0.22); c = lerp(c, lum * fall, saturate(_PsSeason.x * (0.35 + h)) * (1 - 0.75 * moss));
+                c = lerp(c, c * half3(0.95, 1.22, 0.75), _PsSeason2.x * (1 - moss)); c = lerp(c, half3(0.72, 0.78, 0.86) * (0.5 + 1.2 * lum), _PsSeason.y * i.c.a * lerp(0.42, 0.55, moss));
+                half low = 1 - saturate((i.wp.y - 9) / 6), green = saturate((c.g - c.r) * 14); c = lerp(c, lum * half3(0.20, 0.19, 0.18), _PsSeason.w * (1 - low * green * _PsSeason2.y)); c = lerp(c, c * half3(0.95, 1.5, 0.6), _PsSeason2.y * low * green);
+                c = lerp(c, c * half3(1.5, 1.05, 0.4), i.c.b);
                 half3 n = normalize(i.n); n = front || moss > 0.5 ? n : -n;
                 half3 tr = c * c * _Trans * half3(1.5, 1.6, 0.6) * (1 - 0.82 * moss);
                 return PsLit(i.wp, i.cs, n, c, lerp(0.28 + 0.3 * _PsWet.x, 0.04, moss), 1, i.c.a, tr);
@@ -55,8 +61,8 @@ Shader "PS/Leaf"
             #pragma vertex sv
             #pragma fragment sf
             #pragma multi_compile_instancing
-            V sv(A i) { UNITY_SETUP_INSTANCE_ID(i); V o=(V)0; o.wp = Pos(i); o.cs = PsShadowClip(o.wp, 0); o.uv = i.uv; return o; }
-            half4 sf(V i):SV_Target { clip(SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv).a - 0.35); return 0; }
+            V sv(A i) { UNITY_SETUP_INSTANCE_ID(i); V o=(V)0; o.wp = Pos(i); o.cs = PsShadowClip(o.wp, 0); o.uv = i.uv; o.c = i.c; return o; }
+            half4 sf(V i):SV_Target { Gone(i.uv, i.c.g, i.wp); clip(SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv).a - 0.35); return 0; }
             ENDHLSL
         }
         Pass
@@ -66,7 +72,7 @@ Shader "PS/Leaf"
             #pragma vertex vert
             #pragma fragment df
             #pragma multi_compile_instancing
-            half4 df(V i):SV_Target { Near(i); Tex(i.uv); return i.cs.z; }
+            half4 df(V i):SV_Target { Near(i); Gone(i.uv, i.c.g, i.wp); Tex(i.uv); return i.cs.z; }
             ENDHLSL
         }
         Pass
@@ -76,7 +82,7 @@ Shader "PS/Leaf"
             #pragma vertex vert
             #pragma fragment nf
             #pragma multi_compile_instancing
-            half4 nf(V i, bool front:SV_IsFrontFace):SV_Target { Near(i); Tex(i.uv); return half4(normalize(i.n) * (front ? 1 : -1), 0); }
+            half4 nf(V i, bool front:SV_IsFrontFace):SV_Target { Near(i); Gone(i.uv, i.c.g, i.wp); Tex(i.uv); return half4(normalize(i.n) * (front ? 1 : -1), 0); }
             ENDHLSL
         }
     }
