@@ -8,7 +8,7 @@ using UnityEngine.Rendering.Universal;
 namespace Prehistoric.EditorTools
 {
     // Puts everything that lives into the forest: you, your family, the hunters, the giants, food, the rules and the screen.
-    public static class GameRig
+    public static partial class GameRig
     {
         const string Art = "Assets/_Project/Art/", Gen = "Assets/_Project/Generated/"; static readonly string[] FoodNames = { "ginkgo_seed", "cone", "fruit", "beetle", "grub" }; // order of enum Food
 
@@ -21,8 +21,8 @@ namespace Prehistoric.EditorTools
             }
             foreach (var f in Directory.GetFiles(Art, "*.fbx", SearchOption.AllDirectories))
             {
-                var p = f.Replace('\\', '/'); var mi = (ModelImporter)AssetImporter.GetAtPath(p); if (mi.isReadable && mi.materialImportMode == ModelImporterMaterialImportMode.None && !mi.importAnimation) continue;
-                mi.isReadable = true; mi.materialImportMode = ModelImporterMaterialImportMode.None; mi.importAnimation = false; mi.animationType = p.Contains("Animals") ? ModelImporterAnimationType.Generic : ModelImporterAnimationType.None; mi.avatarSetup = ModelImporterAvatarSetup.NoAvatar; mi.optimizeGameObjects = false; mi.importTangents = ModelImporterTangents.CalculateMikk; mi.SaveAndReimport();
+                var p = f.Replace('\\', '/'); var mi = (ModelImporter)AssetImporter.GetAtPath(p); if (mi.isReadable && mi.materialImportMode == ModelImporterMaterialImportMode.None && !mi.importAnimation && mi.bakeAxisConversion == (p.Contains("minnow") || p.Contains("millipede") || p.Contains("worm"))) continue;
+                mi.isReadable = true; mi.materialImportMode = ModelImporterMaterialImportMode.None; mi.importAnimation = false; mi.bakeAxisConversion = p.Contains("minnow") || p.Contains("millipede") || p.Contains("worm"); mi.animationType = p.Contains("Animals") ? ModelImporterAnimationType.Generic : ModelImporterAnimationType.None; mi.avatarSetup = ModelImporterAvatarSetup.NoAvatar; mi.optimizeGameObjects = false; mi.importTangents = ModelImporterTangents.CalculateMikk; mi.SaveAndReimport();
             }
         }
         static Material Skin(string dir, string n, float smooth, Color? tint = null)

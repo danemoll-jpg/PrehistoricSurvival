@@ -8,6 +8,23 @@ float4 _PsWind;   // xz direction, w strength
 half4 _PsSeason, _PsSeason2; // autumn, frost, share of leaves gone, burnt; spring, the year after
 half4 _PsWet;     // x = how wet everything is
 
+float4 _PsWater;  // the river: height of its surface, how fast light fades, strength of the moving light patterns, 1 = there is water (0 in the forest)
+half4 _PsMurk;    // colour of the murk, density
+float PsHash(float2 p) { p = frac(p * float2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return frac((p.x + p.y) * p.x * 17.13); }
+float PsNoise2(float2 x) { float2 i = floor(x), f = frac(x); f = f * f * (3 - 2 * f); return lerp(lerp(PsHash(i), PsHash(i + float2(1, 0)), f.x), lerp(PsHash(i + float2(0, 1)), PsHash(i + float2(1, 1)), f.x), f.y); }
+// bright nets of light that ripples throw on the bottom
+half PsCaustic(float2 p, float t)
+{
+    float2 q = fmod(abs(p) + 31.4, 6.2831853) - 250.0, i = q; float c = 1;
+    for (int n = 0; n < 4; n++) { float a = t * (1.0 - 3.5 / (n + 1.0)); i = q + float2(cos(a - i.x) + sin(a + i.y), sin(a - i.y) + cos(a + i.x)); c += 1.0 / length(float2(q.x / (sin(i.x + a) / 0.005), q.y / (cos(i.y + a) / 0.005))); }
+    c = 1.17 - pow(c / 4, 1.4); return saturate(pow(abs(c), 8.0));
+}
+half3 PsSunk(half3 rgb, float3 wpos, half3 n)
+{
+    float dep = _PsWater.x - wpos.y; if (_PsWater.w < 0.5 || dep <= 0) return rgb;
+    float3 L = _MainLightPosition.xyz; float2 q = wpos.xz - L.xz / max(L.y, 0.35) * dep; half c = PsCaustic(q * 0.42, _Time.y * 0.55) * saturate(n.y * 0.8 + 0.35) * exp(-dep * 0.05);
+    return rgb * exp(-dep * _PsWater.y * half3(1.35, 1.0, 1.7)) * (0.72 + c * _PsWater.z);
+}
 half3 PsAmbient(half3 n) { return n.y > 0 ? lerp(_PsAmbMid.rgb, _PsAmbTop.rgb, n.y) : lerp(_PsAmbMid.rgb, _PsAmbLow.rgb, -n.y); }
 
 // vis = share of the sky this point can see (baked per vertex, or probed for moving things)
@@ -24,7 +41,7 @@ half4 PsLit(float3 wpos, float4 cs, half3 n, half3 albedo, half smooth, half ao,
     bounce += trans * l.color * l.shadowAttenuation * (back * 0.75 + see * 0.9);
     bounce += trans * _PsAmbTop.rgb * vis * 0.35;
     #endif
-    return UniversalFragmentPBR(d, albedo, 0, 0, smooth, ao * vis, bounce, 1);
+    half4 lit = UniversalFragmentPBR(d, albedo, 0, 0, smooth, ao * vis, bounce, 1); lit.rgb = PsSunk(lit.rgb, wpos, d.normalWS); return lit;
 }
 
 float3 PsWindOffset(float3 p, float w)

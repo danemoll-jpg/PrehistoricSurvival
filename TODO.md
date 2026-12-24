@@ -1,4 +1,11 @@
-# Active plan: Prehistoric Survival
+# Active plan: Primal Legacy
+
+## Round 4 (2026-12-24): fish to land, the new name, the new launcher
+- New name and two posters from Dan. Launcher as in 7: The Observer; Steam pictures; the poster is the first page of the game.
+- Chapter "Out of the water": Tiktaalik in a drying river. Hunt small fish by drifting in slowly, come up for air, haul out on to the mud, eat worms and millipedes there, rest in hollow logs. Hyneria feels movement: warned first, safe in the shallows, on land, in a log or lying still. The water falls every day; cross the dry run to the small pool, then over land by three wet hollows to the lake; full grown at 24 meals, lay eggs, choose one gift (stronger legs, breath, grip) that later chapters keep.
+- An automatic player finishes it in about 9 minutes of play; a person will need longer.
+- Liberty taken: Tiktaalik lived about 375 million years ago in Arctic Canada, Hyneria about 360 million years ago in Pennsylvania.
+For Dan to check: is hunting fun or fiddly, is Hyneria fair, is the walk clear, is it long enough, the sounds (never listened to), Steam Deck (never tried).
 
 ## Round 1: first playable (built 2026-12-24, not yet played by the owner)
 - done: hollow with nest, family and a store you can see; home limb; laurel, ginkgo and plane trees to climb; forest floor; fallen log to hide in; far forest; mist, light shafts, day, dusk, night, rain.
@@ -6,7 +13,7 @@
 - done: Acheroraptor hunts on the ground, tree snake on the laurel limb, T. rex and Triceratops walk past.
 - done: 44 sounds; controller and keyboard.
 - done: automatic playthrough with pictures (`Tools/check.sh`).
-- not done: Steam Deck never tried (a lighter picture switches on by itself there); launcher and automatic updates; music.
+- not done: Steam Deck never tried (a lighter picture switches on by itself there); music.
 
 ## For Dan to check
 1. How walking, climbing and jumping feel with the controller.
@@ -30,4 +37,4 @@ Dan chose "A": finish this chapter so that later chapters can reuse it ("keep go
 For Dan to check: is winter too hard or too easy, is three and a half minutes on the last day right, are the traits worth it, sounds (never listened to).
 
 ## Later chapters (agreed as ideas, not started)
-Single cell; fish to land (Tiktaalik, hunted by Hyneria); burrowing ancestor after the worst extinction (Thrinaxodon, hunted by Proterosuchus); after the dinosaurs (Teilhardina). Dan's pictures are in `SourceArt/Images/c_*.png`. Watch out: in the Tiktaalik picture the far hind fin shows above the back; it must not become a back fin in 3D.
+Single cell; burrowing ancestor after the worst extinction (Thrinaxodon, hunted by Proterosuchus); after the dinosaurs (Teilhardina). Dan's pictures are in `SourceArt/Images/c_*.png`. Watch out: in the Tiktaalik picture the far hind fin shows above the back; it must not become a back fin in 3D.

@@ -1,7 +1,7 @@
 // Food, creatures and other moving things: normal textured models, lit like the world. _Vis (sky seen) is set per object by SkyProbe.cs.
 Shader "PS/Prop"
 {
-    Properties { _MainTex("Colour",2D)="white"{} [Normal]_Nrm("Normal",2D)="bump"{} _Rough("Roughness",2D)="white"{} _Tint("Tint",Color)=(1,1,1,1) _Smooth("Smoothness scale",Range(0,1))=0.8 _Vis("Sky seen",Range(0,1))=1 _Glow("Highlight",Range(0,1))=0 }
+    Properties { _MainTex("Colour",2D)="white"{} [Normal]_Nrm("Normal",2D)="bump"{} _Rough("Roughness",2D)="white"{} _Tint("Tint",Color)=(1,1,1,1) _Smooth("Smoothness scale",Range(0,1))=0.8 _Vis("Sky seen",Range(0,1))=1 _Glow("Highlight",Range(0,1))=0 _Swim("Bend: size, waves, speed, phase",Vector)=(0,0,0,0) }
     SubShader
     {
         Tags{"RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" "Queue"="Geometry"}
@@ -9,11 +9,11 @@ Shader "PS/Prop"
         #include "PSCommon.hlsl"
         TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex); TEXTURE2D(_Nrm); TEXTURE2D(_Rough);
         CBUFFER_START(UnityPerMaterial)
-        half4 _Tint; half _Smooth, _Vis, _Glow;
+        half4 _Tint; half _Smooth, _Vis, _Glow; float4 _Swim;
         CBUFFER_END
         struct A { float4 v:POSITION; float3 n:NORMAL; float4 t:TANGENT; float2 uv:TEXCOORD0; };
         struct V { float4 cs:SV_POSITION; float3 wp:TEXCOORD0; half3 n:TEXCOORD1; half4 t:TEXCOORD2; float2 uv:TEXCOORD3; };
-        V vert(A i) { V o; o.wp = TransformObjectToWorld(i.v.xyz); o.cs = TransformWorldToHClip(o.wp); o.n = TransformObjectToWorldNormal(i.n); o.t = half4(TransformObjectToWorldDir(i.t.xyz), i.t.w * GetOddNegativeScale()); o.uv = i.uv; return o; }
+        V vert(A i) { V o; if (_Swim.x > 0) i.v.x += sin(_Time.y * _Swim.z + _Swim.w + i.v.z * _Swim.y) * _Swim.x * saturate(0.6 - i.v.z); o.wp = TransformObjectToWorld(i.v.xyz); o.cs = TransformWorldToHClip(o.wp); o.n = TransformObjectToWorldNormal(i.n); o.t = half4(TransformObjectToWorldDir(i.t.xyz), i.t.w * GetOddNegativeScale()); o.uv = i.uv; return o; }
         ENDHLSL
         Pass
         {

@@ -13,7 +13,7 @@ namespace Prehistoric.EditorTools
 {
     // Builds the whole forest scene from nothing (re-runnable, about a minute). 1 unit = 10 cm. The home tree stands at the origin, the hollow is 12 m up
     // and opens towards +z, where the sun rises. All meshes go into Assets/_Project/Generated (not committed: rebuilt by this).
-    public static class WorldBuilder
+    public static partial class WorldBuilder
     {
         const string Gen = "Assets/_Project/Generated/", Art = "Assets/_Project/Art/";
         static Vector3 V(float x, float y, float z) => new Vector3(x, y, z);

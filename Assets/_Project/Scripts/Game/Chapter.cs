@@ -21,7 +21,7 @@ namespace Prehistoric
         static readonly float[][] Share = { new[] { .62f, .66f, .85f, .75f, .7f }, new[] { .98f, .95f, .55f, .5f, .5f }, new[] { .20f, .34f, .04f, .06f, .45f }, new[] { .30f, .40f, .35f, .95f, .9f } };
         public Light nestLight; public Impact impact; public Kin[] young;
         public Season Now => (Season)Mathf.Clamp((D.day - 1) / SeasonDays, 0, 3); public int DayIn => (D.day - 1) % SeasonDays + 1; public static int Tonight(int day) => day < 1 ? 5 : day > LastDay ? 0 : Night[day - 1]; public int WinterNeeds => Night[6] + Night[7] + Night[8];
-        public bool Has(Trait t) => (D.traits & (1 << (int)t)) != 0; public static int Cheeks => 4 + (I && I.Has(Trait.Cheeks) ? 2 : 0); public int TraitCount { get { int n = 0; for (int i = 0; i < Traits.Length; i++) if (Has((Trait)i)) n++; return n; } }
+        public bool Has(Trait t) => ((D.traits | Chapters.Kept) & (1 << (int)t)) != 0; public static int Cheeks => 4 + (I && I.Has(Trait.Cheeks) ? 2 : 0); public int TraitCount { get { int n = 0; for (int i = 0; i < Traits.Length; i++) if (Has((Trait)i)) n++; return n; } }
         public Trait[] Offer { get; private set; } public int OfferAt { get; private set; } public bool Choosing => Offer != null && Card == null && !Dead; public bool Epilogue { get; private set; } public bool Summary { get; private set; } public bool Burrow => D.day >= BurrowDay && !Epilogue;
         public Vector3 Nest => young != null && young.Length > 0 ? young[0].transform.position : W.den; float tookAt = -9; readonly Queue<(string text, float secs)> reel = new Queue<(string, float)>(); float epi; Vector3 epiFrom;
 

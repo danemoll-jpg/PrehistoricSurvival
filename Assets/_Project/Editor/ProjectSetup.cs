@@ -11,10 +11,10 @@ namespace Prehistoric.EditorTools
     // Project settings, render pipeline and texture import settings, made the same way every time (re-runnable). See CLAUDE.md for the commands.
     public static class ProjectSetup
     {
-        public const string Set = "Assets/_Project/Settings/", Tex = "Assets/_Project/Art/Textures/", Scene = "Assets/_Project/Scenes/Forest.unity";
+        public const string Set = "Assets/_Project/Settings/", Tex = "Assets/_Project/Art/Textures/", Scene = "Assets/_Project/Scenes/Forest.unity"; public static readonly string[] Scenes = { "Assets/_Project/Scenes/Title.unity", Scene, "Assets/_Project/Scenes/River.unity" };
         public static void Run()
         {
-            PlayerSettings.companyName = "Prehistoric Survival"; PlayerSettings.productName = "Prehistoric Survival"; PlayerSettings.colorSpace = ColorSpace.Linear;
+            Name(); PlayerSettings.colorSpace = ColorSpace.Linear;
             var so = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset")[0]); so.FindProperty("activeInputHandler").intValue = 1; so.ApplyModifiedPropertiesWithoutUndo();
             PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow; PlayerSettings.defaultScreenWidth = 1920; PlayerSettings.defaultScreenHeight = 1080; PlayerSettings.visibleInBackground = true; PlayerSettings.runInBackground = true;
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);
@@ -22,6 +22,7 @@ namespace Prehistoric.EditorTools
             if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.StandaloneWindows64) EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Standalone, BuildTarget.StandaloneWindows64);
             Textures(); Pipeline(); AssetDatabase.SaveAssets(); Debug.Log("[Setup] done");
         }
+        static void Name() { PlayerSettings.companyName = PlayerSettings.productName = "Primal Legacy"; PlayerSettings.bundleVersion = GameVersion.Version; var ic = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/_Project/Art/Title/icon.png"); if (ic) PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { ic }, IconKind.Any); }
         static void Textures()
         {
             foreach (var f in Directory.GetFiles(Tex, "*.png"))
@@ -61,9 +62,10 @@ namespace Prehistoric.EditorTools
         }
         public static void Build()
         {
-            string dir = Path.GetFullPath(System.Environment.GetEnvironmentVariable("PS_BUILD") ?? "Builds/Windows"); Directory.CreateDirectory(dir);
-            var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { Scene }, locationPathName = dir + "/PrehistoricSurvival.exe", target = BuildTarget.StandaloneWindows64 });
-            Debug.Log($"BUILD {r.summary.result} errors {r.summary.totalErrors} size {r.summary.totalSize / 1048576} MB in {r.summary.totalTime.TotalSeconds:0} s"); if (Application.isBatchMode) EditorApplication.Exit(r.summary.result == BuildResult.Succeeded ? 0 : 1);
+            Name(); AssetDatabase.SaveAssets(); string dir = Path.GetFullPath(System.Environment.GetEnvironmentVariable("PS_BUILD") ?? "Builds/Windows"); Directory.CreateDirectory(dir);
+            var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = System.Array.FindAll(Scenes, File.Exists), locationPathName = dir + "/PrimalLegacy.exe", target = BuildTarget.StandaloneWindows64 });
+            if (File.Exists("Builds/Launcher/PrehistoricSurvival.exe")) File.Copy("Builds/Launcher/PrehistoricSurvival.exe", dir + "/PrehistoricSurvival.exe", true); Directory.CreateDirectory(dir + "/Artwork"); foreach (var f in Directory.GetFiles("SourceArt/Title/Artwork")) File.Copy(f, dir + "/Artwork/" + Path.GetFileName(f), true);
+            File.WriteAllText(dir + "/BUILD_INFO.txt", $"Primal Legacy {GameVersion.Version} (build {GameVersion.Build}), {r.summary.result}\n"); Debug.Log($"BUILD {r.summary.result} errors {r.summary.totalErrors} size {r.summary.totalSize / 1048576} MB in {r.summary.totalTime.TotalSeconds:0} s"); if (Application.isBatchMode) EditorApplication.Exit(r.summary.result == BuildResult.Succeeded ? 0 : 1);
         }
     }
 }

@@ -44,5 +44,11 @@
  "c_edmontosaurus": {
   "tris": 40000,
   "tex": "2k"
+ },
+ "c_tiktaalik": {
+  "tris": 30000
+ },
+ "c_hyneria": {
+  "tris": 30000
  }
 }

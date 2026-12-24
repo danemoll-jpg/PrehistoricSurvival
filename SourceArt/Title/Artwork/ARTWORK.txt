@@ -1,0 +1,11 @@
+Primal Legacy: the pictures for Steam (after adding PrimalLegacyLauncher.exe as a non-Steam game)
+
+In Steam: right-click the game in the library > Manage > Set custom artwork.
+  Steam-Grid-Portrait.png    600 x 900    the library picture
+  Steam-Grid-Landscape.png   920 x 430    the wide picture (recent games)
+  Steam-Hero.png             1920 x 620   the header behind the title
+  Steam-Logo.png             transparent  the title over the header
+  PrimalLegacy-Icon.png                   the icon (Properties > the small square beside the name)
+  PrimalLegacy-Cover.png                  the launcher's own picture
+
+The game keeps these up to date with every new version.

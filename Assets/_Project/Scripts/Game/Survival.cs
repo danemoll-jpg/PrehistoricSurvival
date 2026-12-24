@@ -15,7 +15,7 @@ namespace Prehistoric
         AudioSource aForest, aNight, aRain, aDen, aHeart, aWind;
         public bool Safe => W.InDen(P.transform.position); public int Need => Tonight(D.day); public bool Hungry => D.food < .25f;
 
-        void Awake() { I = this; file = Path.Combine(GameArgs.Value("-psCheck") ?? GameArgs.Value("-racerTestSave") ?? Application.persistentDataPath, "save.json"); if (File.Exists(file) && !GameArgs.Has("-new")) try { D = JsonUtility.FromJson<Data>(File.ReadAllText(file)) ?? D; } catch { D = new Data(); } if (D.morning == 0) D.morning = D.day; if (D.day > LastDay) D.day = LastDay; }
+        void Awake() { I = this; file = Path.Combine(Chapters.Folder, "save.json"); if (File.Exists(file) && !GameArgs.Has("-new")) try { D = JsonUtility.FromJson<Data>(File.ReadAllText(file)) ?? D; } catch { D = new Data(); } if (D.morning == 0) D.morning = D.day; if (D.day > LastDay) D.day = LastDay; }
         void Start()
         {
             W = WorldInfo.I; P = Climber.I; Daylight.I.hour = D.hour; Daylight.I.day = D.day; P.Place(W.den + new Vector3(-1.6f, .3f, -3.6f), new Vector3(.35f, 0, 1)); Cursor.lockState = GameArgs.Has("-psCheck") ? CursorLockMode.None : CursorLockMode.Locked;
@@ -56,7 +56,7 @@ namespace Prehistoric
 
         void Update()
         {
-            if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused) Save(); } if (Paused) { if (Pad.Quit) Application.Quit(); return; }
+            if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused) Save(); } if (Paused) { if (Pad.Quit) Chapters.Open(null); return; }
             float dt = Time.deltaTime, h = Daylight.I.hour; NoteT -= dt; HurtT -= dt * 1.2f; hurtWait -= dt; if (rumble > 0 && (rumble -= dt) <= 0) Pad.Rumble(0, 0);
             if (!Epilogue && Card != null && (cardT -= dt) < 0) { Card = null; if (Dead) NewLife(); } if (!Epilogue) Black = Mathf.MoveTowards(Black, Dead && cardT < 5.6f || Asleep && sleepT > .4f ? 1 : 0, dt * .8f); if (Reel(dt)) return; if (Asleep) { Sleep(dt); return; } if (Choosing) { Choose3(); Sounds(dt); return; } if (Dead) { Sounds(dt); return; } h = Daylight.I.hour;
             if (D.day == LastDay && h >= Impact.Hour && h < 20 && !impact.Running && !D.ended) impact.Begin(); if (!Asleep && Daylight.I.day > D.morning && h >= 6.5f) Morning(false); bool cold = Now == Season.Winter && !Safe && !Has(Trait.Fur);

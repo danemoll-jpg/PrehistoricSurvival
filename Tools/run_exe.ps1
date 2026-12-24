@@ -6,7 +6,7 @@
 # The game must mute itself from its first frame for test runs (-mute in Prehistoric Survival from Round 1); the printed
 # AUDIO PEAK is the proof and must be 0.
 param([Parameter(Mandatory = $true)][string]$Exe, [string]$GameArgs = "", [Parameter(Mandatory = $true)][string]$Log,
-      [int]$Width = 1920, [int]$Height = 1080, [int]$TimeoutSec = 1800, [string]$RegKey = "HKCU\Software\Prehistoric Survival\Prehistoric Survival")
+      [int]$Width = 1920, [int]$Height = 1080, [int]$TimeoutSec = 1800, [string]$RegKey = "HKCU\Software\Primal Legacy\Primal Legacy")
 $tmp = Join-Path $env:TEMP ("he_reg_" + [guid]::NewGuid().ToString("N") + ".reg")
 cmd /c "reg query `"$RegKey`" >nul 2>&1"; $hadKey = ($LASTEXITCODE -eq 0)
 if ($hadKey) { cmd /c "reg export `"$RegKey`" `"$tmp`" /y >nul 2>&1" }

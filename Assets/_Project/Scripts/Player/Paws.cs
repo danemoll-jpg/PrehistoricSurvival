@@ -17,7 +17,7 @@ namespace Prehistoric
             for (int i = 0; i < 2; i++) { a[i].SetParent(transform, true); a[i].localScale *= size; } l1 = Vector3.Distance(a[0].position, b[0].position); l2 = Vector3.Distance(b[0].position, c[0].position);
             skin.sharedMesh = Cut(skin.sharedMesh, skin.bones); skin.updateWhenOffscreen = true; Fur.Dress(skin, fur, 26, .024f, 420); foreach (var r in GetComponentsInChildren<Renderer>()) if (r != skin) r.enabled = false; gameObject.AddComponent<SkyProbe>().up = .7f; init = true;
         }
-        static Mesh Cut(Mesh m, Transform[] bones)
+        public static Mesh Cut(Mesh m, Transform[] bones)
         {
             var o = Instantiate(m); var w = m.boneWeights; var keep = new bool[w.Length]; for (int i = 0; i < w.Length; i++) { float s = 0; void A(int b, float v) { if (bones[b].name.StartsWith("arm") || bones[b].name.StartsWith("hand")) s += v; } A(w[i].boneIndex0, w[i].weight0); A(w[i].boneIndex1, w[i].weight1); A(w[i].boneIndex2, w[i].weight2); A(w[i].boneIndex3, w[i].weight3); keep[i] = s > .5f; }
             // only arm bones may move what is left

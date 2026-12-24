@@ -6,7 +6,7 @@ namespace Prehistoric
     // All controls, controller first. The check (Check.cs) can press them too.
     public static class Pad
     {
-        public static bool Scripted; public static Vector2 SMove, SLook; public static bool SJump, SRun, SUse, SEat, SFreeze, SSniff; public static int SPick;
+        public static bool Scripted; public static Vector2 SMove, SLook; public static bool SJump, SRun, SUse, SEat, SFreeze, SSniff, SHold; public static int SPick;
         static Gamepad G => Gamepad.current; static Keyboard K => Keyboard.current;
         public static bool UsingPad => Gamepad.all.Count > 0;
         static Vector2 Dead(Vector2 v, float d) { float m = v.magnitude; return m < d ? Vector2.zero : v / m * Mathf.Clamp01((m - d) / (.95f - d)); }
@@ -24,6 +24,7 @@ namespace Prehistoric
         /// <summary>-1 / +1 once per push of the left stick, for choosing on a card</summary>
         public static int Flick { get { if (flickFrame == Time.frameCount) return flickVal; flickFrame = Time.frameCount; float x = Move.x; flickVal = Mathf.Abs(x) > .6f && Mathf.Abs(flickWas) < .4f ? (int)Mathf.Sign(x) : 0; if (Mathf.Abs(x) < .4f || flickVal != 0) flickWas = x; return flickVal; } }
         public static bool Use => Scripted ? Tap(ref SUse) : (G != null && G.buttonWest.wasPressedThisFrame) || (K != null && K.eKey.wasPressedThisFrame);
+        public static bool UseHeld => Scripted ? SHold : (G != null && G.buttonWest.isPressed) || (K != null && K.eKey.isPressed);
         public static bool Eat => Scripted ? Tap(ref SEat) : (G != null && G.buttonNorth.wasPressedThisFrame) || (K != null && K.qKey.wasPressedThisFrame);
         public static bool Pause => (G != null && G.startButton.wasPressedThisFrame) || (K != null && K.escapeKey.wasPressedThisFrame);
         public static bool Quit => (G != null && G.selectButton.wasPressedThisFrame) || (K != null && K.f10Key.wasPressedThisFrame);

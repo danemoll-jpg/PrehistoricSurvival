@@ -33,11 +33,28 @@ Shader "Hidden/PS/Mist"
             half4 frag(Varyings i):SV_Target
             {
                 float raw; float3 w = World(i.texcoord, raw), o = _WorldSpaceCameraPos, d = w - o; float len = length(d); d /= len;
-                len = min(len, 1400); float end = min(len, _MistQ.x);
+                len = min(len, 1400);
+                // the river: how much of this ray runs through water, and is that the near or the far part
+                float wet = 0; bool under = false;
+                if (_PsWater.w > 0.5) { under = o.y < _PsWater.x; float tw = abs(d.y) > 1e-5 ? (_PsWater.x - o.y) / d.y : -1; if (tw < 0) tw = 1e9; if (under) wet = min(len, tw); else if (tw < len) { wet = len - tw; len = tw; } }
+                float end = min(len, _MistQ.x);
                 float2 px = i.positionCS.xy + 5.588238 * fmod(_MistQ.z, 32); float j = frac(52.9829189 * frac(dot(px, float2(0.06711056, 0.00583715))));
                 Light sun = GetMainLight(); float c = dot(d, sun.direction), g = _MistP.w;
                 float ph = (1 - g * g) / pow(max(1 + g * g - 2 * g * c, 1e-3), 1.5) * 0.3 + 0.16;
-                const int N = 28; float3 sum = 0; float T = 1, prev = 0;
+                const int N = 28; float3 sum = 0; float T = 1, prev = 0; float3 sd = sun.direction; sd.y = max(sd.y, 0.3); float sunny = saturate(sun.direction.y * 3);
+                if (under)
+                {
+                    float we = min(wet, 5.0 / _PsMurk.w);
+                    for (int s = 0; s < N; s++)
+                    {
+                        float f = (s + j) / N, t = we * f * f, nxt = we * ((s + 1.0) / N) * ((s + 1.0) / N), dt = nxt - prev; prev = nxt; float3 p = o + d * t; float dep = _PsWater.x - p.y;
+                        float dens = _PsMurk.w * (0.65 + 0.7 * Noise(p * 0.09 + float3(0, _Time.y * 0.05, _Time.y * 0.15))); float2 q = p.xz + sd.xz / sd.y * dep; // where this light came in through the surface
+                        float ray = PsNoise2(q * 0.55 + _Time.y * 0.35) * PsNoise2(q * 0.21 - _Time.y * 0.22); ray = saturate(ray * 3.2 - 0.55); half sh = MainLightRealtimeShadow(TransformWorldToShadowCoord(p));
+                        float a = 1 - exp(-dens * dt), lit = exp(-dep * _PsWater.y * 1.2); sum += T * a * lit * (_MistSun.rgb * _PsMurk.rgb * (ph * sh * ray * 2.4 + 0.10) + _PsMurk.rgb * _PsAmbTop.rgb * 0.42); T *= 1 - a;
+                    }
+                    float air = len - wet; if (air > 0) { float a = 1 - exp(-_MistP.x * 0.7 * air); sum += T * a * (_MistSun.rgb * ph * 0.3 + _MistSky.rgb); T *= 1 - a; }
+                    return half4(sum, T);
+                }
                 for (int s = 0; s < N; s++)
                 {
                     float f = (s + j) / N, t = end * f * f; float nxt = end * ((s + 1.0) / N) * ((s + 1.0) / N), dt = nxt - prev; prev = nxt;
@@ -52,6 +69,7 @@ Shader "Hidden/PS/Mist"
                 {   // past the shadow map: plain haze
                     float a = 1 - exp(-_MistQ.y * (len - end)); sum += T * a * (_MistSun.rgb * ph * 0.42 + _MistSky.rgb * 1.15); T *= 1 - a;
                 }
+                if (wet > 0) { float a = 1 - exp(-_PsMurk.w * wet), dep = wet * abs(d.y); sum += T * a * exp(-dep * _PsWater.y * 0.6) * _PsMurk.rgb * (_MistSun.rgb * 0.16 * sunny + _PsAmbTop.rgb * 0.38); T *= 1 - a; }
                 return half4(sum, T);
             }
             ENDHLSL

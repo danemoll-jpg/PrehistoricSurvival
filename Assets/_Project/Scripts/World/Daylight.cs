@@ -26,7 +26,7 @@ namespace Prehistoric
             new Look{h=24,   sun=C(.45f,.6f,1f), inten=.35f, top=C(.010f,.017f,.045f), low=C(.03f,.05f,.10f), amb=C(.05f,.075f,.14f), mist=C(.018f,.03f,.058f), dens=.0045f},
         };
         public bool Night => hour < 5.6f || hour > 19.9f;
-        public int day = 1; public float autumn, winter, flash, fire, ash, nightEyes; public static float LeafLoss, Char; // season and the last day, all 0..1
+        public int day = 1; public float autumn, winter, flash, fire, ash, nightEyes; public float haze = 1; public static float LeafLoss, Char; // season and the last day, all 0..1
         int frame;
 
         void OnEnable() { I = this; Apply(); }
@@ -57,9 +57,9 @@ namespace Prehistoric
             if (door) { door.color = Color.Lerp(amb, sc, .45f); door.intensity = 46f * (amb.g + inten * .07f); }
             Shader.SetGlobalVector("_PsWind", new Vector4(.8f, .6f, 0, Mathf.Lerp(.35f, 1f, rain))); Shader.SetGlobalVector("_PsWet", new Vector4(rain, 0, 0, 0));
             Shader.SetGlobalVector("_MistSun", sc * inten * 0.42f); Shader.SetGlobalVector("_MistSky", mist * dim);
-            float dens = Mathf.Lerp(a.dens, b.dens, t) * (1 + rain * .8f) * thick;
+            float dens = Mathf.Lerp(a.dens, b.dens, t) * (1 + rain * .8f) * thick * haze;
             Shader.SetGlobalVector("_MistP", new Vector4(dens, 0.0035f, 0, 0.62f)); Shader.SetGlobalVector("_MistQ", new Vector4(300f, dens * 0.8f, Application.isPlaying ? Time.frameCount % 32 : 0, 0));
-            if (sky) { sky.SetVector("_SkyTop", skT * dim); sky.SetVector("_SkyLow", skL * dim); sky.SetVector("_SkySun", sc * inten * .3f * (1 - rain)); }
+            Shader.SetGlobalVector("_PsSkyTop", skT * dim); Shader.SetGlobalVector("_PsSkyLow", skL * dim); if (sky) { sky.SetVector("_SkyTop", skT * dim); sky.SetVector("_SkyLow", skL * dim); sky.SetVector("_SkySun", sc * inten * .3f * (1 - rain)); }
         }
     }
 }
