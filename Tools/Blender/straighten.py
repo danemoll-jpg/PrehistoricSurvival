@@ -1,0 +1,15 @@
+# A model made in mid-turn is laid straight along y before it gets bones.  blender -b -P Tools/Blender/straighten.py -- c_didelphodon   (writes <name>_s/model.glb beside it)
+import bpy, sys, os, shutil, numpy as np
+R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+for n in sys.argv[sys.argv.index('--')+1:]:
+    bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=f"{R}/SourceArt/Meshy/{n}/model.glb"); ob=[o for o in bpy.data.objects if o.type=='MESH'][0]
+    m=ob.matrix_world.copy(); ob.parent=None; ob.matrix_world=m; bpy.context.view_layer.objects.active=ob; ob.select_set(True); bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+    p=np.array([v.co for v in ob.data.vertices]); ys=np.linspace(p[:,1].min(),p[:,1].max(),24); cx=[]; cy=[]
+    for a,b in zip(ys[:-1],ys[1:]):
+        c=(a+b)/2; q=p[(p[:,1]>=a)&(p[:,1]<b)]; top=np.percentile(q[:,2],97); q=q[q[:,2]>(top-.12)]   # the back only: legs and whiskers do not count
+        cx.append((np.percentile(q[:,0],6)+np.percentile(q[:,0],94))/2); cy.append(c)
+    k=np.polyfit(cy,cx,5); Y=np.linspace(-1.2,1.2,1200); X=np.polyval(k,np.clip(Y,cy[0],cy[-1])); sl=np.polyval(np.polyder(k),np.array([cy[0],cy[-1]])); X+=np.where(Y<cy[0],(Y-cy[0])*sl[0],0)+np.where(Y>cy[-1],(Y-cy[-1])*sl[1],0)
+    s=np.concatenate([[0],np.cumsum(np.hypot(np.diff(X),np.diff(Y)))]); T=np.stack([np.gradient(X,s),np.gradient(Y,s)],1); mid=np.argmin(abs(Y)); s-=s[mid]
+    i=np.argmin((p[:,None,0]-X[None])**2+(p[:,None,1]-Y[None])**2,1); d=(p[:,0]-X[i])*T[i,1]-(p[:,1]-Y[i])*T[i,0]; along=(p[:,0]-X[i])*T[i,0]+(p[:,1]-Y[i])*T[i,1]
+    for v,x,y in zip(ob.data.vertices,d,s[i]+along): v.co.x=x; v.co.y=y
+    ob.data.use_auto_smooth=False; o=f"{R}/SourceArt/Meshy/{n}_s"; os.makedirs(o,exist_ok=True); bpy.ops.export_scene.gltf(filepath=o+"/model.glb",use_selection=True); print("STRAIGHT",n,[round(x,2) for x in cx])

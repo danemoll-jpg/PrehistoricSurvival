@@ -61,7 +61,7 @@ namespace Prehistoric.EditorTools
         }
         public static void Build()
         {
-            string dir = Path.GetFullPath("Builds/Windows"); Directory.CreateDirectory(dir);
+            string dir = Path.GetFullPath(System.Environment.GetEnvironmentVariable("PS_BUILD") ?? "Builds/Windows"); Directory.CreateDirectory(dir);
             var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { Scene }, locationPathName = dir + "/PrehistoricSurvival.exe", target = BuildTarget.StandaloneWindows64 });
             Debug.Log($"BUILD {r.summary.result} errors {r.summary.totalErrors} size {r.summary.totalSize / 1048576} MB in {r.summary.totalTime.TotalSeconds:0} s"); if (Application.isBatchMode) EditorApplication.Exit(r.summary.result == BuildResult.Succeeded ? 0 : 1);
         }

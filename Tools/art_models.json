@@ -32,5 +32,17 @@
  "c_trike": {
   "tris": 40000,
   "tex": "2k"
+ },
+ "c_didelphodon": {
+  "tris": 40000,
+  "tex": "4k"
+ },
+ "c_bird": {
+  "tris": 40000,
+  "tex": "4k"
+ },
+ "c_edmontosaurus": {
+  "tris": 40000,
+  "tex": "2k"
  }
 }

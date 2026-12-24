@@ -25,3 +25,6 @@ Realistic look, broadly true to the fossils, liberties allowed (no fossil shows 
 
 ## Where things stand
 See `TODO.md`.
+
+## Building while Dan may be playing
+`PS_BUILD=Builds/Next` in front of `Tools/u.sh` and `Tools/check.sh` builds and tests in another folder. Look first whether PrehistoricSurvival.exe is running (never stop it); copy Next over Builds/Windows only when it is closed. A model made in mid-turn: `Tools/Blender/straighten.py` before `rig.py`.

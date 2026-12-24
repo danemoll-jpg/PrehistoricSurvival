@@ -1,4 +1,4 @@
-# Pictures to make for the next 3D models
+# Pictures for 3D models (the three below are made and in the game)
 
 Rule: every prompt stands alone and is complete (subject, colours, pose, view, background, what to leave out, size), so it can be copied by itself. One picture each, saved in `SourceArt/Images/` under the name given.
 

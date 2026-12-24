@@ -67,15 +67,43 @@ namespace Prehistoric.EditorTools
             // the giants beyond the trees
             Giant Big(string n, float stride, float pace, string voice, float weight) { var a = Creature(n, Skin("Animals", n, .5f), w.giantPath[0], null, stride, .3f); a.gameObject.AddComponent<SkyProbe>().up = 50; var g = new GameObject("Giant " + n).AddComponent<Giant>(); g.body = a; g.pace = pace; g.voice = voice; g.weight = weight; return g; }
             var rex = Big("rex", 48, 24, "rex_voice", 1); var trike = Big("trike", 30, 16, "trike_voice", .8f);
+            // a small herd: two grown ones and a young one
+            var herd = new (float side, float behind, float size)[] { (0, 0, 1), (34, 95, .92f), (-22, 165, .62f) }.Select((h, i) => { var a = Creature("edmonto", Skin("Animals", "edmonto", .45f), w.giantPath[0], null, 30 * h.size, .3f); a.transform.localScale = Vector3.one * h.size; a.gameObject.AddComponent<SkyProbe>().up = 40; var g = new GameObject("Herd " + (i + 1)).AddComponent<Giant>(); g.body = a; g.pace = 15; g.weight = .7f * h.size; g.side = h.side; g.behind = h.behind; g.grazes = true; g.voice = i == 0 ? "edmonto_voice" : ""; return g; }).ToArray();
+            // the rival that raids the store
+            var ta = Creature("didelphodon", Skin("Animals", "didelphodon", .3f), Vector3.zero, null, 5, .4f); ta.name = "Thief"; var thief = ta.gameObject.AddComponent<Thief>(); thief.body = ta; thief.skin = ta.GetComponentInChildren<SkinnedMeshRenderer>(); thief.fur = fur; Way(thief);
+            // the bird
+            var ba = Creature("bird", Skin("Animals", "bird", .35f), Vector3.zero, null, 3, .3f); ba.name = "Bird"; var bird = ba.gameObject.AddComponent<Bird>(); bird.model = ba.transform.GetChild(0); Object.DestroyImmediate(ba); { var pv = new GameObject("pivot").transform; pv.SetParent(bird.transform, false); bird.model.SetParent(pv, true); bird.model = pv; bird.centre = pv.GetComponentsInChildren<Transform>().First(q => q.name == "chest").position; }
             // the snake in the laurel
             var sn = new GameObject("Snake").AddComponent<Snake>(); sn.track = w.snakeTrack; sn.normals = w.snakeUp; sn.mat = Skin("Animals", "snake", .55f); sn.half = JsonUtility.FromJson<Shape>(File.ReadAllText(Art + "Animals/snake/snake_shape.json")).halfWidth;
             // food to find
             var tpl = new GameObject("Food models").transform; tpl.SetParent(game.transform, false); w.foodModels = FoodNames.Select(n => { var g = Bite(n, tpl, n == "beetle" ? .9f : .6f); g.SetActive(false); return g; }).ToArray();
             Shelves();
-            var su = game.AddComponent<Survival>(); su.raptor = raptor; su.rex = rex; su.trike = trike; su.snake = sn; var hud = game.AddComponent<Hud>(); hud.icons = FoodNames.Select((n, i) => Icon(n, w.foodModels[i])).ToArray(); game.AddComponent<Check>();
+            var su = game.AddComponent<Survival>(); su.raptor = raptor; su.rex = rex; su.trike = trike; su.herd = herd; su.thief = thief; su.bird = bird; su.snake = sn; var hud = game.AddComponent<Hud>(); hud.icons = FoodNames.Select((n, i) => Icon(n, w.foodModels[i])).ToArray(); game.AddComponent<Check>();
             // daylight coming in at the way out
             var gl = new GameObject("Light from the way out").AddComponent<Light>(); gl.type = LightType.Spot; gl.transform.SetPositionAndRotation(new Vector3(.4f, 122.6f, 9.6f), Quaternion.LookRotation(new Vector3(-.08f, -.22f, -1))); gl.spotAngle = 118; gl.innerSpotAngle = 60; gl.range = 26; gl.shadows = LightShadows.None; gl.gameObject.AddComponent<UniversalAdditionalLightData>(); var day = game.GetComponent<Daylight>(); day.door = gl; day.Apply();
             Debug.Log($"[Animals] in the scene; snake track {w.snakeTrack.Length} points");
+        }
+        /// <summary>The rival's way: over the ground, up the side of the home tree and round on to the limb, holding on to whatever is really there.</summary>
+        static void Way(Thief th)
+        {
+            int mask = ~(1 << 2); Vector3 top = new Vector3(.8f, 120, 16.5f); if (Physics.Raycast(top + Vector3.up * 6, Vector3.down, out var th0, 20, mask)) top = th0.point; var best = new List<Vector3>(); var bestUp = new List<Vector3>(); float score = 1e9f; for (int side = -1; side <= 1; side += 2) for (int k = 0; k < 5; k++)
+            {
+                float ang = (20 + k * 12) * Mathf.Deg2Rad; Vector3 outw = new Vector3(side * Mathf.Cos(ang), 0, Mathf.Sin(ang)); if (!Physics.Raycast(outw * 62 + Vector3.up * 60, Vector3.down, out var h, 120, mask)) continue; Vector3 p = h.point, up = h.normal; var P = new List<Vector3> { p }; var U = new List<Vector3> { up }; bool ok = false;
+                for (int i = 0; i < 900; i++)
+                {
+                    float r = new Vector2(p.x, p.z).magnitude; Vector3 goal = p.y < 112 ? (r > 24 && p.y < 20 ? new Vector3(0, p.y, 0) : p + Vector3.up * 10 - new Vector3(p.x, 0, p.z).normalized * 2) : top; Vector3 f = Vector3.ProjectOnPlane(goal - p, up); if (f.sqrMagnitude < 1e-4f) f = Vector3.ProjectOnPlane(Vector3.up, up); f = f.normalized * .5f; Vector3 o = p + up * .9f;
+                    if (Physics.SphereCast(o, .3f, f.normalized, out h, 1.1f, mask) && Vector3.Angle(up, h.normal) > 12) { up = Vector3.Slerp(up, h.normal, .45f).normalized; if (h.distance < .5f) p = h.point; }
+                    else if (Physics.SphereCast(o + f, .3f, -up, out h, 2.4f, mask)) { p = h.point; up = Vector3.Slerp(up, h.normal, .5f).normalized; }
+                    else if (Physics.SphereCast(p + f - up * .8f + f, .3f, -f.normalized, out h, 3, mask)) { p = h.point; up = h.normal; }
+                    else break;
+                    if ((p - P[^1]).sqrMagnitude > .2f) { P.Add(p); U.Add(up); } if (p.y > 116 && up.y > .86f && p.z > 14 && new Vector2(p.x - top.x, p.z - top.z).magnitude < 1.4f) { ok = true; break; }
+                }
+                float len = 0; for (int i = 1; i < P.Count; i++) len += Vector3.Distance(P[i], P[i - 1]); Debug.Log($"[Animals] thief's way side {side} {k}: {(ok ? "arrives" : "stops")} at {p:0.0} up {up:0.0}, {len:0} long"); if (ok && len < score) { score = len; best = P; bestUp = U; }
+            }
+            if (best.Count == 0) { Debug.LogError("[Animals] the thief finds no way up"); return; }
+            // even steps, softened
+            var W = new List<Vector3>(); var V = new List<Vector3>(); float d = 0, next = 0; for (int i = 1; i < best.Count; i++) { float l = Vector3.Distance(best[i], best[i - 1]); while (next <= d + l) { float q = (next - d) / l; W.Add(Vector3.Lerp(best[i - 1], best[i], q)); V.Add(Vector3.Slerp(bestUp[i - 1], bestUp[i], q)); next += 1; } d += l; }
+            for (int it = 0; it < 5; it++) for (int i = 1; i < W.Count - 1; i++) { W[i] = (W[i - 1] + W[i] * 2 + W[i + 1]) / 4; V[i] = (V[i - 1] + V[i] + V[i + 1]).normalized; } th.way = W.ToArray(); th.ups = V.ToArray(); th.transform.position = W[0];
         }
         [System.Serializable] sealed class Shape { public float[] halfWidth; }
         static void Shelves()

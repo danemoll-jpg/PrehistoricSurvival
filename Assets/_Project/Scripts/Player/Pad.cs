@@ -6,7 +6,7 @@ namespace Prehistoric
     // All controls, controller first. The check (Check.cs) can press them too.
     public static class Pad
     {
-        public static bool Scripted; public static Vector2 SMove, SLook; public static bool SJump, SRun, SUse, SEat, SFreeze;
+        public static bool Scripted; public static Vector2 SMove, SLook; public static bool SJump, SRun, SUse, SEat, SFreeze, SSniff;
         static Gamepad G => Gamepad.current; static Keyboard K => Keyboard.current;
         public static bool UsingPad => Gamepad.all.Count > 0;
         static Vector2 Dead(Vector2 v, float d) { float m = v.magnitude; return m < d ? Vector2.zero : v / m * Mathf.Clamp01((m - d) / (.95f - d)); }
@@ -17,6 +17,7 @@ namespace Prehistoric
         public static bool Jump => Scripted ? Tap(ref SJump) : (G != null && G.buttonSouth.wasPressedThisFrame) || (K != null && K.spaceKey.wasPressedThisFrame);
         public static bool Run => Scripted ? SRun : (G != null && (G.rightTrigger.ReadValue() > .35f || G.leftStickButton.isPressed)) || (K != null && K.leftShiftKey.isPressed);
         public static bool Freeze => Scripted ? SFreeze : (G != null && (G.leftTrigger.ReadValue() > .35f || G.buttonEast.isPressed)) || (K != null && K.leftCtrlKey.isPressed);
+        public static bool Sniff => Scripted ? Tap(ref SSniff) : (G != null && (G.rightShoulder.wasPressedThisFrame || G.leftShoulder.wasPressedThisFrame)) || (K != null && K.rKey.wasPressedThisFrame);
         public static bool Use => Scripted ? Tap(ref SUse) : (G != null && G.buttonWest.wasPressedThisFrame) || (K != null && K.eKey.wasPressedThisFrame);
         public static bool Eat => Scripted ? Tap(ref SEat) : (G != null && G.buttonNorth.wasPressedThisFrame) || (K != null && K.qKey.wasPressedThisFrame);
         public static bool Pause => (G != null && G.startButton.wasPressedThisFrame) || (K != null && K.escapeKey.wasPressedThisFrame);

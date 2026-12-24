@@ -16,3 +16,7 @@
 
 ## Next ideas (not agreed)
 Launcher and updates; the three animals in `Docs/MODELS-NEEDED.md`; more places to discover; seasons.
+
+## Round 2 (2026-12-24): three new animals, finding your way
+Dan's pictures made into 3D and rigged: Didelphodon (`Thief.cs`: once a day climbs the home tree and eats the store; bite its nose), Avisaurus (`Bird.cs`: swoops on open limbs; hold still, or hide), Edmontosaurus herd (`Giant.cs`, grazes). Dan after playing: "its cool but there needs to be some sort of indicator of where my home is ... some sort of sense of where collectibles are": home marker with distance and a sense of smell (`Hud.Senses`, right bumper sniffs further).
+For Dan to check: are the marker and the smell clear, is the bird fair, does the rival come too often, the new sounds.
