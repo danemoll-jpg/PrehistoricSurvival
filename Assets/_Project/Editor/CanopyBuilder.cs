@@ -95,7 +95,7 @@ namespace Prehistoric.EditorTools
         /// <summary>Only the living things of the treetops again, without rebuilding them, then a build.</summary>
         public static void CanopyAgain()
         {
-            var sc = EditorSceneManager.OpenScene(CanopyScene); ProjectSetup.Run(); Mats(); var W = Object.FindAnyObjectByType<Canopy>(); foreach (var g in sc.GetRootGameObjects()) if (g.name is not ("World" or "Game" or "Sun" or "Look")) Object.DestroyImmediate(g); foreach (var t in new[] { typeof(CanopyRules), typeof(CanopyHud), typeof(CanopyCheck), typeof(CanopyAir) }) Object.DestroyImmediate(W.GetComponent(t)); while (W.transform.childCount > 0) Object.DestroyImmediate(W.transform.GetChild(0).gameObject);
+            var sc = EditorSceneManager.OpenScene(CanopyScene); ProjectSetup.Run(); Mats(); var W = Object.FindAnyObjectByType<Canopy>(); foreach (var g in sc.GetRootGameObjects()) if (g.name is not ("World" or "Game" or "Sun" or "Look")) Object.DestroyImmediate(g); foreach (var t in new[] { typeof(CanopyRules), typeof(CanopyHud), typeof(CanopyCheck), typeof(CanopyAir), typeof(Herd) }) foreach (var old in W.GetComponents(t)) Object.DestroyImmediate(old); while (W.transform.childCount > 0) Object.DestroyImmediate(W.transform.GetChild(0).gameObject);
             { var dl = W.GetComponent<Daylight>(); dl.nightEyes = 1.6f; dl.bright = 1.6f; dl.Apply(); } W.Apply(); GameRig.AddCanopy(W); AssetDatabase.SaveAssets(); EditorSceneManager.SaveScene(sc); Title(); ProjectSetup.Build();
         }
 

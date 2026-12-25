@@ -25,8 +25,8 @@ namespace Prehistoric
         public void Scare(Vector3 at) { if (fear <= 0 && Here) Sfx.At("horse_snort", Mid + Vector3.up * 3, .8f, 130); fear = Random.Range(3.5f, 5.5f); from = at; }
         void Update()
         {
-            float dt = Time.deltaTime; var P = Leaper.I; var R = CanopyRules.I; if (dt <= 0 || !P || !R || all == null) return; Vector3 me = P.Eye; Vector3 flat = Mid - me; flat.y = 0;
-            if (!Here || flat.magnitude > 125) { if ((tick -= dt) > 0) return; tick = 1; if (R.Ending) { Show(false); return; } if (Here) Show(false); Vector3 f = Vector3.ProjectOnPlane(P.cam.transform.forward, Vector3.up).normalized; Put(new Vector3(me.x, 0, me.z) + Quaternion.Euler(0, Random.Range(-60f, 60), 0) * new Vector3(0, 0, Random.Range(48f, 85))); return; }
+            float dt = Time.deltaTime; var P = Leaper.I; var R = CanopyRules.I; if (dt <= 0 || !P || !R || all == null) return; if (R.Ending) { if (Here) Show(false); return; } Vector3 me = P.Eye; Vector3 flat = Mid - me; flat.y = 0;
+            if (!Here || flat.magnitude > 125) { if ((tick -= dt) > 0) return; tick = 1; if (Here) Show(false); Vector3 f = Vector3.ProjectOnPlane(P.cam.transform.forward, Vector3.up).normalized; Put(new Vector3(me.x, 0, me.z) + Quaternion.Euler(0, Random.Range(-60f, 60), 0) * new Vector3(0, 0, Random.Range(48f, 85))); return; }
             fear -= dt; if ((snort -= dt) < 0) { snort = Random.Range(14f, 30); Sfx.At("horse_snort", Mid + Vector3.up * 3, .35f, 85); }
             if (!Seen && (Mid - me).magnitude < 85 && !R.Threat && R.Card == null && R.NoteT <= 0 && Vector3.Angle(P.cam.transform.forward, Mid - me) < 28) { foreach (var o in all) if (!Physics.Linecast(me, o.pos + Vector3.up * 3, Mask, QueryTriggerInteraction.Ignore)) { Seen = true; if (me.y - o.pos.y < 18) R.Say("Horses, no bigger than a cat."); else { Sfx.At("horse_snort", Mid + Vector3.up * 3, .9f, 130); R.Say("Something snorts down there: horses, no bigger than a cat."); } break; } }
             // the fire, something close by, or the hunter overhead
@@ -37,12 +37,14 @@ namespace Prehistoric
                 else if ((o.wait -= dt) > 0) { }
                 else if (o.graze) { o.graze = false; Vector2 r = Random.insideUnitCircle * 15; o.to = Mid + new Vector3(r.x, 0, r.y); o.wait = -Random.Range(3f, 7); }
                 else { Vector3 d = o.to - o.pos; d.y = 0; if (d.magnitude < 1.5f || o.wait < -14) { o.graze = true; o.wait = Random.Range(4f, 12); } else { Turn(o, d.normalized, dt, 1.6f); want = Walk; } }
-                o.speed = Mathf.MoveTowards(o.speed, want, dt * (want > 5 ? 40 : 14)); Vector3 up = Vector3.up; if (o.speed > .05f) { Vector3 q = o.pos + o.dir * (o.speed * dt); if (Floor(q + o.dir * 2, out _, out _) && Floor(q, out var at, out up) && at.y - o.pos.y < 1.2f + o.speed * dt) o.pos = new Vector3(q.x, Mathf.Lerp(o.pos.y, at.y, 1 - Mathf.Exp(-dt * 18)), q.z); else { o.speed = 0; o.dir = Quaternion.Euler(0, Random.value < .5f ? 70 : -70, 0) * o.dir; if (fear <= 0) o.to = Mid; } }
+                o.speed = Mathf.MoveTowards(o.speed, want, dt * (want > 5 ? 40 : 14)); Vector3 up = Vector3.up; if (o.speed > .05f) { Vector3 q = o.pos + o.dir * (o.speed * dt); if (Floor(q + o.dir * 2, out _, out _) && Floor(q, out var at, out up) && at.y - o.pos.y < 1.2f + o.speed * dt) o.pos = new Vector3(q.x, Mathf.Lerp(o.pos.y, at.y, 1 - Mathf.Exp(-dt * 18)), q.z); else { o.speed *= fear > 0 ? .6f : 0; o.dir = Way(o); if (fear <= 0) o.to = Mid; } }
                 var rot = Quaternion.LookRotation(Vector3.ProjectOnPlane(o.dir, Vector3.Slerp(Vector3.up, up, .5f)), Vector3.Slerp(Vector3.up, up, .3f)); o.a.transform.SetPositionAndRotation(o.pos, Quaternion.Slerp(o.a.transform.rotation, rot, 1 - Mathf.Exp(-dt * 8))); o.a.speed = o.speed; o.a.strideLength = o.speed > 8 ? 7.5f : 2.6f; o.a.stride += o.speed * dt / o.a.strideLength;
                 o.a.lookAt = s ? s.Head : fear > -2.5f && fear <= 0 ? from : o.graze && o.speed < .3f ? o.pos + o.dir * 3.2f - Vector3.up * 1.5f : (Vector3?)null; sum += o.pos;
             }
             Mid = Vector3.Lerp(Mid, sum / all.Length, fear > 0 ? 1 : dt * .2f);
         }
+        /// <summary>Blocked: the direction nearest to this one that is open and has ground.</summary>
+        static Vector3 Way(One o) { float side = Random.value < .5f ? 1 : -1; for (int i = 1; i <= 6; i++) for (int k = 0; k < 2; k++) { Vector3 d = Quaternion.Euler(0, i * 30 * (k == 0 ? side : -side), 0) * o.dir; if (Clear(o.pos, d, 6) && Floor(o.pos + d * 3, out var at, out _) && at.y - o.pos.y < 2) return d; } return -o.dir; }
         void Turn(One o, Vector3 want, float dt, float k) { if (want == Vector3.zero) return; if (o.speed > .5f && !Clear(o.pos, o.dir, 4 + o.speed * .35f)) { Vector3 l = Quaternion.Euler(0, -45, 0) * o.dir, r = Quaternion.Euler(0, 45, 0) * o.dir; bool cl = Clear(o.pos, l, 7), cr = Clear(o.pos, r, 7); want = cl && (!cr || Vector3.Dot(l, want) > Vector3.Dot(r, want)) ? l : cr ? r : -o.dir; k = 7; } o.dir = Vector3.Slerp(o.dir, want, 1 - Mathf.Exp(-dt * k)); o.dir.y = 0; o.dir.Normalize(); if (o.dir == Vector3.zero) o.dir = Vector3.forward; }
     }
 }
