@@ -1,5 +1,13 @@
 # Active plan: Primal Legacy
 
+## Round 7 (2026-12-24): the single cell
+- Chapter "Before the animals": the short opener, Dan's own idea; doing it now was picked by the coordinator. Everything in it is made by code, no pictures or Meshy credits.
+- Almost two billion years ago: swallow bacteria; a red one that does not die stays and gives you the dash; split in two, and your sister is swallowed alone. A billion years later: split and hold on, 2, 4, 8, 16 cells; from eight on the hunter cannot swallow you. The view pulls back to show the ball.
+- The hunter is announced first; get away by swimming, dashing, or holding still while it is far; caught, tear loose with four presses. Being swallowed costs nothing but the moment: another of you swims on.
+- An automatic player that never misses needs about 3 minutes; a person perhaps 5.
+- Liberties, named on the closing page: the hunter and the sister are made up; the time of the first animals is an estimate.
+For Dan to check: is it short enough and not too easy, is the swimming pleasant, sounds (never listened to), Steam Deck (never tried).
+
 ## Round 6 (2026-12-24): the treetops
 - Chapter "Through the treetops": Teilhardina (Dan's picture), Wyoming, 56 million years ago, in the great hot spell. Order picked by the coordinator, not by Dan. The forest chapter's end page leads on to it.
 - Four nights from sleeping hole to sleeping hole: dry wood, palm swamp, dry wood on fire, river and green forest, where your own kind are. Look at a branch, a ring shows the landing, A leaps there; A in the air grabs a branch. Catch moths and beetles by hand (in mid-leap counts for more); eat enough to sleep through the day; one of five skills after each night.

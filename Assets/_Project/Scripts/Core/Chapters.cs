@@ -5,25 +5,25 @@ using UnityEngine.SceneManagement;
 namespace Prehistoric
 {
     // Which chapter is played, and what one chapter hands on to the later ones. Each chapter has its own save; what is handed on is in legacy.json beside them.
-    //  -chapter river|burrow|forest|canopy   goes straight to a chapter;  a check (-psCheck) without it goes to the forest, as before
+    //  -chapter cell|river|burrow|forest|canopy   goes straight to a chapter;  a check (-psCheck) without it goes to the forest, as before
     public static class Chapters
     {
-        [System.Serializable] sealed class Data { public int kept; public bool riverDone; public string last; public int river, burrow; public bool burrowDone, forestDone, canopyDone; }
+        [System.Serializable] sealed class Data { public int kept; public bool riverDone; public string last; public int river, burrow; public bool burrowDone, forestDone, canopyDone, cellDone; }
         static Data d; public static string Folder => GameArgs.Value("-psCheck") ?? GameArgs.Value("-racerTestSave") ?? Home; static string FileName => Path.Combine(Folder, "legacy.json");
         /// <summary>Saves made while the game was still called Prehistoric Survival are copied over once; the old ones are never touched. (-psOld: a test's stand-in for the old folder.)</summary>
         static string home; static string Home => home ??= Bring(Path.Combine(Application.persistentDataPath, "..", "..", "Prehistoric Survival", "Prehistoric Survival"), Application.persistentDataPath);
         static string Bring(string from, string to)
         {
-            try { if (Directory.Exists(from)) foreach (var n in new[] { "save.json", "river.json", "burrow.json", "canopy.json", "legacy.json" }) if (File.Exists(Path.Combine(from, n)) && !File.Exists(Path.Combine(to, n))) { Directory.CreateDirectory(to); File.Copy(Path.Combine(from, n), Path.Combine(to, n)); Debug.Log("[Save] brought over " + n); } } catch (System.Exception e) { Debug.LogWarning("old saves: " + e.Message); } return to;
+            try { if (Directory.Exists(from)) foreach (var n in new[] { "save.json", "river.json", "burrow.json", "canopy.json", "cell.json", "legacy.json" }) if (File.Exists(Path.Combine(from, n)) && !File.Exists(Path.Combine(to, n))) { Directory.CreateDirectory(to); File.Copy(Path.Combine(from, n), Path.Combine(to, n)); Debug.Log("[Save] brought over " + n); } } catch (System.Exception e) { Debug.LogWarning("old saves: " + e.Message); } return to;
         }
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)] static void Old() { d = null; var o = GameArgs.Value("-psOld"); if (o != null && GameArgs.Has("-psCheck")) Bring(o, Folder); else if (Folder == Home) { } }
         static Data D { get { if (d == null) { try { d = File.Exists(FileName) ? JsonUtility.FromJson<Data>(File.ReadAllText(FileName)) : null; } catch { } d ??= new Data(); if (d.riverDone && d.river == 0) d.river = d.kept; } return d; } }
         /// <summary>Traits (bits, by Trait) earned in earlier chapters: every later animal has them.</summary>
-        public static int Kept => D.river | D.burrow; public static int FromRiver => D.river; public static bool RiverDone => D.riverDone; public static bool BurrowDone => D.burrowDone; public static bool ForestDone => D.forestDone; public static bool CanopyDone => D.canopyDone; public static string Last => D.last;
+        public static int Kept => D.river | D.burrow; public static int FromRiver => D.river; public static bool RiverDone => D.riverDone; public static bool BurrowDone => D.burrowDone; public static bool ForestDone => D.forestDone; public static bool CanopyDone => D.canopyDone; public static bool CellDone => D.cellDone; public static string Last => D.last;
         /// <summary>One gift from each chapter; playing it again changes only that one.</summary>
         public static void Keep(string chapter, Trait t) { if (chapter == "River") { D.river = 1 << (int)t; D.riverDone = true; } else { D.burrow = 1 << (int)t; D.burrowDone = true; } D.kept = D.river | D.burrow; Save(); }
-        /// <summary>The later chapters are over without a gift: nothing comes after them yet.</summary>
-        public static void Done(string chapter) { if (chapter == "Forest") D.forestDone = true; else D.canopyDone = true; Save(); }
+        /// <summary>These chapters end without a gift.</summary>
+        public static void Done(string chapter) { if (chapter == "Forest") D.forestDone = true; else if (chapter == "Cell") D.cellDone = true; else D.canopyDone = true; Save(); }
         static void Save() { try { Directory.CreateDirectory(Folder); File.WriteAllText(FileName, JsonUtility.ToJson(D)); } catch (IOException e) { Debug.LogWarning("legacy: " + e.Message); } }
         /// <summary>null: the page with the chapters.</summary>
         public static void Open(string scene)

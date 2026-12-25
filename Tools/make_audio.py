@@ -5,6 +5,15 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(ROOT, "Assets", "_Project", "Resources", "Sfx"); MAN = os.path.join(ROOT, "Tools", "audio_manifest.json")
 # name: (what it sounds like, seconds, loop, loudness LUFS, variations)
 S = {
+ "sea_small": ("inside a microscopic drop of sea water: a deep soft muffled hum, slow gentle liquid movement, tiny faint ticks, calm, mysterious, steady, no music", 20, 1, -26, 1),
+ "engulf": ("something very small being swallowed by soft jelly: one short wet gulp, muffled, under water", .6, 0, -21, 3),
+ "guest": ("a warm soft glow heard as sound: one gentle low swelling tone under water with a faint heartbeat, wonder, no melody", 4.5, 0, -20, 1),
+ "divide": ("thick jelly slowly stretching and parting in two, wet, soft, muffled, under water, ending in a gentle pop", 3.0, 0, -20, 1),
+ "cell_dash": ("a short quick muffled whoosh through thick liquid", .6, 0, -22, 2),
+ "cell_arm": ("soft jelly stretching quickly, one small wet elastic sound, under water", .5, 0, -24, 3),
+ "cell_free": ("wet jelly tearing loose with a snap and a muffled rush, under water", .9, 0, -17, 1),
+ "engulfer_near": ("something huge, soft and slow moving close by under water: a very low swelling groan of liquid, ominous, no music", 2.6, 0, -15, 1),
+ "engulfer_reach": ("a great mass of jelly bulging and drawing itself tight under water, low wet creak, rising, about to strike", 1.2, 0, -16, 2),
  "canopy_night": ("high in a warm wet tropical forest canopy at night: many soft insects, a few small tree frogs, leaves moving, no birds, no people, steady", 20, 1, -27, 1),
  "canopy_dawn": ("high in a warm forest canopy at dawn: soft insects fading, a few strange far simple bird calls, light breeze in leaves, no people, steady", 20, 1, -27, 1),
  "owl_hoot": ("a very large owl calling at night in a forest, two deep slow hoots, some distance away, natural", 2.6, 0, -16, 2),

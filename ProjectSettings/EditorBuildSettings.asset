@@ -20,4 +20,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Canopy.unity
     guid: ec199a999cceba645afa9ee9ba81370a
+  - enabled: 1
+    path: Assets/_Project/Scenes/Cell.unity
+    guid: 2a2158838ab6c4e40a4e68e30436ece1
   m_configObjects: {}

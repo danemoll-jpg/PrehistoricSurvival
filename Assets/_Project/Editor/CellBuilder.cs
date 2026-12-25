@@ -1,0 +1,86 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+
+namespace Prehistoric.EditorTools
+{
+    // Builds the drop of sea: a floor of living slime with domes, threads of green cells standing on it, grains of sand, bubbles, bacteria, you and the hunter. All by code.
+    public static partial class WorldBuilder
+    {
+        public const string CellScene = "Assets/_Project/Scenes/Cell.unity";
+        sealed class Bits { public List<Vector3> v = new List<Vector3>(), n = new List<Vector3>(); public List<Vector2> u = new List<Vector2>(); public List<Color> c = new List<Color>(); public List<int> t = new List<int>(); public Mesh Make(string name, bool norm = false) { var m = new Mesh { name = name, indexFormat = IndexFormat.UInt32 }; m.SetVertices(v); m.SetUVs(0, u); m.SetColors(c); m.SetTriangles(t, 0); if (norm) m.RecalculateNormals(); else m.SetNormals(n); m.RecalculateBounds(); return m; } }
+        static readonly (Vector2 at, float r, float h)[] Domes = { (new Vector2(26, 30), 17, 15), (new Vector2(-34, 22), 21, 18), (new Vector2(-14, -40), 15, 12), (new Vector2(44, -24), 20, 17), (new Vector2(4, 64), 18, 14), (new Vector2(-62, -22), 17, 16), (new Vector2(66, 34), 16, 13) };
+        static float FloorY(float x, float z)
+        {
+            float q = Nz.N(x * .05f, 2, z * .05f) * 5, h = Nz.N(x * .03f, 7, z * .03f) * 5 + Nz.N(x * .09f, 1, z * .09f) * 2.2f; foreach (var (at, r, top) in Domes) { float d = (new Vector2(x + q * .5f, z - q * .4f) - at).magnitude / r; if (d < 1.4f) h = Mathf.Max(h, h * .3f + top * Mathf.Sqrt(Mathf.Clamp01(1 - d * d)) * (.9f + .1f * Mathf.Cos(d * 26))); } h += Nz.N(x * .3f, 5, z * .3f) * .7f + Nz.N(x * .8f, 9, z * .8f) * .22f; float e = Mathf.Max(0, new Vector2(x, z).magnitude - 82); return h + e * .25f;
+        }
+        static Mesh Ico(int div, System.Func<Vector3, float> f, string name, Color? col = null)
+        {
+            float p = (1 + Mathf.Sqrt(5)) / 2; var v = new List<Vector3> { V(-1, p, 0), V(1, p, 0), V(-1, -p, 0), V(1, -p, 0), V(0, -1, p), V(0, 1, p), V(0, -1, -p), V(0, 1, -p), V(p, 0, -1), V(p, 0, 1), V(-p, 0, -1), V(-p, 0, 1) }.Select(q => q.normalized).ToList(); var t = new List<int> { 0, 11, 5, 0, 5, 1, 0, 1, 7, 0, 7, 10, 0, 10, 11, 1, 5, 9, 5, 11, 4, 11, 10, 2, 10, 7, 6, 7, 1, 8, 3, 9, 4, 3, 4, 2, 3, 2, 6, 3, 6, 8, 3, 8, 9, 4, 9, 5, 2, 4, 11, 6, 2, 10, 8, 6, 7, 9, 8, 1 };
+            for (int d = 0; d < div; d++) { var mid = new Dictionary<long, int>(); int M(int a, int b) { long k = ((long)Mathf.Min(a, b) << 32) + Mathf.Max(a, b); if (!mid.TryGetValue(k, out int i)) { v.Add(((v[a] + v[b]) / 2).normalized); mid[k] = i = v.Count - 1; } return i; } var q = new List<int>(); for (int i = 0; i < t.Count; i += 3) { int a = M(t[i], t[i + 1]), b = M(t[i + 1], t[i + 2]), c = M(t[i + 2], t[i]); q.AddRange(new[] { t[i], a, c, t[i + 1], b, a, t[i + 2], c, b, a, b, c }); } t = q; }
+            var m = new Bits { v = v.Select(q => q * (f == null ? 1 : f(q))).ToList(), t = t }; m.u = v.Select(_ => Vector2.zero).ToList(); m.c = v.Select(_ => col ?? Color.white).ToList(); return m.Make(name, true);
+        }
+        /// <summary>A tube along points; uv.x counts lengths of link, uv.y rises from 0 to height.</summary>
+        static void Tube(Bits m, Vector3[] p, System.Func<float, float> rad, int sides, Color c, float link, float height, bool cap = false)
+        {
+            int s0 = m.v.Count; float l = 0; for (int i = 0; i < p.Length; i++) { Vector3 d = (p[Mathf.Min(i + 1, p.Length - 1)] - p[Mathf.Max(i - 1, 0)]).normalized, a = Vector3.Cross(d, Mathf.Abs(d.y) < .9f ? Vector3.up : Vector3.right).normalized, b = Vector3.Cross(d, a); if (i > 0) l += (p[i] - p[i - 1]).magnitude; float f = i / (p.Length - 1f), r = rad(f); for (int k = 0; k <= sides; k++) { float w = k * Mathf.PI * 2 / sides; Vector3 n = a * Mathf.Cos(w) + b * Mathf.Sin(w); m.v.Add(p[i] + n * r); m.n.Add(n); m.u.Add(new Vector2(link > 0 ? l / link : 0, f * height)); m.c.Add(c); } }
+            for (int i = 0; i < p.Length - 1; i++) for (int k = 0; k < sides; k++) { int a = s0 + i * (sides + 1) + k, b = a + sides + 1; m.t.AddRange(new[] { a, a + 1, b, b, a + 1, b + 1 }); }
+        }
+        static GameObject Show(Transform p, Mesh m, Material mat, string name, bool shadow = true) { var g = new GameObject(name); g.transform.SetParent(p, false); g.AddComponent<MeshFilter>().sharedMesh = m; var r = g.AddComponent<MeshRenderer>(); r.sharedMaterial = mat; r.shadowCastingMode = shadow ? ShadowCastingMode.On : ShadowCastingMode.Off; r.receiveShadows = shadow; return g; }
+        static Material Ooze(string n, float smooth, float bump, float scale, Vector4 sway, float links, float glass, float glow = 0) { var m = Mat(n, "PS/Ooze"); m.SetFloat("_Smooth", smooth); m.SetFloat("_Bump", bump); m.SetFloat("_Scale", scale); m.SetVector("_Sway", sway); m.SetFloat("_Links", links); m.SetFloat("_Glass", glass); m.SetFloat("_Glow", glow); EditorUtility.SetDirty(m); return m; }
+
+        public static void FirstCell()
+        {
+            var clock = System.Diagnostics.Stopwatch.StartNew(); void Log(string s) => Debug.Log($"[World] {clock.Elapsed.TotalSeconds:0.0}s {s}"); rnd = new System.Random(1800); Directory.CreateDirectory(Gen); ProjectSetup.Run(); var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single); root = new GameObject("World").transform; AssetDatabase.DeleteAsset(Gen + "CellMeshes.asset"); var holder = ScriptableObject.CreateInstance<MeshHolder>(); AssetDatabase.CreateAsset(holder, Gen + "CellMeshes.asset"); store = new MeshStore { main = holder };
+            var go = new GameObject("Game"); var W = go.AddComponent<Drop>(); W.n = 201; W.x0 = -100; W.cell = 1; W.bed = new float[W.n * W.n]; for (int j = 0; j < W.n; j++) for (int i = 0; i < W.n; i++) W.bed[i + j * W.n] = FloorY(W.x0 + i, W.x0 + j);
+            // the floor
+            var fl = new Bits(); const int K = 260; const float C = 1.15f; for (int j = 0; j <= K; j++) for (int i = 0; i <= K; i++)
+            {
+                float x = (i - K / 2) * C, z = (j - K / 2) * C, y = FloorY(x, z); fl.v.Add(V(x, y, z)); fl.n.Add(V(FloorY(x - .6f, z) - FloorY(x + .6f, z), 1.2f, FloorY(x, z - .6f) - FloorY(x, z + .6f)).normalized); fl.u.Add(Vector2.zero); float a = Nz.N(x * .06f, 31, z * .06f) * .5f + .5f, b = Nz.N(x * .13f, 12, z * .13f) * .5f + .5f, up = Mathf.Clamp01(y / 13);
+                Color c = Color.Lerp(new Color(.20f, .27f, .10f), new Color(.42f, .36f, .13f), Mathf.SmoothStep(0, 1, a * 1.5f - .3f)); c = Color.Lerp(c, new Color(.46f, .20f, .22f), Mathf.Clamp01(b * 2.4f - 1.55f) * .8f); c = Color.Lerp(c, new Color(.13f, .33f, .20f), up * .7f); c.a = .72f + .28f * up; fl.c.Add(c);
+            }
+            for (int j = 0; j < K; j++) for (int i = 0; i < K; i++) { int a = i + j * (K + 1), b = a + K + 1; fl.t.AddRange(new[] { a, b, b + 1, a, b + 1, a + 1 }); } Show(root, fl.Make("Slime"), Ooze("Slime", .72f, .9f, 1.1f, Vector4.zero, 0, .35f), "Slime");
+            // grains of sand
+            var gr = new GameObject("Sand").transform; gr.SetParent(root); var sand = Ooze("Sand", .78f, .55f, 4.2f, Vector4.zero, 0, .9f); var kinds = Enumerable.Range(0, 5).Select(k => { var pl = Enumerable.Range(0, 15).Select(_ => (n: UnityOnSphere(), d: R(.74f, 1))).ToArray(); return Ico(4, d => { float r = 1.12f; foreach (var (n, w) in pl) { float q = Vector3.Dot(d, n); if (q > .05f) r = Mathf.Min(r, w / q); } return r; }, "Grain " + k); }).ToArray(); Color[] quartz = { new Color(.78f, .66f, .42f, .9f), new Color(.82f, .80f, .70f, .9f), new Color(.62f, .42f, .28f, .9f), new Color(.55f, .60f, .52f, .9f) };
+            var sands = quartz.Select((q, i) => { var m = new Material(sand) { name = "Sand " + i }; m.SetColor("_Tint", q); var p = Gen + "Sand" + i + ".mat"; AssetDatabase.DeleteAsset(p); AssetDatabase.CreateAsset(m, p); return m; }).ToArray(); var gs = new List<Vector4>(); for (int i = 0; i < 900 && gs.Count < 34; i++) { float a = R(0, 6.28f), d = Mathf.Sqrt(R(.02f, 1)) * 84, x = Mathf.Cos(a) * d, z = Mathf.Sin(a) * d, r = R(2.4f, 6.8f); if (d < 13 || gs.Any(g => (V(g.x, 0, g.z) - V(x, 0, z)).magnitude < g.w + r + 1.5f)) continue; var g = V(x, FloorY(x, z) + r * R(-.15f, .45f), z); var o = Show(gr, kinds[gs.Count % 5], sands[rnd.Next(4)], "Grain"); o.transform.SetPositionAndRotation(g, Quaternion.Euler(R(0, 360), R(0, 360), 0)); o.transform.localScale = Vector3.one * r; gs.Add(new Vector4(g.x, g.y, g.z, r * .95f)); } W.grains = gs.ToArray(); Log($"floor, {gs.Count} grains");
+            // threads of green cells, in tufts
+            var th = new GameObject("Threads").transform; th.SetParent(root); var thread = Ooze("Thread", .7f, .15f, 1.3f, new Vector4(1.6f, .55f, .08f, 0), 1, 1.3f); var bins = new Dictionary<Vector2Int, Bits>(); int nt = 0; for (int i = 0; i < 6000 && nt < 330; i++)
+            {
+                float x = R(-90, 90), z = R(-90, 90); if (new Vector2(x, z).magnitude > 92 || Nz.N(x * .055f, 44, z * .055f) < .02f || gs.Any(g => new Vector2(g.x - x, g.z - z).magnitude < g.w)) continue; nt++; var key = new Vector2Int(Mathf.FloorToInt(x / 30), Mathf.FloorToInt(z / 30)); if (!bins.TryGetValue(key, out var b)) bins[key] = b = new Bits(); int many = rnd.Next(3, 9); float hh = R(3, 12); bool rusty = rnd.NextDouble() < .14; for (int j = 0; j < many; j++)
+                {
+                    float sx = x + R(-1.3f, 1.3f), sz = z + R(-1.3f, 1.3f), h = hh * R(.6f, 1.25f), rad = R(.09f, .21f), k1 = R(0, 6), k2 = R(0, 6), bend = R(.2f, 1.6f); var pts = Enumerable.Range(0, 15).Select(q => { float f = q / 14f; return V(sx + Mathf.Sin(k1 + f * 3) * f * bend * h * .16f, FloorY(sx, sz) - .4f + f * h, sz + Mathf.Cos(k2 + f * 2.6f) * f * bend * h * .16f); }).ToArray(); Color c = rusty ? Color.Lerp(new Color(.52f, .27f, .12f), new Color(.46f, .36f, .14f), R(0, 1)) : Color.Lerp(new Color(.10f, .36f, .20f), new Color(.30f, .46f, .12f), R(0, 1)); c.a = .95f; Tube(b, pts, f => rad * (f > .96f ? .5f : 1), 6, c, rad * 2.1f, 1);
+                }
+            }
+            foreach (var b in bins) Show(th, b.Value.Make("Threads " + b.Key), thread, "Threads"); Log($"{nt} tufts");
+            // cells: the glass for all of them
+            var ball = Ico(5, null, "Cell"); var skin = Mat("Cell", "PS/Cell"); var own = Mat("CellOwn", "PS/Cell"); own.SetFloat("_Cull", 1); own.SetFloat("_Test", 8); own.renderQueue = 3100; EditorUtility.SetDirty(own); var whipM = Mat("Whip", "PS/Whip");
+            var wb = new Bits(); Tube(wb, Enumerable.Range(0, 40).Select(i => V(0, 0, i / 39f * 5)).ToArray(), f => .055f * (1 - f * .6f), 5, Color.white, 0, 1); var whip = wb.Make("Whip"); var cb = new Bits(); for (int i = 0; i < 30; i++) { float a = i * Mathf.PI / 15; Vector3 d = V(Mathf.Cos(a), Mathf.Sin(a), 0); Tube(cb, Enumerable.Range(0, 8).Select(k => d * (.36f + .40f * k / 7f) + Vector3.forward * (.90f + 1.05f * k / 7f)).ToArray(), f => .018f, 4, Color.white, 0, 1); } var collar = cb.Make("Collar");
+            Cell New(string n, Transform p, Material m, bool tail) { var g = Show(p, ball, m, n, false); var c = g.AddComponent<Cell>(); c.body = g.GetComponent<MeshRenderer>(); if (tail) { c.whip = Show(g.transform, whip, whipM, "Whip", false).GetComponent<Renderer>(); c.whip.transform.localPosition = V(0, 0, .95f); c.collar = Show(g.transform, collar, whipM, "Collar", false).GetComponent<Renderer>(); } return c; }
+            // bubbles the green threads give off, caught in the slime
+            var bu = new GameObject("Bubbles").transform; bu.SetParent(root); for (int i = 0, n = 0; i < 900 && n < 46; i++) { float x = R(-70, 70), z = R(-70, 70), r = R(.4f, 1.9f); if (Nz.N(x * .055f, 44, z * .055f) < -.02f || gs.Any(g => new Vector2(g.x - x, g.z - z).magnitude < g.w + r)) continue; var c = New("Bubble", bu, skin, false); c.transform.position = V(x, FloorY(x, z) + r * .7f, z); c.radius = r; c.wobble = .012f; c.grain = 0; c.tint = new Color(.9f, 1, .95f, .05f); c.skin = new Color(1, 1, .95f, .95f); n++; }
+            // you
+            var you = new GameObject("You"); you.transform.position = V(0, 13, 0); var cam = new GameObject("Eyes").AddComponent<Camera>(); cam.tag = "MainCamera"; cam.gameObject.AddComponent<AudioListener>(); cam.nearClipPlane = .06f; cam.farClipPlane = 600; cam.fieldOfView = 74; cam.transform.position = you.transform.position; var ud = cam.gameObject.AddComponent<UniversalAdditionalCameraData>(); ud.renderPostProcessing = true; ud.antialiasing = AntialiasingMode.TemporalAntiAliasing;
+            var F = you.AddComponent<Floater>(); F.cam = cam; F.own = New("Your own cell", you.transform, own, false); F.own.inside = true; F.own.radius = 1; F.own.tint = new Color(.62f, .86f, .68f, .34f); F.own.skin = new Color(.88f, 1, .88f, .42f); F.arm = New("Your arm", you.transform, skin, false); F.arm.radius = .33f; F.arm.narrow = .15f; F.arm.tint = new Color(.62f, .86f, .68f, .26f); F.model = New("Sister", you.transform, skin, true); F.model.gameObject.SetActive(false);
+            // bacteria
+            var bm = new GameObject("Bacteria models").transform; bm.SetParent(go.transform); GameObject Bug(string n, Color c, Vector3[] line, float r, float glow, int tails) { var b = new Bits(); Tube(b, line, f => r * Mathf.Sqrt(Mathf.Max(0, 1 - Mathf.Pow(Mathf.Abs(f * 2 - 1), 5))), 9, c, 0, 0); for (int q = 0; q < tails; q++) { float a = q * 2.1f; Vector3 e = line[0]; Tube(b, Enumerable.Range(0, 16).Select(i => { float f = i / 15f; return e + V(Mathf.Sin(f * 15 + a) * .10f * f + Mathf.Cos(a) * f * .16f * (tails - 1), Mathf.Cos(f * 15 + a) * .10f * f + Mathf.Sin(a) * f * .16f * (tails - 1), -f * 1.25f); }).ToArray(), f => .013f, 4, new Color(.85f, .9f, .7f, 1), 0, 0); } var m = Ooze("Bug " + n, .65f, .2f, 5, Vector4.zero, 0, 1.2f, glow); var g = Show(bm, b.Make("Bug " + n), m, n); g.SetActive(false); return g; }
+            var rod = Bug("rod", new Color(.62f, .80f, .30f, 1), Enumerable.Range(0, 13).Select(i => V(0, 0, (i / 12f - .5f) * .95f)).ToArray(), .19f, .25f, 2); var curl = Bug("curl", new Color(.74f, .50f, .78f, 1), Enumerable.Range(0, 34).Select(i => { float f = i / 33f; return V(Mathf.Cos(f * 14) * .13f, Mathf.Sin(f * 14) * .13f, (f - .5f) * 1.5f); }).ToArray(), .10f, .25f, 1); var red = Bug("red", new Color(1, .33f, .12f, 1), Enumerable.Range(0, 13).Select(i => V(Mathf.Sin(i / 12f * 3.1f) * .10f, 0, (i / 12f - .5f) * .9f)).ToArray(), .24f, 1.3f, 3);
+            var bugs = go.AddComponent<Bugs>(); bugs.models = new[] { rod, curl, red };
+            // the hunter
+            var hu = New("Hunter", null, skin, false); hu.tint = new Color(.62f, .60f, .58f, .30f); hu.skin = new Color(1, .88f, .82f, .8f); hu.narrow = .86f; hu.waves = 2.7f; hu.wobble = .08f; var en = hu.gameObject.AddComponent<Engulfer>(); en.body = hu;
+            var sun = new GameObject("Sun").AddComponent<UnityEngine.Light>(); sun.type = LightType.Directional; sun.shadows = LightShadows.Soft; sun.gameObject.AddComponent<UniversalAdditionalLightData>(); var sky = Mat("Sky", "PS/Sky"); RenderSettings.skybox = sky; RenderSettings.sun = sun; RenderSettings.fog = false; RenderSettings.ambientMode = AmbientMode.Flat; RenderSettings.ambientLight = Color.black; RenderSettings.defaultReflectionMode = DefaultReflectionMode.Custom; RenderSettings.reflectionIntensity = .35f;
+            var dl = go.AddComponent<Daylight>(); dl.sun = sun; dl.sky = sky; dl.hour = 9.6f; dl.running = false; dl.haze = .5f; dl.Apply(); W.Apply();
+            // glass writes no depth, so the usual soft distance would blur a cell by what lies behind it: off in this chapter
+            var vp = ScriptableObject.CreateInstance<VolumeProfile>(); var pp = ProjectSetup.Set + "LookCell.asset"; AssetDatabase.DeleteAsset(pp); AssetDatabase.CreateAsset(vp, pp); var df = vp.Add<DepthOfField>(true); df.mode.Override(DepthOfFieldMode.Off); var bl = vp.Add<Bloom>(true); bl.threshold.Override(.95f); bl.intensity.Override(.8f); bl.scatter.Override(.75f); var vg = vp.Add<Vignette>(true); vg.intensity.Override(.36f); vg.smoothness.Override(.5f); foreach (var q in vp.components) AssetDatabase.AddObjectToAsset(q, vp); EditorUtility.SetDirty(vp);
+            foreach (var (p, pr) in new[] { (AssetDatabase.LoadAssetAtPath<VolumeProfile>(ProjectSetup.Set + "Look.asset"), 0), (vp, 1) }) { var vol = new GameObject("Look").AddComponent<Volume>(); vol.isGlobal = true; vol.sharedProfile = p; vol.priority = pr; }
+            var ru = go.AddComponent<CellRules>(); ru.hunter = en; ru.bugs = bugs; go.AddComponent<CellHud>(); var air = go.AddComponent<DropAir>(); var mo = Mat("Mote", "PS/Mote"); air.soft = mo; go.AddComponent<CellCheck>();
+            foreach (var mf in Object.FindObjectsByType<MeshFilter>(FindObjectsInactive.Include)) if (mf.sharedMesh && !AssetDatabase.Contains(mf.sharedMesh)) store.Add(mf.sharedMesh); AssetDatabase.SaveAssets(); EditorSceneManager.SaveScene(scene, CellScene); Log("DONE");
+        }
+        static Vector3 UnityOnSphere() { float y = R(-1, 1), a = R(0, 6.283f), r = Mathf.Sqrt(1 - y * y); return V(Mathf.Cos(a) * r, y, Mathf.Sin(a) * r); }
+        public static void CellMake() { FirstCell(); Title(); ProjectSetup.Build(); }
+    }
+}
