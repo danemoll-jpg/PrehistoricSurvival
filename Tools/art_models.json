@@ -71,5 +71,13 @@
  },
  "c_sifrhippus": {
   "tris": 36000
+ },
+ "c_indohyus": {
+  "tris": 40000,
+  "tex": "4k"
+ },
+ "c_ambulocetus": {
+  "tris": 40000,
+  "tex": "4k"
  }
 }

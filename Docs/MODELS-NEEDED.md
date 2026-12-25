@@ -46,3 +46,17 @@ Photorealistic full-body picture of a single Vulpavus, a tree-climbing meat-eati
 ```
 Photorealistic full-body picture of a single adult Sifrhippus sandrae, the earliest known horse, only as big as a house cat, from the early Eocene, as a reference for making a 3D model. Slender body with an arched back, higher at the hips than at the shoulders, long thin legs, four small hoofed toes on each front foot and three on each hind foot, short neck, long narrow head with a small soft muzzle, large dark eyes on the sides, upright oval ears, no mane to speak of, only a short dark stripe of hair along the neck and back, thin medium-long tail with short hair. Short smooth coat, warm brown with rows of pale spots on the sides and a cream belly. Pose: standing still on level ground on all four legs, legs straight and clearly apart so that all four can be seen, head up, head and body facing the same way, mouth closed, tail hanging free of the legs. View: three-quarter view from the front, camera at the animal's shoulder height, no lens distortion. The whole animal is in the picture from nose to tail, with empty space all round. Plain light grey background, soft even studio light, sharp focus everywhere. No shadow on the ground, no base, no plinth, no plants, no other animals, no people, no text, no watermark. Square picture, at least 2048 x 2048 pixels.
 ```
+
+## 10. The two paths: twelve pictures, all received 2026-12-25 (in `SourceArt/Images`)
+| Picture | For | 3D model |
+|---|---|---|
+| `c_indohyus.png` | back to the sea 1, you | done |
+| `c_ambulocetus.png` | back to the sea 1, the hunter; 2, you | done |
+| `c_dorudon.png` | back to the sea 3, you | later: remove the extra small fin under the tail |
+| `c_basilosaurus.png` | back to the sea 3, the hunter | later: hind legs as a left and right pair |
+| `c_ekembo.png`, `c_hyainailouros.png` | path to people, the early ape and its hunter | later |
+| `c_australopithecus.png`, `c_dinofelis.png` | path to people | later |
+| `c_homo_erectus.png` | path to people | later |
+| `c_ice_age_human.png`, `c_mammoth.png`, `c_cave_lion.png` | path to people, the ice age | later |
+
+Still wanted: 4 Lystrosaurus, 5 Broomistega, 6 Procolophon.

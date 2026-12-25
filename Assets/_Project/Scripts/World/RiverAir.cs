@@ -14,6 +14,6 @@ namespace Prehistoric
         }
         void LateUpdate()
         {
-            var P = Swimmer.I; if (!P || !silt) return; bool u = P.Under; var e = silt.emission; e.enabled = u; if (was != u) { was = u; if (!u) silt.Clear(); } float drop = Mathf.Min(0, River.I.level - 6.2f - P.Eye.y); silt.transform.position = P.Eye + Vector3.up * drop + P.cam.transform.forward * 5; if (!u) return; bub.transform.position = P.Eye + P.Fwd * 1.0f - Vector3.up * .5f; if (P.Bite > .9f || P.Dart > .37f || Random.value < Time.deltaTime * .35f) bub.Emit(P.Dart > .37f ? 2 : 3); }
+            if (!Diver.Here || !silt) return; bool u = Diver.Under; Vector3 eye = Diver.Eye; var e = silt.emission; e.enabled = u; if (was != u) { was = u; if (!u) silt.Clear(); } float drop = Mathf.Min(0, River.I.level - 6.2f - eye.y); silt.transform.position = eye + Vector3.up * drop + Diver.Cam.transform.forward * 5; if (!u) return; bub.transform.position = eye + Diver.Fwd * 1.0f - Vector3.up * .5f; if (Diver.Puff || Random.value < Time.deltaTime * .35f) bub.Emit(3); }
     }
 }

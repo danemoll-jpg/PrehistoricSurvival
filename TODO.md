@@ -38,6 +38,14 @@ Waiting for Dan's pictures (prompts 4 to 6 in `Docs/MODELS-NEEDED.md`): Lystrosa
 - Liberty taken: Tiktaalik lived about 375 million years ago in Arctic Canada, Hyneria about 360 million years ago in Pennsylvania.
 For Dan to check: is hunting fun or fiddly, is Hyneria fair, is the walk clear, is it long enough, the sounds (never listened to), Steam Deck (never tried).
 
+## Round 9 (2026-12-25): the family tree splits, path back to the sea, chapter 1
+Dan asked for stages of human evolution and for animals that went back to the sea and became whales, and said yes to one tree that splits: the path to people (Teilhardina, early ape, Australopithecus, Homo erectus, modern humans) and the path back to the sea (Indohyus, Ambulocetus, Dorudon hunted by Basilosaurus). Whale path first.
+- Indohyus: day 1 follow your mother (fruit, the eagle, plants on the bottom, home); then alone. Eat 28 meals, go down the stream from hollow trunk to hollow trunk, cross the wide water; a year later you lead your own calf under water. Eagle: water or ferns. Ambulocetus: away from the bank, still on the bottom, or in a trunk. Dying keeps what you have grown.
+- All twelve pictures came on 2026-12-25 and are in `SourceArt/Images`. Indohyus and Ambulocetus are made and in the chapter; the eagle is still the toothed bird. Dorudon (take off the small extra fin under the tail, behind its two hind legs) and Basilosaurus (its two hind legs must be a left and right pair) are for chapter 3 of this path; ekembo, hyainailouros, australopithecus, dinofelis, homo_erectus, ice_age_human, mammoth and cave_lion wait for the path to people.
+- Liberties: that the two met, the eagle, the mother's lessons. Fleeing into water is the discoverers' idea, after today's water chevrotain.
+For Dan to check: is walking on the bottom fun, is the whale fair, are the first day's lessons clear, length, sounds (never listened to).
+Next: Ambulocetus, then Dorudon; the path to people later.
+
 ## Round 1: first playable (built 2026-12-24, not yet played by the owner)
 - done: hollow with nest, family and a store you can see; home limb; laurel, ginkgo and plane trees to climb; forest floor; fallen log to hide in; far forest; mist, light shafts, day, dusk, night, rain.
 - done: walk and climb any bark, run, jump, freeze; gather into the cheeks, store, eat, sleep, hunger, wounds, new life; saves by itself.

@@ -5,6 +5,12 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(ROOT, "Assets", "_Project", "Resources", "Sfx"); MAN = os.path.join(ROOT, "Tools", "audio_manifest.json")
 # name: (what it sounds like, seconds, loop, loudness LUFS, variations)
 S = {
+ "hoof_step": ("one light quick step of a small deer's hoof on damp forest soil and leaves", .5, 0, -25, 3),
+ "eagle_cry": ("a large eagle screaming high above a forest, one long piercing falling cry, natural, outdoors", 1.8, 0, -16, 2),
+ "ambulo_growl": ("a big crocodile-like animal lying in water draws breath and growls very low, water trembling on its back, threatening, natural, no music", 1.6, 0, -15, 2),
+ "lunge_splash": ("a very heavy animal bursting out of the water at the river bank, one huge sudden splash, water falling back", 1.8, 0, -13, 2),
+ "indo_call": ("a small deer calling its young: one short soft nasal bleat, warm, close, outdoors in a forest", .9, 0, -19, 3),
+ "stream_day": ("a slow forest stream in a warm wet jungle by day: gentle water lapping at roots, soft insects, a few simple strange bird calls far off, leaves dripping, no people, steady", 20, 1, -27, 1),
  "horse_snort": ("a very small horse, no bigger than a cat, softly snorting through its nose once, light, outdoors at night, natural, no reverb", .8, 0, -22, 3),
  "horse_step": ("one very light quick small hoof step on dry leaves and soft forest soil", .5, 0, -25, 3),
  "sea_small": ("inside a microscopic drop of sea water: a deep soft muffled hum, slow gentle liquid movement, tiny faint ticks, calm, mysterious, steady, no music", 20, 1, -26, 1),

@@ -1,0 +1,23 @@
+using UnityEngine;
+
+namespace Prehistoric
+{
+    // The stream of the Indohyus chapter: where trees stand in the way, thickets to hide in, and where food grows. The water and its bed are in River.cs.
+    public sealed class StreamLand : MonoBehaviour
+    {
+        public static StreamLand I { get; private set; } public Vector3[] hard, fruit, fruitTrees, fungus, weed; /* hard: x, z, radius */ public Vector4[] cover; public Vector3 kinAt; public Mesh weedMesh; public Material weedMat;
+        void Awake() => I = this; void OnEnable() => I = this;
+        /// <summary>0..1: how well the ferns at this place hide you.</summary>
+        public float Cover(Vector3 p) { float b = 0; foreach (var c in cover) { float d = new Vector2(p.x - c.x, p.z - c.z).magnitude; b = Mathf.Max(b, Mathf.Clamp01((c.w + 1 - d) / 2)); } return b; }
+        /// <summary>How far it is to water deep enough for a big hunter.</summary>
+        public static float Shore(Vector3 p, float need = 4.5f, float far = 30) { var R = River.I; if (R.Depth(p) > need) return 0; for (float r = 2; r < far; r += 2) for (int a = 0; a < 14; a++) { float x = p.x + Mathf.Cos(a * .4488f) * r, z = p.z + Mathf.Sin(a * .4488f) * r; if (R.level - R.Bed(x, z) > need) return r; } return far; }
+        /// <summary>Turns a direction so that it leads round the trunks.</summary>
+        public Vector3 Round(Vector3 me, Vector3 g, float wide)
+        { Vector3 push = Vector3.zero; foreach (var o in hard) { Vector3 q = new Vector3(me.x - o.x, 0, me.z - o.y); float r = o.z * .8f + wide, d = q.magnitude; if (d > r + 9 || d < .01f) continue; float f = Mathf.Clamp01((r + 8 - d) / 8); if (Vector3.Dot(-q, g) > -1) { Vector3 s = Vector3.Cross(Vector3.up, q / d); if (Vector3.Dot(s, g) < 0) s = -s; push += s * (f * 1.3f) + q / d * (f * (d < r ? 1.3f : .3f)); } } foreach (var h in River.I.pools) { Vector3 q = me - h.hide; q.y = 0; float al = Vector3.Dot(q, h.hideDir); Vector3 ac = q - h.hideDir * al; float d = ac.magnitude; if (Mathf.Abs(al) > 20 || d > 11 + wide || d < 4.2f && Mathf.Abs(al) < 20) continue; Vector3 s = h.hideDir * (Vector3.Dot(g, h.hideDir) > 0 ? 1 : -1); push += (s + ac / d * .6f) * Mathf.Clamp01((11 + wide - d) / 5); } g = g + push; g.y = 0; return g.sqrMagnitude > 1e-4f ? g.normalized : Vector3.forward; }
+    }
+    /// <summary>Whoever the player is in a chapter with water, for the small things that live there.</summary>
+    public static class Diver
+    {
+        public static bool Here => Swimmer.I || Wader.I; public static Vector3 Eye => Swimmer.I ? Swimmer.I.Eye : Wader.I.Eye; public static Vector3 Fwd => Swimmer.I ? Swimmer.I.Fwd : Wader.I.Fwd; public static Camera Cam => Swimmer.I ? Swimmer.I.cam : Wader.I.cam; public static float Notice => Swimmer.I ? Swimmer.I.Notice : Wader.I.Notice; public static bool Dry => Swimmer.I ? Swimmer.I.OnLand : !Wader.I.Wet; public static bool Under => Swimmer.I ? Swimmer.I.Under : Wader.I.Under; public static bool Puff => Swimmer.I ? Swimmer.I.Bite > .9f || Swimmer.I.Dart > .37f : Wader.I.Kick > .9f;
+    }
+}

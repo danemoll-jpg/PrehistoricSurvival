@@ -6,7 +6,7 @@ namespace Prehistoric
     // The player's own forepaws: the arms of the mammal model, cut free of the body, reaching out in front of the eyes and stepping with the stride.
     public sealed class Paws : MonoBehaviour
     {
-        public Climber who; public Digger digger; public float big = 1, strands = 420; public SkinnedMeshRenderer skin; public Shader fur; public float size = 1.2f; public GameObject held;
+        public Climber who; public Digger digger; public Wader wader; public float big = 1, strands = 420; public SkinnedMeshRenderer skin; public Shader fur; public float size = 1.2f; public GameObject held;
         readonly Transform[] a = new Transform[2], b = new Transform[2], c = new Transform[2]; readonly Quaternion[] ra = new Quaternion[2], rb = new Quaternion[2], rc = new Quaternion[2]; readonly Vector3[] hand = new Vector3[2]; readonly Vector3[] norm = { Vector3.up, Vector3.up }; float l1, l2; float eat; Vector3 eyeWas; int mask = ~(1 << 2); bool init;
         public void EatNow() => eat = 1;
         float snatch; Vector3 snatchAt; /// <summary>One hand shoots out to a place, and both bring it to the mouth.</summary>
@@ -28,7 +28,7 @@ namespace Prehistoric
         }
         void LateUpdate()
         {
-            IWalker w = digger ? digger : (IWalker)who; if (!init || w == null || !w.Cam) return; float dt = Time.deltaTime; Vector3 moved = w.Eye - eyeWas; eyeWas = w.Eye; if (!w.Grounded) { hand[0] += moved; hand[1] += moved; } var cam = w.Cam.transform; Vector3 up = Vector3.Slerp(w.Up, cam.up, .25f).normalized, f = Vector3.ProjectOnPlane(w.Fwd, up).normalized, r = Vector3.Cross(up, f); eat = Mathf.MoveTowards(eat, 0, dt * .75f); if (snatch > 0 && (snatch -= dt * 4.5f) <= 0) eat = .8f;
+            IWalker w = wader ? wader : digger ? digger : (IWalker)who; if (!init || w == null || !w.Cam) return; float dt = Time.deltaTime; Vector3 moved = w.Eye - eyeWas; eyeWas = w.Eye; if (!w.Grounded) { hand[0] += moved; hand[1] += moved; } var cam = w.Cam.transform; Vector3 up = Vector3.Slerp(w.Up, cam.up, .25f).normalized, f = Vector3.ProjectOnPlane(w.Fwd, up).normalized, r = Vector3.Cross(up, f); eat = Mathf.MoveTowards(eat, 0, dt * .75f); if (snatch > 0 && (snatch -= dt * 4.5f) <= 0) eat = .8f;
             float go = Mathf.Clamp01(w.Speed / 5), half = (w.Running ? .62f : .34f) * big; if (held) held.SetActive(eat > .25f);
             for (int i = 0; i < 2; i++)
             {

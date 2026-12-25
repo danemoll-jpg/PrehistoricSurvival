@@ -86,6 +86,18 @@ A={
        ('tail1','hips',(.62,.33),(.76,.15)),('tail2','tail1',(.76,.15),(.86,-.08)),('tail3','tail2',(.86,-.08),(.94,-.34))],
   pair=[('armU','chest',(.12,-.26,.10),(.15,-.24,-.33)),('armL','armU',(.15,-.24,-.33),(.19,-.18,-.67)),('hand','armL',(.19,-.18,-.67),(.22,-.28,-.78)),
         ('legU','hips',(.12,.46,.15),(.15,.62,-.27)),('legL','legU',(.15,.62,-.27),(.19,.60,-.67)),('foot','legL',(.19,.60,-.67),(.22,.50,-.78))]),
+ 'indohyus':dict(src='c_indohyus',length=7,
+  mid=[('hips',None,(.37,.22),(.12,.20)),('spine','hips',(.12,.20),(-.12,.17)),('chest','spine',(-.12,.17),(-.35,.17)),('neck','chest',(-.35,.17),(-.62,.36)),('head','neck',(-.62,.36),(-.94,.25)),
+       ('tail1','hips',(.42,.28),(.57,.17)),('tail2','tail1',(.57,.17),(.72,.08)),('tail3','tail2',(.72,.08),(.94,.03))],
+  pair=[('armU','chest',(.11,-.34,.08),(.135,-.36,-.26)),('armL','armU',(.135,-.36,-.26),(.15,-.39,-.47)),('hand','armL',(.15,-.39,-.47),(.155,-.47,-.535))],
+  left=[('legU','hips',(.11,.30,.15),(.14,.42,-.24)),('legL','legU',(.14,.42,-.24),(.15,.37,-.48)),('foot','legL',(.15,.37,-.48),(.16,.31,-.54))],
+  right=[('legU','hips',(-.11,.26,.15),(-.14,.33,-.26)),('legL','legU',(-.14,.33,-.26),(-.15,.24,-.48)),('foot','legL',(-.15,.24,-.48),(-.16,.17,-.54))]),
+ # Meshy made its whiskers into spikes: they are snipped off
+ 'ambulocetus':dict(src='c_ambulocetus',length=30,snip=lambda c:c.y<-.80 and (abs(c.x)>.054 or c.z<.082),
+  mid=[('hips',None,(.14,.07),(-.06,.05)),('spine','hips',(-.06,.05),(-.24,.05)),('chest','spine',(-.24,.05),(-.42,.06)),('neck','chest',(-.42,.06),(-.60,.12)),('head','neck',(-.60,.12),(-.94,.11)),
+       ('tail1','hips',(.20,.06),(.38,.05)),('tail2','tail1',(.38,.05),(.56,.02)),('tail3','tail2',(.56,.02),(.74,.0)),('tail4','tail3',(.74,.0),(.95,-.005))],
+  pair=[('armU','chest',(.10,-.42,.04),(.15,-.38,-.05)),('armL','armU',(.15,-.38,-.05),(.17,-.47,-.19)),('hand','armL',(.17,-.47,-.19),(.19,-.57,-.235)),
+        ('legU','hips',(.10,.09,.06),(.15,.18,-.09)),('legL','legU',(.15,.18,-.09),(.17,.17,-.20)),('foot','legL',(.17,.17,-.20),(.24,.05,-.235))]),
 }
 names=sys.argv[sys.argv.index('--')+1:] or list(A)
 for n in names:
@@ -93,7 +105,10 @@ for n in names:
     ob=[o for o in bpy.data.objects if o.type=='MESH'][0]; bpy.context.view_layer.objects.active=ob; ob.select_set(True); m=ob.matrix_world.copy(); ob.parent=None; ob.matrix_world=m; bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
     for o in list(bpy.data.objects):
         if o!=ob: bpy.data.objects.remove(o)
-    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.remove_doubles(threshold=1e-5); bpy.ops.mesh.customdata_custom_splitnormals_clear(); bpy.ops.object.mode_set(mode='OBJECT'); ob.data.use_auto_smooth=False
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.remove_doubles(threshold=1e-5); bpy.ops.mesh.customdata_custom_splitnormals_clear(); bpy.ops.object.mode_set(mode='OBJECT')
+    if 'snip' in a:
+        import bmesh; b=bmesh.new(); b.from_mesh(ob.data); v=[q for q in b.verts if a['snip'](q.co)]; print('SNIPPED',len(v)); bmesh.ops.delete(b,geom=v,context='VERTS'); bmesh.ops.holes_fill(b,edges=[e for e in b.edges if e.is_boundary],sides=60); bmesh.ops.triangulate(b,faces=[f for f in b.faces if len(f.verts)>3]); b.to_mesh(ob.data); b.free()
+    ob.data.use_auto_smooth=False
     for p in ob.data.polygons: p.use_smooth=True
     ad=bpy.data.armatures.new(n); ar=bpy.data.objects.new(n,ad); bpy.context.collection.objects.link(ar); bpy.context.view_layer.objects.active=ar; bpy.ops.object.mode_set(mode='EDIT'); eb=ad.edit_bones
     def bone(name,par,h,t): b=eb.new(name); b.head=h; b.tail=t; b.parent=eb.get(par) if par else None; return b
