@@ -62,5 +62,14 @@
  "c_teilhardina": {
   "tris": 40000,
   "tex": "4k"
+ },
+ "c_owl": {
+  "tris": 40000
+ },
+ "c_vulpavus": {
+  "tris": 40000
+ },
+ "c_sifrhippus": {
+  "tris": 36000
  }
 }

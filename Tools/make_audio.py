@@ -5,6 +5,8 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(ROOT, "Assets", "_Project", "Resources", "Sfx"); MAN = os.path.join(ROOT, "Tools", "audio_manifest.json")
 # name: (what it sounds like, seconds, loop, loudness LUFS, variations)
 S = {
+ "horse_snort": ("a very small horse, no bigger than a cat, softly snorting through its nose once, light, outdoors at night, natural, no reverb", .8, 0, -22, 3),
+ "horse_step": ("one very light quick small hoof step on dry leaves and soft forest soil", .5, 0, -25, 3),
  "sea_small": ("inside a microscopic drop of sea water: a deep soft muffled hum, slow gentle liquid movement, tiny faint ticks, calm, mysterious, steady, no music", 20, 1, -26, 1),
  "engulf": ("something very small being swallowed by soft jelly: one short wet gulp, muffled, under water", .6, 0, -21, 3),
  "guest": ("a warm soft glow heard as sound: one gentle low swelling tone under water with a faint heartbeat, wonder, no melody", 4.5, 0, -20, 1),

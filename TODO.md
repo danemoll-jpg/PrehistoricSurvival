@@ -1,5 +1,10 @@
 # Active plan: Primal Legacy
 
+## Round 8 (2026-12-25): the owl, the hunter and the horse from Dan's pictures
+- The owl and Vulpavus replace the stand-ins in the treetops. New: Sifrhippus, five of them with a foal, on the forest floor (`World/Herd.cs`). They graze, look up when the hunter is about, flee from the fire and from you, and harm nobody. From high up leaves hide them; you hear them.
+For Dan to check: size and look of the three, whether the horses should do more than live there.
+Still waiting for pictures 4 to 6 (Lystrosaurus, Broomistega, Procolophon) for the burrower.
+
 ## Round 7 (2026-12-24): the single cell
 - Chapter "Before the animals": the short opener, Dan's own idea; doing it now was picked by the coordinator. Everything in it is made by code, no pictures or Meshy credits.
 - Almost two billion years ago: swallow bacteria; a red one that does not die stays and gives you the dash; split in two, and your sister is swallowed alone. A billion years later: split and hold on, 2, 4, 8, 16 cells; from eight on the hunter cannot swallow you. The view pulls back to show the ball.
@@ -15,7 +20,6 @@ For Dan to check: is it short enough and not too easy, is the swimming pleasant,
 - Liberties: the owl Primoptynx is about a million years too young; leaping distance, voices and the lost young one are made up.
 - An automatic player that never loses its way needs 6 to 8 minutes; a person needs longer.
 For Dan to check: does leaping feel good, is the ring clear, is it too dark, is it long enough, are the owl and the hunter fair, sounds (never listened to), Steam Deck (never tried).
-Waiting for Dan's pictures (prompts in `Docs/MODELS-NEEDED.md`): the owl, Vulpavus, Sifrhippus (a horse the size of a cat, for the ground).
 Not yet asked: whether the two repositories should be renamed to Primal Legacy.
 
 ## Round 5 (2026-12-24): the burrower

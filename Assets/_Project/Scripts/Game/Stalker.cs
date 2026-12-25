@@ -6,7 +6,7 @@ namespace Prehistoric
     // Vulpavus, the climbing meat-eater. It walks the same branches as you and is nearly as quick, but it is heavy: a gap wider than its short jump ends the chase. It crouches before it springs.
     public sealed class Stalker : MonoBehaviour
     {
-        public enum S { Away, Prowl, Chase, Crouch, Spring, Leave } public S State { get; private set; } public Animal body; public SkinnedMeshRenderer skin; public Shader fur; public const float Jump = 13.5f; public float len = 7, coat = .10f; public Vector3 Head => head ? head.position : transform.position + transform.forward * 3; public bool Hot => State is S.Chase or S.Crouch or S.Spring; public bool Winding => State == S.Crouch; public int Hits { get; private set; } public string Result { get; private set; } = ""; public float Alert { get; private set; }
+        public enum S { Away, Prowl, Chase, Crouch, Spring, Leave } public S State { get; private set; } public Animal body; public SkinnedMeshRenderer skin; public Shader fur; public const float Jump = 13.5f; public float len = 7, coat = .06f; public Vector3 Head => head ? head.position : transform.position + transform.forward * 3; public bool Hot => State is S.Chase or S.Crouch or S.Spring; public bool Winding => State == S.Crouch; public int Hits { get; private set; } public string Result { get; private set; } = ""; public float Alert { get; private set; }
         List<int> path = new List<int>(); int at; float f, t, wait = 40, repath, noWay, unseen, voice, arc; Vector3 pos, up = Vector3.up, fwd = Vector3.forward, sprung; Transform head; PerchData D => Canopy.I.perches; readonly int mask = ~(1 << 2); bool bit, told;
         void Start() { head = body.Bone("head"); Fur.Dress(skin, fur, 12, coat, 420); gameObject.AddComponent<SkyProbe>().up = 2; body.FootDown = p => { if (Leaper.I && Vector3.Distance(p, Leaper.I.Eye) < 60) Sfx.At("thief_step", p, Hot ? .5f : .35f, 60); }; Show(false); }
         void Show(bool b) { foreach (var r in GetComponentsInChildren<Renderer>(true)) r.enabled = b; body.enabled = b; }
@@ -19,6 +19,7 @@ namespace Prehistoric
             foreach (var (_, i) in places) { bool near = false; foreach (var q in tried) if ((q - D.p[i]).sqrMagnitude < 15 * 15) { near = true; break; } if (near) continue; if (D.Path(i, you, Jump, 1.6f, 5000).Count > 0) { best = i; break; } tried.Add(D.p[i]); if (tried.Count >= 4) break; }
             if (best < 0) return false; Set(best); Show(true); told = false; To(S.Prowl); return true;
         }
+        public void Show(int node) { Set(node); Show(true); told = true; To(S.Prowl); }
         public void Set(int node) { path.Clear(); path.Add(node); at = 0; f = 0; pos = D.p[node]; up = D.n[node]; fwd = Vector3.ProjectOnPlane(Vector3.forward, up).normalized; transform.SetPositionAndRotation(pos, Quaternion.LookRotation(fwd, up)); }
         int Here => path.Count == 0 ? D.Nearest(pos) : path[Mathf.Min(f > .5f ? at + 1 : at, path.Count - 1)];
         bool Route(int goal) { int from = path.Count == 0 ? D.Nearest(pos) : path[Mathf.Min(at + (f > .01f ? 1 : 0), path.Count - 1)]; var w = D.Path(from, goal, Jump, 1.6f, 5000); if (w.Count == 0) return false; if (f > .01f && at + 1 < path.Count) { int a = path[at]; path = w; path.Insert(0, a); } else { path = w; f = 0; } at = 0; return true; }
