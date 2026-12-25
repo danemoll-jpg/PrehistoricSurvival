@@ -16,7 +16,7 @@ namespace Prehistoric.EditorTools
         {
             foreach (var f in Directory.GetFiles(Art + "Animals", "*.png", SearchOption.AllDirectories).Concat(Directory.GetFiles(Art + "Food", "*.png", SearchOption.AllDirectories)))
             {
-                var p = f.Replace('\\', '/'); var ti = (TextureImporter)AssetImporter.GetAtPath(p); if (ti == null) continue; bool n = p.EndsWith("_n.png"), r = p.EndsWith("_r.png"); var want = n ? TextureImporterType.NormalMap : TextureImporterType.Default; int size = p.Contains("Food") ? 512 : r ? 1024 : 2048;
+                var p = f.Replace('\\', '/'); var ti = (TextureImporter)AssetImporter.GetAtPath(p); if (ti == null) continue; bool n = p.EndsWith("_n.png"), r = p.EndsWith("_r.png"); var want = n ? TextureImporterType.NormalMap : TextureImporterType.Default; int size = p.Contains("Food") ? 512 : r ? 1024 : p.EndsWith("ambulocetus_a.png") ? 4096 : 2048;
                 if (ti.textureType == want && ti.sRGBTexture == !(n || r) && ti.maxTextureSize == size) continue; ti.textureType = want; ti.sRGBTexture = !(n || r); ti.maxTextureSize = size; ti.anisoLevel = 4; ti.wrapMode = p.Contains("snake") ? TextureWrapMode.Clamp : TextureWrapMode.Repeat; ti.textureCompression = TextureImporterCompression.CompressedHQ; ti.SaveAndReimport();
             }
             foreach (var f in Directory.GetFiles(Art, "*.fbx", SearchOption.AllDirectories))
@@ -30,12 +30,14 @@ namespace Prehistoric.EditorTools
             var p = Gen + "P_" + n + ".mat"; var m = AssetDatabase.LoadAssetAtPath<Material>(p); if (!m) { m = new Material(Shader.Find("PS/Prop")); AssetDatabase.CreateAsset(m, p); } Texture T(string s) => AssetDatabase.LoadAssetAtPath<Texture>(Art + dir + "/" + n + "/" + n + s + ".png");
             m.SetTexture("_MainTex", T("_a")); m.SetTexture("_Nrm", T("_n")); if (T("_r")) m.SetTexture("_Rough", T("_r")); m.SetFloat("_Smooth", smooth); m.SetColor("_Tint", tint ?? Color.white); EditorUtility.SetDirty(m); return m;
         }
+        /// <summary>One plain colour: the inside of a mouth, teeth.</summary>
+        static Material Flesh(string n, Color c, float smooth) { var p = Gen + "P_" + n + ".mat"; var m = AssetDatabase.LoadAssetAtPath<Material>(p); if (!m) { m = new Material(Shader.Find("PS/Prop")); AssetDatabase.CreateAsset(m, p); } m.SetColor("_Tint", c); m.SetFloat("_Smooth", smooth); EditorUtility.SetDirty(m); return m; }
         // root (Animal) > model turned so that the head points along +z
         static Animal Creature(string n, Material m, Vector3 at, Transform parent, float stride, float lift)
         {
             var g = new GameObject(n); g.transform.SetParent(parent, false); var x = (GameObject)Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>($"{Art}Animals/{n}/{n}.fbx"), g.transform); x.name = "model"; foreach (var an in x.GetComponentsInChildren<Animator>()) Object.DestroyImmediate(an);
             Transform B(string s) => x.GetComponentsInChildren<Transform>().First(t => t.name == s); Vector3 f = B("head").position - B("hips").position; f.y = 0; x.transform.rotation = Quaternion.FromToRotation(f.normalized, Vector3.forward) * x.transform.rotation;
-            var r = x.GetComponentInChildren<SkinnedMeshRenderer>(); r.sharedMaterial = m; r.updateWhenOffscreen = true; var bk = new Mesh(); r.BakeMesh(bk, true); var bn = new Bounds(r.transform.TransformPoint(bk.vertices[0]), Vector3.zero); foreach (var v in bk.vertices) bn.Encapsulate(r.transform.TransformPoint(v)); x.transform.position -= new Vector3(0, bn.min.y, 0); Debug.Log($"[Animals] {n}: size {bn.size:0.0} low {bn.min.y:0.00} faced {f.normalized:0.0} bones {r.bones.Length} triangles {r.sharedMesh.triangles.Length / 3}");
+            var r = x.GetComponentInChildren<SkinnedMeshRenderer>(); if (r.sharedMesh.subMeshCount > 1) r.sharedMaterials = new[] { m, Flesh("Gum", new Color(.36f, .13f, .13f), .62f), Flesh("Teeth", new Color(.80f, .74f, .58f), .55f) }; else r.sharedMaterial = m; r.updateWhenOffscreen = true; var bk = new Mesh(); r.BakeMesh(bk, true); var bn = new Bounds(r.transform.TransformPoint(bk.vertices[0]), Vector3.zero); foreach (var v in bk.vertices) bn.Encapsulate(r.transform.TransformPoint(v)); x.transform.position -= new Vector3(0, bn.min.y, 0); Debug.Log($"[Animals] {n}: size {bn.size:0.0} low {bn.min.y:0.00} faced {f.normalized:0.0} bones {r.bones.Length} triangles {r.sharedMesh.triangles.Length / 3}");
             g.transform.position = at; var a = g.AddComponent<Animal>(); a.strideLength = stride; a.lift = lift; return a;
         }
         static GameObject Bite(string n, Transform p, float smooth)

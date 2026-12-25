@@ -26,8 +26,8 @@ namespace Prehistoric
         public static bool Use => Scripted ? Tap(ref SUse) : (G != null && G.buttonWest.wasPressedThisFrame) || (K != null && K.eKey.wasPressedThisFrame);
         public static bool UseHeld => Scripted ? SHold : (G != null && G.buttonWest.isPressed) || (K != null && K.eKey.isPressed);
         public static bool Eat => Scripted ? Tap(ref SEat) : (G != null && G.buttonNorth.wasPressedThisFrame) || (K != null && K.qKey.wasPressedThisFrame);
-        public static bool Pause => (G != null && G.startButton.wasPressedThisFrame) || (K != null && K.escapeKey.wasPressedThisFrame);
-        public static bool Quit => (G != null && G.selectButton.wasPressedThisFrame) || (K != null && K.f10Key.wasPressedThisFrame);
+        public static bool Pause => !Scripted && ((G != null && G.startButton.wasPressedThisFrame) || (K != null && K.escapeKey.wasPressedThisFrame));
+        public static bool Quit => !Scripted && ((G != null && G.selectButton.wasPressedThisFrame) || (K != null && K.f10Key.wasPressedThisFrame));
         public static void Rumble(float low, float high) { if (Scripted || G == null) return; G.SetMotorSpeeds(low, high); }
         public static string N(string pad, string key) => UsingPad ? pad : key;
     }

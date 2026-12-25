@@ -18,7 +18,7 @@ namespace Prehistoric.EditorTools
     public static partial class WorldBuilder
     {
         public const string CanopyScene = "Assets/_Project/Scenes/Canopy.unity";
-        sealed class TreeKind { public string name; public List<Mesh> hi; public Mesh mid, low, moss, leaves, far, twigs; public List<(Vector3 p, Vector3 n, byte t)> nodes = new List<(Vector3, Vector3, byte)>(); public List<(int a, int b)> walk = new List<(int, int)>(); public List<Vector4> cover = new List<Vector4>(); public Material bark; public GameObject tmp; }
+        sealed class TreeKind { /* seen from afar across open water: keeps its thin limbs there */ public bool open; public string name; public List<Mesh> hi; public Mesh mid, low, moss, leaves, far, twigs; public List<(Vector3 p, Vector3 n, byte t)> nodes = new List<(Vector3, Vector3, byte)>(); public List<(int a, int b)> walk = new List<(int, int)>(); public List<Vector4> cover = new List<Vector4>(); public Material bark; public GameObject tmp; }
         const float WorldEnd = 1330, HalfWay = 128, River0 = 985, River1 = 1096, WaterAt = -1.6f; static readonly Vector3[] DenTree = { new Vector3(0, 0, 0), new Vector3(-20, 0, 292), new Vector3(24, 0, 592), new Vector3(-12, 0, 882) }; static readonly Vector3 Grove = new Vector3(6, 0, 1186); static TreeKind denKind; static readonly Vector3 DenFloor = new Vector3(0, 60.2f, -.6f);
 
         public static float WoodY(float x, float z)
@@ -103,7 +103,7 @@ namespace Prehistoric.EditorTools
         static void Stand(GameObject o, TreeKind k, bool climb)
         {
             Renderer P(Mesh m, Material mat, bool col = false) => Put(o.transform, m, mat, col).GetComponent<MeshRenderer>(); var lod = o.AddComponent<LODGroup>(); var low = P(k.low, k.bark); var far = P(k.far, leaf); if (!climb) { lod.SetLODs(new[] { new LOD(.02f, new[] { low, far }) }); }
-            else { var hi = k.hi.Select(m => P(m, k.bark, true)).ToList(); var lv = P(k.leaves, leaf); var tw = P(k.twigs, mossy); if (k.moss) { var ms = P(k.moss, leaf); ms.shadowCastingMode = ShadowCastingMode.Off; hi.Add(ms); } hi.Add(lv); hi.Add(tw); lod.SetLODs(new[] { new LOD(.93f, hi.ToArray()), new LOD(.30f, new[] { P(k.mid, k.bark), lv, tw }), new LOD(.02f, new[] { low, far }) }); } lod.localReferencePoint = V(0, 62, 0); lod.size = 44;
+            else { var hi = k.hi.Select(m => P(m, k.bark, true)).ToList(); var lv = P(k.leaves, leaf); var tw = P(k.twigs, mossy); if (k.moss) { var ms = P(k.moss, leaf); ms.shadowCastingMode = ShadowCastingMode.Off; hi.Add(ms); } hi.Add(lv); hi.Add(tw); lod.SetLODs(new[] { new LOD(.93f, hi.ToArray()), new LOD(.30f, new[] { P(k.mid, k.bark), lv, tw }), new LOD(.02f, k.open ? new[] { low, far, tw } : new[] { low, far }) }); } lod.localReferencePoint = V(0, 62, 0); lod.size = 44;
         }
         static Branch Tube(MeshBits m, Vector3[] pts, float r)
         { var br = new Branch(pts, pts.Select((_, i) => i == 0 || i == pts.Length - 1 ? r * 1.25f : r).ToArray(), 5); int k = m.v.Count, S = 9; for (int i = 0; i < br.p.Length; i++) for (int j = 0; j <= S; j++) { float t = j * Mathf.PI * 2 / S; Vector3 n = br.X[i] * Mathf.Cos(t) + br.Y[i] * Mathf.Sin(t); float w = br.r[i] * (1 + .10f * Mathf.Sin(t * 3 + br.s[i] * .8f)); m.Add(br.p[i] + n * w, n, br.X[i], br.Z[i], V4(Mathf.Cos(t) * w, Mathf.Sin(t) * w, br.s[i], .95f), new Color(Mathf.Clamp01(n.y * .7f + .1f), 0, 0, .75f)); } for (int i = 0; i < br.p.Length - 1; i++) for (int j = 0; j < S; j++) { int q = k + i * (S + 1) + j; m.Quad(q, q + 1, q + S + 2, q + S + 1); } return br; }

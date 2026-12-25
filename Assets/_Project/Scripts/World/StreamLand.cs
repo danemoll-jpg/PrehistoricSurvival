@@ -18,6 +18,6 @@ namespace Prehistoric
     /// <summary>Whoever the player is in a chapter with water, for the small things that live there.</summary>
     public static class Diver
     {
-        public static bool Here => Swimmer.I || Wader.I; public static Vector3 Eye => Swimmer.I ? Swimmer.I.Eye : Wader.I.Eye; public static Vector3 Fwd => Swimmer.I ? Swimmer.I.Fwd : Wader.I.Fwd; public static Camera Cam => Swimmer.I ? Swimmer.I.cam : Wader.I.cam; public static float Notice => Swimmer.I ? Swimmer.I.Notice : Wader.I.Notice; public static bool Dry => Swimmer.I ? Swimmer.I.OnLand : !Wader.I.Wet; public static bool Under => Swimmer.I ? Swimmer.I.Under : Wader.I.Under; public static bool Puff => Swimmer.I ? Swimmer.I.Bite > .9f || Swimmer.I.Dart > .37f : Wader.I.Kick > .9f;
+        static Lurker L => Lurker.I; public static bool Here => Swimmer.I || Wader.I || L; public static Vector3 Eye => L ? L.Mouth : Swimmer.I ? Swimmer.I.Eye : Wader.I.Eye; public static Vector3 Fwd => L ? L.Fwd : Swimmer.I ? Swimmer.I.Fwd : Wader.I.Fwd; public static Camera Cam => L ? L.cam : Swimmer.I ? Swimmer.I.cam : Wader.I.cam; public static float Notice => L ? Mathf.Max(.1f, L.Notice) : Swimmer.I ? Swimmer.I.Notice : Wader.I.Notice; public static bool Dry => L ? !L.Wet : Swimmer.I ? Swimmer.I.OnLand : !Wader.I.Wet; public static bool Under => L ? L.Under : Swimmer.I ? Swimmer.I.Under : Wader.I.Under; public static bool Puff => L ? L.Strike > .5f : Swimmer.I ? Swimmer.I.Bite > .9f || Swimmer.I.Dart > .37f : Wader.I.Kick > .9f;
     }
 }

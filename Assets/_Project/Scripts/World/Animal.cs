@@ -7,7 +7,7 @@ namespace Prehistoric
     // the spine, neck and tail follow. Works for four legs, two legs, and the player's own forepaws.
     public sealed class Animal : MonoBehaviour
     {
-        public float speed, stride, crouch; public bool airborne, own; public float strideLength = 3f, lift = .35f; public Vector3? lookAt; public float jawOpen, lunge; public float turn;
+        public float speed, stride, crouch; public bool airborne, own; public float strideLength = 3f, lift = .35f; public Vector3? lookAt; public float jawOpen, lunge; public float turn; /* 0..1 a walking whale in the water: the back rolls up and down, the feet paddle */ public float swim;
         public System.Action<Vector3> FootDown;
         sealed class Leg { public Transform a, b, c, d; public float l1, l2, phase; public Vector3 rest, plant; public Quaternion cRest; public bool fore, up; }
         readonly List<Leg> legs = new List<Leg>(); readonly Dictionary<string, Transform> t = new Dictionary<string, Transform>(); readonly Dictionary<Transform, (Vector3 p, Quaternion q)> rest = new Dictionary<Transform, (Vector3, Quaternion)>();
@@ -34,6 +34,7 @@ namespace Prehistoric
             hips.position += up * ((Mathf.Sin(stride * Mathf.PI * 4) * .035f * go + Mathf.Sin(Time.time * 1.6f) * .008f - crouch * .22f) * sc); hips.Rotate(right, Mathf.Sin(stride * Mathf.PI * 2) * 5 * gallop, Space.World);
             if (lunge > 0) { hips.position += fwd * lunge * sc * .8f - up * lunge * sc * .45f; hips.Rotate(right, (biped ? 34 : 14) * lunge, Space.World); }
             for (int i = 0; i < tail.Count; i++) { float w = Mathf.Sin(Time.time * .9f - i * .7f) * 3 + Mathf.Sin(stride * Mathf.PI * 2 - i * .6f) * 5 * go - turn * 5; tail[i].Rotate(up, w, Space.World); tail[i].Rotate(right, Mathf.Sin(Time.time * .6f - i * .5f) * 1.5f, Space.World); }
+            if (swim > 0) { float a = 3 + 7 * swim, w = stride * Mathf.PI * 2; foreach (var (n, k) in Back) { var b = Bone(n); if (b) b.Rotate(right, Mathf.Sin(w - k) * a * (k < 0 ? .35f : .75f + k * .22f), Space.World); } }
             if (biped) foreach (var s in new[] { ".L", ".R" }) if (Bone("armU" + s)) Bone("armU" + s).Rotate(right, Mathf.Sin(stride * 6.283f) * 5 * go + 3 * Mathf.Sin(Time.time * 1.3f), Space.World);
             if (biped) foreach (var s in new[] { ".L", ".R" }) if (Bone("hand" + s)) Bone("hand" + s).Rotate(right, Mathf.Lerp(48, 10, lunge) + 4 * Mathf.Sin(stride * 6.283f), Space.World); // wings folded back, opened to strike
             if (neck.Count > 0)
@@ -44,7 +45,7 @@ namespace Prehistoric
             foreach (var l in legs)
             {
                 float ph = Mathf.Repeat(stride + (gallop > .5f ? (l.fore ? l.phase * .35f : .5f + l.phase * .3f) : l.phase), 1), duty = Mathf.Lerp(.62f, .42f, gallop); Vector3 home = transform.TransformPoint(l.rest), foot; float raise = 0;
-                if (airborne) { foot = home + fwd * ((l.fore ? .55f : -.45f) * sc) - up * (.05f * sc); raise = .1f; }
+                if (airborne) { foot = home + fwd * ((l.fore ? .55f : -.45f) * sc) - up * (.05f * sc); raise = .1f; if (swim > 0) { float w = stride * Mathf.PI * 2 + (l.fore ? 1.6f : 0) + (l.a.name.EndsWith("L") ? .5f : 0); foot = home + fwd * (((l.fore ? -.35f : -.75f) + Mathf.Sin(w) * (l.fore ? .3f : .55f) * swim) * sc) + up * ((l.fore ? .55f : .7f) * sc); } }
                 else if (go < .05f) foot = home;
                 else { float half = strideLength * duty * .5f * go; float x = ph < duty ? Mathf.Lerp(half, -half, ph / duty) : Mathf.Lerp(-half, half, Mathf.SmoothStep(0, 1, (ph - duty) / (1 - duty))); foot = home + fwd * x; if (ph >= duty) raise = Mathf.Sin((ph - duty) / (1 - duty) * Mathf.PI); }
                 bool down = ph < duty; if (down && !l.up && go > .05f && !airborne) FootDown?.Invoke(foot); l.up = down;
@@ -54,7 +55,7 @@ namespace Prehistoric
             }
             var jaw = Bone("jaw"); if (jaw) jaw.Rotate(right, jawOpen * 30, Space.World);
         }
-        Vector3 headDir;
+        Vector3 headDir; static readonly (string, float)[] Back = { ("spine", -.7f), ("chest", -1.4f), ("tail1", .5f), ("tail2", 1.1f), ("tail3", 1.7f), ("tail4", 2.3f) };
         static void Reach(Leg l, Vector3 target, Vector3 pole)
         {
             Vector3 a = l.a.position, d = target - a; float D = Mathf.Clamp(d.magnitude, .05f * l.l1, (l.l1 + l.l2) * .995f); d.Normalize(); float cos = Mathf.Clamp((l.l1 * l.l1 + D * D - l.l2 * l.l2) / (2 * l.l1 * D), -1, 1), sin = Mathf.Sqrt(1 - cos * cos);

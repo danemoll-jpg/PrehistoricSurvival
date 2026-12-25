@@ -5,12 +5,12 @@ namespace Prehistoric
     // A small shoal of young lobe-finned fish. They keep together over the shallows, dart away from anything big that moves, and tire after a few darts.
     public sealed class Shoal : MonoBehaviour
     {
-        public int pool, count = 9; public GameObject model; public Vector3 centre; sealed class One { public Transform t; public Material[] m; public Vector3 v, off; public float tired, gone, size; } One[] all; Vector3 goal; float goalT; System.Random r; static readonly int Swim = Shader.PropertyToID("_Swim");
+        public int pool, count = 9; public float scale = 1; public GameObject model; public Vector3 centre; sealed class One { public Transform t; public Material[] m; public Vector3 v, off; public float tired, gone, size; } One[] all; Vector3 goal; float goalT; System.Random r; static readonly int Swim = Shader.PropertyToID("_Swim");
         public int Left { get { int n = 0; if (all != null) foreach (var o in all) if (o.gone <= 0) n++; return n; } }
         void Start()
         {
             r = new System.Random(name.GetHashCode()); centre = Place(); goal = centre; all = new One[count];
-            for (int i = 0; i < count; i++) { var g = Instantiate(model, transform); g.SetActive(true); float s = Random.Range(.85f, 1.35f); g.transform.localScale *= s; var o = all[i] = new One { t = g.transform, size = s, off = new Vector3(Random.Range(-5f, 5), Random.Range(-1.2f, 1.2f), Random.Range(-5f, 5)) }; var rs = g.GetComponentsInChildren<Renderer>(); o.m = System.Array.ConvertAll(rs, q => q.material); foreach (var m in o.m) { m.SetVector(Swim, new Vector4(.10f, 3.4f, 15, i * 1.7f)); float c = Random.Range(.8f, 1.25f); m.SetColor("_Tint", new Color(1.15f * c, 1.12f * c, .92f * c)); } o.t.position = centre + o.off; o.v = Random.onUnitSphere; }
+            for (int i = 0; i < count; i++) { var g = Instantiate(model, transform); g.SetActive(true); float s = Random.Range(.85f, 1.35f); g.transform.localScale *= s; var o = all[i] = new One { t = g.transform, size = s, off = new Vector3(Random.Range(-5f, 5), Random.Range(-1.2f, 1.2f), Random.Range(-5f, 5)) * Mathf.Sqrt(scale) }; var rs = g.GetComponentsInChildren<Renderer>(); o.m = System.Array.ConvertAll(rs, q => q.material); foreach (var m in o.m) { m.SetVector(Swim, new Vector4(.10f, 3.4f, 15, i * 1.7f)); float c = Random.Range(.8f, 1.25f); m.SetColor("_Tint", new Color(1.15f * c, 1.12f * c, .92f * c)); } o.t.position = centre + o.off; o.v = Random.onUnitSphere; }
         }
         Vector3 Place() { var R = River.I; for (int i = 0; i < 60; i++) { var p = R.In(pool, r, .25f, .98f); float d = R.Depth(p); if (d > 2.2f && d < 9) return new Vector3(p.x, R.level - Mathf.Min(d * .5f, 3), p.z); } var q = R.In(pool, r, 0, .3f); q.y = R.level - 2; return q; }
         /// <summary>The nearest fish in front of a mouth.</summary>
@@ -20,7 +20,7 @@ namespace Prehistoric
         {
             var R = River.I; if (!Diver.Here || all == null) return; Vector3 eye = Diver.Eye; bool dry = Diver.Dry; float dt = Mathf.Min(Time.deltaTime, .05f); foreach (var o in all) if (o.gone > 0 && (o.gone -= dt) <= 0) { if ((centre - eye).magnitude < 45) { o.gone = 5; continue; } o.t.position = centre + o.off; o.t.gameObject.SetActive(true); }
             bool far = (centre - eye).sqrMagnitude > 130 * 130; if (far && Time.frameCount % 6 != 0) return; if (far) dt *= 6; goalT -= dt; if (goalT < 0 || (goal - centre).magnitude < 3) { goal = Place(); goalT = Random.Range(12, 26); } Vector3 c = centre; float cd = R.Depth(c); Vector3 dir = (goal - c); dir.y = 0; dir = Vector3.ClampMagnitude(dir, 1); if (cd < 2) dir = R.Deeper(c); c += dir * (2.6f * dt); c.y = Mathf.Lerp(c.y, R.level - Mathf.Clamp(R.Depth(c) * .5f, .7f, 3.2f), dt); 
-            float fear = 2.0f + Diver.Notice * 4.6f; var big = BigFish.Nearest(c); centre = c; Vector3 mean = Vector3.zero; int n = 0;
+            float fear = (2.0f + Diver.Notice * 4.6f) * (scale > 1 ? 2.2f : 1); var big = BigFish.Nearest(c); centre = c; Vector3 mean = Vector3.zero; int n = 0;
             foreach (var o in all)
             {
                 if (o.gone > 0) continue; Vector3 p = o.t.position, want = (c + o.off - p) * .9f; float d = (p - eye).magnitude; bool flee = false; if (d < fear && !dry) { want = (p - eye).normalized * 12.5f; flee = true; } if (big && (big.HeadAt - p).magnitude < 13) { want = (p - big.HeadAt).normalized * 17; flee = true; }

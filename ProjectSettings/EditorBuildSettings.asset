@@ -26,4 +26,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Stream.unity
     guid: a9aeb8faa17ef5e41846d525d082ee1a
+  - enabled: 1
+    path: Assets/_Project/Scenes/Estuary.unity
+    guid: 148e645475f92ab45bdb37d941698b62
   m_configObjects: {}

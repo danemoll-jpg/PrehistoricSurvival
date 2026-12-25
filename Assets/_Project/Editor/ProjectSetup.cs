@@ -11,7 +11,7 @@ namespace Prehistoric.EditorTools
     // Project settings, render pipeline and texture import settings, made the same way every time (re-runnable). See CLAUDE.md for the commands.
     public static class ProjectSetup
     {
-        public const string Set = "Assets/_Project/Settings/", Tex = "Assets/_Project/Art/Textures/", Scene = "Assets/_Project/Scenes/Forest.unity"; public static readonly string[] Scenes = { "Assets/_Project/Scenes/Title.unity", Scene, "Assets/_Project/Scenes/River.unity", "Assets/_Project/Scenes/Burrow.unity", "Assets/_Project/Scenes/Canopy.unity", "Assets/_Project/Scenes/Cell.unity", "Assets/_Project/Scenes/Stream.unity" };
+        public const string Set = "Assets/_Project/Settings/", Tex = "Assets/_Project/Art/Textures/", Scene = "Assets/_Project/Scenes/Forest.unity"; public static readonly string[] Scenes = { "Assets/_Project/Scenes/Title.unity", Scene, "Assets/_Project/Scenes/River.unity", "Assets/_Project/Scenes/Burrow.unity", "Assets/_Project/Scenes/Canopy.unity", "Assets/_Project/Scenes/Cell.unity", "Assets/_Project/Scenes/Stream.unity", "Assets/_Project/Scenes/Estuary.unity" };
         public static void Run()
         {
             Name(); PlayerSettings.colorSpace = ColorSpace.Linear;

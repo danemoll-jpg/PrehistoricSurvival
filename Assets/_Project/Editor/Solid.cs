@@ -174,11 +174,11 @@ namespace Prehistoric.EditorTools
         static readonly float[] H = { 1, 1, 1, 1, 1, 1, 1, .47f, 1, 1, 1, .64f };
         public Cards(float binSize) { size = binSize; }
         /// <summary>root = the stem's foot, dir = towards the tip, up = the side that faces the sky; len in units; droop bends the tip down.</summary>
-        public void Add(Leaf k, Vector3 root, Vector3 dir, Vector3 up, float len, float droop, float vis, float shade, float yellow, float wind, Vector3? soft = null, int seg = 3)
+        public void Add(Leaf k, Vector3 root, Vector3 dir, Vector3 up, float len, float droop, float vis, float shade, float yellow, float wind, Vector3? soft = null, int seg = 3, float narrow = 1)
         {
             dir.Normalize(); Vector3 side = Vector3.Cross(up, dir); if (side.sqrMagnitude < 1e-4f) side = Vector3.Cross(Vector3.right, dir); side.Normalize(); up = Vector3.Cross(dir, side);
             var key = size > 9e3f ? Vector3Int.zero : Vector3Int.FloorToInt(root / size); if (!bins.TryGetValue(key, out var b)) bins[key] = b = new Bin(); int i = (int)k, s = b.v.Count; Count++;
-            float w = W[i] * .5f + .008f, h = H[i]; float full = len / h; Vector3 p = root, d = dir;
+            float w = W[i] * .5f + .008f, h = H[i]; float full = len / h * narrow; Vector3 p = root, d = dir;
             for (int y = 0; y <= seg; y++)
             {
                 float f = y / (float)seg; Vector3 nn = Vector3.Cross(d, side).normalized;

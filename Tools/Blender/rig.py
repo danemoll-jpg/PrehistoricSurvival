@@ -1,6 +1,6 @@
 # Bones for the Meshy animals (Mixamo only knows people).  blender -b -P Tools/Blender/rig.py -- [names]   -> Assets/_Project/Art/Animals/<name>/<name>.fbx + textures
 # Coordinates are (y, z) in the model's own measure (views.py); animals face -y. "x" = distance of the left / right pair from the middle.
-import bpy, sys, os, shutil
+import bpy, sys, os, shutil, math
 from mathutils import Vector
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 A={
@@ -56,7 +56,7 @@ A={
        ('tail1','hips',(.33,.10),(.47,.05)),('tail2','tail1',(.47,.05),(.62,.02)),('tail3','tail2',(.62,.02),(.78,.01)),('tail4','tail3',(.78,.01),(.94,.01))],
   pair=[('armU','chest',(.13,-.42,.04),(.22,-.37,-.08)),('armL','armU',(.22,-.37,-.08),(.21,-.43,-.21)),('hand','armL',(.21,-.43,-.21),(.23,-.56,-.255)),
         ('legU','hips',(.12,.18,.05),(.21,.20,-.08)),('legL','legU',(.21,.20,-.08),(.21,.33,-.21)),('foot','legL',(.21,.33,-.21),(.25,.22,-.255))]),
- 'proterosuchus':dict(src='c_proterosuchus_s',length=27.5,
+ 'proterosuchus':dict(src='c_proterosuchus_s',jaw=dict(hinge=(-.690,.226),front=(-.915,.207),teeth=.008,beak=-.9265),length=27.5,
   mid=[('hips',None,(.06,.07),(-.10,.06)),('spine','hips',(-.10,.06),(-.28,.04)),('chest','spine',(-.28,.04),(-.46,.05)),('neck','chest',(-.46,.05),(-.58,.14)),('neck2','neck',(-.58,.14),(-.66,.24)),('head','neck2',(-.66,.24),(-.96,.23)),
        ('tail1','hips',(.12,.07),(.32,.05)),('tail2','tail1',(.32,.05),(.54,.03)),('tail3','tail2',(.54,.03),(.78,.03)),('tail4','tail3',(.78,.03),(1.08,.03))],
   left=[('armU','chest',(.09,-.45,.03),(.19,-.39,-.07)),('armL','armU',(.19,-.39,-.07),(.19,-.46,-.26)),('hand','armL',(.19,-.46,-.26),(.25,-.55,-.30)),
@@ -93,12 +93,59 @@ A={
   left=[('legU','hips',(.11,.30,.15),(.14,.42,-.24)),('legL','legU',(.14,.42,-.24),(.15,.37,-.48)),('foot','legL',(.15,.37,-.48),(.16,.31,-.54))],
   right=[('legU','hips',(-.11,.26,.15),(-.14,.33,-.26)),('legL','legU',(-.14,.33,-.26),(-.15,.24,-.48)),('foot','legL',(-.15,.24,-.48),(-.16,.17,-.54))]),
  # Meshy made its whiskers into spikes: they are snipped off
- 'ambulocetus':dict(src='c_ambulocetus',length=30,snip=lambda c:c.y<-.80 and (abs(c.x)>.054 or c.z<.082),
+ 'ambulocetus':dict(src='c_ambulocetus',length=30,jaw=dict(hinge=(-.700,.1445),front=(-.930,.118),teeth=.0125),snip=lambda c:c.y<-.80 and (abs(c.x)>.054 or c.z<.082),
   mid=[('hips',None,(.14,.07),(-.06,.05)),('spine','hips',(-.06,.05),(-.24,.05)),('chest','spine',(-.24,.05),(-.42,.06)),('neck','chest',(-.42,.06),(-.60,.12)),('head','neck',(-.60,.12),(-.94,.11)),
        ('tail1','hips',(.20,.06),(.38,.05)),('tail2','tail1',(.38,.05),(.56,.02)),('tail3','tail2',(.56,.02),(.74,.0)),('tail4','tail3',(.74,.0),(.95,-.005))],
   pair=[('armU','chest',(.10,-.42,.04),(.15,-.38,-.05)),('armL','armU',(.15,-.38,-.05),(.17,-.47,-.19)),('hand','armL',(.17,-.47,-.19),(.19,-.57,-.235)),
         ('legU','hips',(.10,.09,.06),(.15,.18,-.09)),('legL','legU',(.15,.18,-.09),(.17,.17,-.20)),('foot','legL',(.17,.17,-.20),(.24,.05,-.235))]),
 }
+def mouth(ob,j):
+    """Cuts the lower jaw free along the line of the lips, closes both halves with gum and sets teeth. Material slots: 0 skin, 1 gum, 2 teeth. Returns {vertex: weight of the jaw}."""
+    import bmesh; hy,hz=j['hinge']; fy,fz=j['front']; b=bmesh.new(); b.from_mesh(ob.data); d=Vector((0,fy-hy,fz-hz)).normalized(); up=Vector((0,-d.z,d.y)); up=up if up.z>0 else -up; at=Vector((0,hy,hz)); above=lambda c:(c-at).dot(up)
+    f=[q for q in b.faces if min(v.co.y for v in q.verts)<hy and min(v.co.z for v in q.verts)<hz+.05 and all(v.co.y<hy+.03 for v in q.verts)]; g=list({x for q in f for x in list(q.verts)+list(q.edges)}|set(f)); bmesh.ops.bisect_plane(b,geom=g,plane_co=at,plane_no=up,dist=1e-5); beak=j.get('beak',-9)
+    if beak>-9: f=[q for q in b.faces if above(q.calc_center_median())<0 and min(v.co.y for v in q.verts)<beak+.02 and min(v.co.y for v in q.verts)>beak-.05 and all(v.co.z>.1 for v in q.verts)]; bmesh.ops.bisect_plane(b,geom=list({x for q in f for x in list(q.verts)+list(q.edges)}|set(f)),plane_co=Vector((0,beak,0)),plane_no=Vector((0,1,0)),dist=1e-5)
+    def low(q): c=q.calc_center_median(); return above(c)<0 and c.y<hy and c.y>beak
+    b.normal_update(); lower={q for q in b.faces if low(q)}; cut=[e for e in b.edges if len(e.link_faces)==2 and (e.link_faces[0] in lower)!=(e.link_faces[1] in lower) and (all(abs(above(v.co))<4e-4 for v in e.verts) or all(abs(v.co.y-beak)<4e-4 for v in e.verts))]
+    lay=b.verts.layers.int.new('jaw'); bmesh.ops.split_edges(b,edges=cut); lower={q for q in b.faces if low(q)}
+    for q in lower:
+        for v in q.verts: v[lay]=1
+    for k in (1,2):
+        ob.data.materials.append(bpy.data.materials.new(['','gum','teeth'][k]))
+    rim={0:[],1:[]}
+    for v in b.verts:
+        if v.is_boundary and abs(above(v.co))<4e-4 and v.co.y<hy+.002 and v.co.y>beak-.002: rim[1 if any(q in lower for q in v.link_faces) else 0].append(v)
+    for side in (0,1):
+        r=rim[side]; L=sorted([v for v in r if v.co.x>0],key=lambda v:-v.co.y); Rr=sorted([v for v in r if v.co.x<=0],key=lambda v:v.co.y); ring=L+Rr; nv=[b.verts.new(v.co) for v in ring]
+        for v in nv: v[lay]=side
+        q=b.faces.new(nv); q.normal_update()
+        if (q.normal.dot(up)>0)!=(side==1): q.normal_flip()
+        q.material_index=1; bmesh.ops.triangulate(b,faces=[q])
+        # teeth: along both edges, longer towards the front, a little inside the lip
+        s=j['teeth']; front=min(v.co.y for v in ring); wide=lambda y,sg:min((v for v in ring if v.co.x*sg>0),key=lambda v:abs(v.co.y-y)).co.x; y=front+.006; i=0
+        while y<hy-.03:
+            t=(y-front)/(hy-front); h=s*(1.35-.6*t)*(1 if i%2 else .8)*(1.25 if .04<t<.16 else 1); w=h*.27
+            for sg in (1,-1):
+                x=wide(y+(.003 if side else 0),sg); x-=sg*(w*1.25+.0008)
+                if x*sg<.002: continue
+                yy=y+(s*.45 if side else 0); z=hz+(yy-hy)*(fz-hz)/(fy-hy); dn=1 if side else -1; c=Vector((x,yy,z)); tip=b.verts.new(c+Vector((0,h*.12,dn*h))); base=[b.verts.new(c+Vector((math.cos(a)*w*.8,math.sin(a)*w,-dn*.002))) for a in (0,1.047,2.094,3.142,4.189,5.236)]
+                for v in base+[tip]: v[lay]=side
+                for k in range(6):
+                    fc=b.faces.new((base[k],base[(k+1)%6],tip)); fc.normal_update(); fc.material_index=2
+                    if fc.normal.dot(fc.calc_center_median()-c)<0: fc.normal_flip()
+            y+=s*1.05; i+=1
+    if beak>-9: # the front of the lower jaw behind the overhanging beak
+        for side in (0,1):
+            r=[v for v in b.verts if v.is_boundary and abs(v.co.y-beak)<4e-4 and above(v.co)<4e-4 and (any(q in lower for q in v.link_faces))==(side==1)]
+            if len(r)<3: continue
+            c=sum((v.co for v in r),Vector())/len(r); r.sort(key=lambda v:math.atan2(v.co.z-c.z,v.co.x-c.x)); nv=[b.verts.new(v.co) for v in r]
+            for v in nv: v[lay]=side
+            q=b.faces.new(nv); q.normal_update(); q.material_index=1
+            if (q.normal.y<0)!=(side==1): q.normal_flip()
+            bmesh.ops.triangulate(b,faces=[q])
+    b.verts.index_update(); W={}
+    for v in b.verts:
+        if v[lay]: t=max(0,min(1,(hy-v.co.y)/.045)); W[v.index]=t*t*(3-2*t)
+    print('JAW cut edges',len(cut),'lower faces',len(lower),'rim',len(rim[0]),len(rim[1])); b.to_mesh(ob.data); b.free(); return W
 names=sys.argv[sys.argv.index('--')+1:] or list(A)
 for n in names:
     a=A[n]; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=f"{R}/SourceArt/Meshy/{a['src']}/model.glb")
@@ -114,6 +161,7 @@ for n in names:
     def bone(name,par,h,t): b=eb.new(name); b.head=h; b.tail=t; b.parent=eb.get(par) if par else None; return b
     for name,par,h,t in a['mid']: bone(name,par,(0,*h),(0,*t))
     P={'hips','chest','spine'}
+    if 'jaw' in a: bone('jaw','head',(0,*a['jaw']['hinge']),(0,a['jaw']['front'][0],a['jaw']['front'][1]-.02))
     for name,par,h,t in a.get('pair',[]):
         for s,k in(('.L',1),('.R',-1)): bone(name+s,par if par in P else par+s,(h[0]*k,h[1],h[2]),(t[0]*k,t[1],t[2]))
     for side,s in(('left','.L'),('right','.R')):
@@ -124,6 +172,16 @@ for n in names:
     for v in ob.data.vertices:
         if sum(g.weight for g in v.groups)>.01: continue
         miss+=1; best=min(seg,key=lambda s:(v.co-(s[1]+(s[2]-s[1])*max(0,min(1,(v.co-s[1]).dot(s[2]-s[1])/(s[2]-s[1]).length_squared)))).length); (ob.vertex_groups.get(best[0]) or ob.vertex_groups.new(name=best[0])).add([v.index],1,'REPLACE')
+    if 'jaw' in a:
+        jaw=mouth(ob,a['jaw']) # only now: the bones find their skin best on a closed mesh
+        J=ob.vertex_groups.get('jaw') or ob.vertex_groups.new(name='jaw'); H=ob.vertex_groups['head']; hy=a['jaw']['hinge'][0]
+        for v in ob.data.vertices:
+            old=sum(g.weight for g in v.groups if g.group==J.index); J.remove([v.index])
+            if v.co.y<hy+.02:
+                for g in [x.group for x in v.groups]: ob.vertex_groups[g].remove([v.index])
+                w=jaw.get(v.index,0); H.add([v.index],1-w,'REPLACE')
+                if w>0: J.add([v.index],w,'REPLACE')
+            elif old>0: H.add([v.index],old,'ADD')
     k=a['length']/1.9; ar.scale=(k,k,k); bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
     out=f"{R}/Assets/_Project/Art/Animals/{n}"; os.makedirs(out,exist_ok=True); ob.name=n+'_mesh'
     bpy.ops.export_scene.fbx(filepath=f"{out}/{n}.fbx",use_selection=True,object_types={'ARMATURE','MESH'},add_leaf_bones=False,bake_anim=False,mesh_smooth_type='FACE',apply_scale_options='FBX_SCALE_ALL',path_mode='STRIP')

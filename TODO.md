@@ -46,6 +46,14 @@ Dan asked for stages of human evolution and for animals that went back to the se
 For Dan to check: is walking on the bottom fun, is the whale fair, are the first day's lessons clear, length, sounds (never listened to).
 Next: Ambulocetus, then Dorudon; the path to people later.
 
+## Round 10 (2026-12-25): path back to the sea, chapter 2, Ambulocetus (0.10.0)
+- You are the hunter now. Lie in the water with only your eyes out, wait until heads go down to drink, lunge, pull against the side the prey tears to, eat. Prey: two groups of Indohyus, little horses at dusk and dawn, a night hunter, fish. An eye on the screen shows how far they have noticed you.
+- Blood in the water brings a crocodile: it takes the kill, not your life. Every attack is announced; answers: bite first, show your teeth once grown (crocodile from 10, bull from 18), lie still, up the bank, let go of the kill. An old bull holds the lagoon and the mouth.
+- First morning with the mother (no way to lose), 24 to be full grown, three waters, then another of your kind; a year later the calf's first breath and out through the gap to the open sea.
+- Liberties: mother's lessons, the bull's water, birth under water, the crocodile (an older reptile's model).
+For Dan to check: is lying in wait fun or slow, is holding on clear with the stick, crocodile and bull fair, length, sounds (never listened to), Steam Deck (never tried).
+Next: Dorudon in the open sea, hunted by Basilosaurus.
+
 ## Round 1: first playable (built 2026-12-24, not yet played by the owner)
 - done: hollow with nest, family and a store you can see; home limb; laurel, ginkgo and plane trees to climb; forest floor; fallen log to hide in; far forest; mist, light shafts, day, dusk, night, rain.
 - done: walk and climb any bark, run, jump, freeze; gather into the cheeks, store, eat, sleep, hunger, wounds, new life; saves by itself.
