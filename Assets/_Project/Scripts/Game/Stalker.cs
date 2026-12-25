@@ -11,10 +11,13 @@ namespace Prehistoric
         void Start() { head = body.Bone("head"); Fur.Dress(skin, fur, 12, coat, 420); gameObject.AddComponent<SkyProbe>().up = 2; body.FootDown = p => { if (Leaper.I && Vector3.Distance(p, Leaper.I.Eye) < 60) Sfx.At("thief_step", p, Hot ? .5f : .35f, 60); }; Show(false); }
         void Show(bool b) { foreach (var r in GetComponentsInChildren<Renderer>(true)) r.enabled = b; body.enabled = b; }
         void To(S s) { State = s; t = 0; } public void Hold(float secs) { wait = secs; Go(); } void Go() { State = S.Away; Alert = 0; Show(false); path.Clear(); }
-        /// <summary>Appears on a branch out of sight, somewhere ahead.</summary>
+        readonly List<(float s, int i)> places = new List<(float, int)>(); readonly List<Vector3> tried = new List<Vector3>();
+        /// <summary>Appears on a branch out of sight, somewhere ahead, and only where it has a way to you: the trees stand too far apart for it in many places.</summary>
         public bool Come(float min = 60, float max = 105)
         {
-            var p = Leaper.I; int best = -1; float bs = 1e9f; D.Each(p.Eye, max, i => { if (D.kind[i] != 0 || D.p[i].y < 36) return; Vector3 d = D.p[i] - p.Eye; float m = d.magnitude; if (m < min) return; float s = Random.value * 30 - d.z * .25f + (Vector3.Angle(p.cam.transform.forward, d) < 45 ? 25 : 0); if (s < bs) { bs = s; best = i; } }); if (best < 0) return false; Set(best); Show(true); told = false; To(S.Prowl); return true;
+            var p = Leaper.I; int you = p.Grounded && p.Ground != "litter" ? D.Nearest(p.Feet, 14) : -1; if (you < 0) return false; places.Clear(); tried.Clear(); D.Each(p.Eye, max, i => { if (D.kind[i] != 0 || D.p[i].y < 36) return; Vector3 d = D.p[i] - p.Eye; float m = d.magnitude; if (m < min) return; float s = Random.value * 30 - d.z * .25f + (Vector3.Angle(p.cam.transform.forward, d) < 45 ? 25 : 0); places.Add((s, i)); }); places.Sort((a, b) => a.s.CompareTo(b.s)); int best = -1;
+            foreach (var (_, i) in places) { bool near = false; foreach (var q in tried) if ((q - D.p[i]).sqrMagnitude < 15 * 15) { near = true; break; } if (near) continue; if (D.Path(i, you, Jump, 1.6f, 5000).Count > 0) { best = i; break; } tried.Add(D.p[i]); if (tried.Count >= 4) break; }
+            if (best < 0) return false; Set(best); Show(true); told = false; To(S.Prowl); return true;
         }
         public void Set(int node) { path.Clear(); path.Add(node); at = 0; f = 0; pos = D.p[node]; up = D.n[node]; fwd = Vector3.ProjectOnPlane(Vector3.forward, up).normalized; transform.SetPositionAndRotation(pos, Quaternion.LookRotation(fwd, up)); }
         int Here => path.Count == 0 ? D.Nearest(pos) : path[Mathf.Min(f > .5f ? at + 1 : at, path.Count - 1)];

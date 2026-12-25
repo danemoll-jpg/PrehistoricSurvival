@@ -108,7 +108,8 @@ namespace Prehistoric
         }
         IEnumerator Stalks()
         {
-            Begin(2); var s = S.stalkers[0]; foreach (var how in new[] { "stand", "gap" })
+            Begin(2); var s = S.stalkers[0]; { int all = 0, came = 0, way = 0; double worst = 0; Random.InitState(5); for (int k = 0; k < 4000 && all < 80; k++) { int i = Random.Range(0, D.p.Length); if (D.kind[i] != 0 || D.p[i].y < 45 || D.p[i].z < 20 || D.p[i].z > 1150 || D.n[i].y < .8f) continue; On(i, D.p[i] + Vector3.forward * 20); yield return null; yield return null; if (!P.Grounded) continue; all++; var w = System.Diagnostics.Stopwatch.StartNew(); bool c = s.Come(); worst = System.Math.Max(worst, w.Elapsed.TotalMilliseconds); if (c) { came++; if (D.Path(D.Nearest(s.transform.position, 6), D.Nearest(P.Feet, 14), Stalker.Jump, 1.6f, 5000).Count > 0) way++; } s.Hold(1e6f); } Ok("the hunter only turns up where it can reach you", way == came && came > all / 3, $"turned up at {came} of {all} places, a way at {way}, slowest look {worst:0.0} ms"); }
+            foreach (var how in new[] { "stand", "gap" })
             {
                 S.D.health = 1; int n = Limb(W.dens[1] + new Vector3(how == "gap" ? 3 : 0, 0, 28)); On(n, D.p[n] + Vector3.forward * 20); bool go = false; for (int k = 0; k < 40 && !go; k++) { go = s.Come(18, 60); if (go) { var w = D.Path(D.Nearest(s.transform.position, 6), n, Stalker.Jump, 1.6f, 5000); if (w.Count == 0) { s.Hold(1e6f); go = false; } } if (k % 5 == 4) yield return null; } Ok("the hunter comes, with a way to you", go); if (!go) continue; float t0 = Time.time, first = -1; string was = ""; bool pic = false, ran = false; while (Time.time - t0 < 45 && s.State != Stalker.S.Away && S.D.health > .95f)
                 {
