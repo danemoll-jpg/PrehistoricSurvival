@@ -7,7 +7,7 @@ namespace Prehistoric
     public sealed class Herd : MonoBehaviour
     {
         public static Herd I { get; private set; } public Animal[] herd; public const float Walk = 3.2f, Run = 24; public bool Bolting => fear > 0; public bool Tame; /* tests: does not mind you */ public Vector3 Mid { get; private set; } public bool Here { get; private set; } public bool Seen { get; private set; }
-        sealed class One { public Animal a; public Vector3 pos, dir, to; public float speed, wait, look; public bool graze; } One[] all; float fear, tick, snort; Vector3 from; static readonly RaycastHit[] hits = new RaycastHit[24]; const int Mask = ~(1 << 2);
+        sealed class One { public Animal a; public Vector3 pos, dir, to; public float speed, wait, hold; public bool graze; } One[] all; float fear, tick, snort; Vector3 from; static readonly RaycastHit[] hits = new RaycastHit[24]; const int Mask = ~(1 << 2);
         void Awake() => I = this;
         void Start() { all = System.Array.ConvertAll(herd, a => new One { a = a, dir = Random.onUnitSphere }); foreach (var o in all) { var q = o; o.a.gameObject.AddComponent<SkyProbe>().up = 3; o.a.FootDown = p => { if (q.speed > 6 && Leaper.I && Vector3.Distance(p, Leaper.I.Eye) < 95) Sfx.At("horse_step", p, .4f, 95, .12f); }; } Show(false); }
         void Show(bool b) { Here = b; foreach (var a in herd) a.gameObject.SetActive(b); }
@@ -33,11 +33,11 @@ namespace Prehistoric
             if (fear <= 0) { if (R.Fire && Mid.z - (me.z - R.FireGap) < 40) Scare(Mid - Vector3.forward * 20); else if (!Tame) foreach (var o in all) if ((o.pos + Vector3.up * 2 - P.Feet).magnitude < (P.Notice > .8f ? 24 : P.Notice > .4f ? 15 : 7)) { Scare(P.Feet); break; } }
             Stalker s = null; foreach (var q in R.stalkers) if (q.State != Stalker.S.Away && (q.Head - Mid).magnitude < 110) s = q; Vector3 sum = Vector3.zero; foreach (var o in all)
             {
-                float want = 0; if (fear > 0) { Vector3 away = o.pos - from; away.y = 0; away = (away.normalized + (o.pos - Mid).normalized * .25f + (R.Fire ? Vector3.forward * 1.5f : Vector3.zero)); away.y = 0; Turn(o, away.normalized, dt, 5); want = Run; o.graze = false; o.wait = Random.Range(.5f, 2); }
+                float want = 0; if (fear > 0) { Vector3 away = o.pos - from; away.y = 0; away = (away.normalized + (o.pos - Mid).normalized * .25f + (R.Fire ? Vector3.forward * 1.5f : Vector3.zero)); away.y = 0; o.hold -= dt; Turn(o, o.hold > 0 ? o.dir : away.normalized, dt, 5); want = Run; o.graze = false; o.wait = Random.Range(.5f, 2); }
                 else if ((o.wait -= dt) > 0) { }
                 else if (o.graze) { o.graze = false; Vector2 r = Random.insideUnitCircle * 15; o.to = Mid + new Vector3(r.x, 0, r.y); o.wait = -Random.Range(3f, 7); }
                 else { Vector3 d = o.to - o.pos; d.y = 0; if (d.magnitude < 1.5f || o.wait < -14) { o.graze = true; o.wait = Random.Range(4f, 12); } else { Turn(o, d.normalized, dt, 1.6f); want = Walk; } }
-                o.speed = Mathf.MoveTowards(o.speed, want, dt * (want > 5 ? 40 : 14)); Vector3 up = Vector3.up; if (o.speed > .05f) { Vector3 q = o.pos + o.dir * (o.speed * dt); if (Floor(q + o.dir * 2, out _, out _) && Floor(q, out var at, out up) && at.y - o.pos.y < 1.2f + o.speed * dt) o.pos = new Vector3(q.x, Mathf.Lerp(o.pos.y, at.y, 1 - Mathf.Exp(-dt * 18)), q.z); else { o.speed *= fear > 0 ? .6f : 0; o.dir = Way(o); if (fear <= 0) o.to = Mid; } }
+                o.speed = Mathf.MoveTowards(o.speed, want, dt * (want > 5 ? 40 : 14)); Vector3 up = Vector3.up; if (o.speed > .05f) { Vector3 q = o.pos + o.dir * (o.speed * dt); if (Floor(q + o.dir * 2, out _, out _) && Floor(q, out var at, out up) && at.y - o.pos.y < 1.2f + o.speed * dt && at.y - o.pos.y > -1.1f - o.speed * dt * 2) o.pos = new Vector3(q.x, Mathf.Lerp(o.pos.y, at.y, 1 - Mathf.Exp(-dt * 18)), q.z); else { o.speed *= fear > 0 ? .6f : 0; o.dir = Way(o); o.hold = .7f; if (fear <= 0) o.to = Mid; } }
                 var rot = Quaternion.LookRotation(Vector3.ProjectOnPlane(o.dir, Vector3.Slerp(Vector3.up, up, .5f)), Vector3.Slerp(Vector3.up, up, .3f)); o.a.transform.SetPositionAndRotation(o.pos, Quaternion.Slerp(o.a.transform.rotation, rot, 1 - Mathf.Exp(-dt * 8))); o.a.speed = o.speed; o.a.strideLength = o.speed > 8 ? 7.5f : 2.6f; o.a.stride += o.speed * dt / o.a.strideLength;
                 o.a.lookAt = s ? s.Head : fear > -2.5f && fear <= 0 ? from : o.graze && o.speed < .3f ? o.pos + o.dir * 3.2f - Vector3.up * 1.5f : (Vector3?)null; sum += o.pos;
             }

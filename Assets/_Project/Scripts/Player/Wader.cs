@@ -10,7 +10,7 @@ namespace Prehistoric
         public Camera Cam => cam; public Vector3 Eye => cam.transform.position; public Vector3 Up { get; private set; } = Vector3.up; public Vector3 Fwd { get; private set; } = Vector3.forward; public Vector3 Feet => transform.position; public bool Grounded { get; private set; } = true; public bool Running { get; private set; } public float Speed { get; private set; } public float Stride { get; private set; } public float Claw { get; private set; } public Vector3 Vel => vel; public float Pitch { get; private set; }
         public float Stamina = 1; public bool Frozen { get; private set; } /// <summary>In water over its head, whether walking on the bottom or paddling.</summary>
         public bool Wet { get; private set; } public bool Under { get; private set; } public bool Top { get; private set; } /// <summary>1 at a push off the bottom or a dive, then falling to 0.</summary>
-        public float Kick { get; private set; } public System.Action Stepped, Jumped, Landed; public System.Action<bool> Dipped, Surfaced; public const float High = 3.4f, Over = 3.1f; const float R = .85f; Vector3 vel; float wait, dip, roll, shake, high = High, kickY; int mask; bool wasUnder;
+        public float Kick { get; private set; } public System.Action Stepped, Jumped, Landed; public System.Action<bool> Dipped, Surfaced; public const float High = 3.4f, Over = 3.1f; const float R = .85f; Vector3 vel; float wait, dip, roll, shake, high = High, kickY; int mask; bool wasUnder; float lift;
         public float Shake { set => shake = Mathf.Max(shake, value); } Vector3 Centre => transform.position + Vector3.up * (R + .15f); public float Depth => River.I.level - transform.position.y;
         /// <summary>0..1: how easy to see and hear on land, and how much the water carries of you.</summary>
         public float Notice => Frozen && Speed < 1.5f ? .05f : Speed < 1 ? Wet && Top ? .35f : .18f : Running ? 1 : Wet ? Top ? .62f : .34f : .45f;
@@ -39,7 +39,7 @@ namespace Prehistoric
             }
             else
             {
-                Vector3 f = Quaternion.LookRotation(Fwd) * Quaternion.Euler(Pitch, 0, 0) * Vector3.forward, want; float air = River.I.level + .28f - High; /* the feet when the eyes are just out of the water */ Top = !Grounded && transform.position.y > air - .9f; /* with ground under its hooves it walks on, down and under */ Up = Vector3.Slerp(Up, Vector3.up, dt * 4); bool rise = f.y > .34f && mv.y > .1f; float acc = 3.2f;
+                Vector3 f = Quaternion.LookRotation(Fwd) * Quaternion.Euler(Pitch, 0, 0) * Vector3.forward, want; float air = River.I.level + .28f - High; /* the feet when the eyes are just out of the water */ lift = Grounded ? 0 : lift + dt; Top = lift > .45f && transform.position.y > air - .9f; /* with ground under its hooves it walks on, down and under */ Up = Vector3.Slerp(Up, Vector3.up, dt * 4); bool rise = f.y > .34f && mv.y > .1f; float acc = 3.2f;
                 if (Frozen) want = Grounded ? Vector3.zero : Vector3.down * 7;
                 else if (Top && !(f.y < -.45f && mv.y > .1f)) { want = (Fwd * mv.y + right * (mv.x * .7f)) * (Running ? 11 : 7.5f); want.y = Mathf.Clamp((air - transform.position.y) * 6, -6, 6); }
                 else if (Grounded && !rise) { want = Vector3.ProjectOnPlane(Fwd * mv.y + right * (mv.x * .8f), g.normal) * (Running ? 19 : 10.5f); acc = 5; Up = Vector3.Slerp(Up, g.normal, dt * 6); }
