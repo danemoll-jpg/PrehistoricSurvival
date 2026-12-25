@@ -5,6 +5,17 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(ROOT, "Assets", "_Project", "Resources", "Sfx"); MAN = os.path.join(ROOT, "Tools", "audio_manifest.json")
 # name: (what it sounds like, seconds, loop, loudness LUFS, variations)
 S = {
+ "canopy_night": ("high in a warm wet tropical forest canopy at night: many soft insects, a few small tree frogs, leaves moving, no birds, no people, steady", 20, 1, -27, 1),
+ "canopy_dawn": ("high in a warm forest canopy at dawn: soft insects fading, a few strange far simple bird calls, light breeze in leaves, no people, steady", 20, 1, -27, 1),
+ "owl_hoot": ("a very large owl calling at night in a forest, two deep slow hoots, some distance away, natural", 2.6, 0, -16, 2),
+ "owl_wings": ("very soft air rushing as a big owl glides close by, almost silent wings, dark breathy whoosh", 1.8, 0, -20, 1),
+ "owl_screech": ("a large owl's harsh hissing screech, sudden, close, natural", 1.0, 0, -15, 2),
+ "stalker_growl": ("a cat-sized climbing carnivore like a coati or a civet: a low rough chattering growl, natural, no reverb", 1.4, 0, -17, 2),
+ "stalker_hiss": ("a civet-like animal hissing and spitting sharply just before it pounces, close", .8, 0, -15, 1),
+ "leap": ("a tiny animal's long jump through leaves: a quick push off bark and a soft rush of air", .8, 0, -23, 3),
+ "grab": ("small hands clasping a leafy branch, a soft slap and leaves shaking", .6, 0, -22, 3),
+ "snatch": ("a tiny quick hand snatching a moth from the air, one soft flutter and a pat", .5, 0, -22, 2),
+ "prim_call": ("a tiny primate like a tarsier calling to its group: one thin high two-note chirp, friendly, clear, at night in a forest", .9, 0, -19, 3),
  "dig": ("a small animal's claws digging: one quick scrape and scoop of dry sandy earth, crumbs falling, close, dry", .6, 0, -21, 3),
  "dig_stone": ("small claws scraping uselessly on hard stone, one short scratch, close", .5, 0, -21, 2),
  "dig_wet": ("small paws scooping wet sand, one short wet squelch with trickling water, close", .7, 0, -21, 2),

@@ -1,5 +1,15 @@
 # Active plan: Primal Legacy
 
+## Round 6 (2026-12-24): the treetops
+- Chapter "Through the treetops": Teilhardina (Dan's picture), Wyoming, 56 million years ago, in the great hot spell. Order picked by the coordinator, not by Dan. The forest chapter's end page leads on to it.
+- Four nights from sleeping hole to sleeping hole: dry wood, palm swamp, dry wood on fire, river and green forest, where your own kind are. Look at a branch, a ring shows the landing, A leaps there; A in the air grabs a branch. Catch moths and beetles by hand (in mid-leap counts for more); eat enough to sleep through the day; one of five skills after each night.
+- Dangers, each announced first: an owl (calls; hide in leaves, hold still, or leap at the last moment), a climbing hunter (cannot cross wide gaps), the fire, the heat of the day. A lost young one on the second night can be carried home.
+- Liberties: the owl Primoptynx is about a million years too young; leaping distance, voices and the lost young one are made up.
+- An automatic player that never loses its way needs 6 to 8 minutes; a person needs longer.
+For Dan to check: does leaping feel good, is the ring clear, is it too dark, is it long enough, are the owl and the hunter fair, sounds (never listened to), Steam Deck (never tried).
+Waiting for Dan's pictures (prompts in `Docs/MODELS-NEEDED.md`): the owl, Vulpavus, Sifrhippus (a horse the size of a cat, for the ground).
+Not yet asked: whether the two repositories should be renamed to Primal Legacy.
+
 ## Round 5 (2026-12-24): the burrower
 - Chapter "After the great dying": Thrinaxodon in the Karoo, 251 million years ago, hunted by two Proterosuchus (Dan's two pictures). The land can really be dug: hold X, any direction, tunnels stay and are saved.
 - Goal: put on 18 fat and own a burrow 1.2 m deep, then sleep through the drought. A flood ends it: dig up, reach high ground, another of its kind, green land, one gift (fur, nose, warm blood).
@@ -45,5 +55,5 @@ Dan chose "A": finish this chapter so that later chapters can reuse it ("keep go
 - Day 12: the asteroid (`Impact.cs`). Burrow under the log from day 10; 1 survivor + 1 per 4 buried. Then the year after, an end card, and a new line that keeps the traits.
 For Dan to check: is winter too hard or too easy, is three and a half minutes on the last day right, are the traits worth it, sounds (never listened to).
 
-## Later chapters (agreed as ideas, not started)
-Single cell; after the dinosaurs (Teilhardina). Dan's pictures are in `SourceArt/Images/c_*.png`. Watch out: in the Tiktaalik picture the far hind fin shows above the back; it must not become a back fin in 3D.
+## Later chapters (agreed as an idea, not started)
+Single cell. Dan's pictures are in `SourceArt/Images/c_*.png`. Watch out: in the Tiktaalik picture the far hind fin shows above the back; it must not become a back fin in 3D.

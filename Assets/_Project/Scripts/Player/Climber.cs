@@ -4,28 +4,28 @@ namespace Prehistoric
 {
     // Moves the way a small tree-living mammal does: the feet hold on to any bark, so limbs, trunks and roots are all ground. "Up" is the surface's own up.
     // 1 unit = 10 cm. The eye is 7 cm above the feet.
-    public sealed class Climber : MonoBehaviour, IWalker
+    public class Climber : MonoBehaviour, IWalker
     {
         public static Climber I { get; private set; }
         public float walk = 9f, run = 27f, gravity = 72f, jumpUp = 21f, jumpOut = 27f;
         public Camera cam; public Animal body; public Camera Cam => cam; public Vector3 Feet => transform.position; public float Claw => 0;
-        public Vector3 Up { get; private set; } = Vector3.up; public Vector3 Fwd { get; private set; } = Vector3.forward; public float Pitch { get; private set; }
-        public Vector3 Vel { get; private set; } public bool Grounded { get; private set; } = true; public bool Frozen { get; private set; } public bool Running { get; private set; } public float Speed { get; private set; }
-        public float Stamina = 1; public float leg = 1, breath = 1, quiet = 1; public bool grip; /* traits, see Chapter.cs */ public Vector3 Eye => cam.transform.position; public float Stride => stride; public bool Locked; public string Ground { get; private set; } = "bark";
+        public Vector3 Up { get; protected set; } = Vector3.up; public Vector3 Fwd { get; protected set; } = Vector3.forward; public float Pitch { get; private set; }
+        public Vector3 Vel { get; private set; } public bool Grounded { get; protected set; } = true; public bool Frozen { get; private set; } public bool Running { get; private set; } public float Speed { get; protected set; }
+        public float Stamina = 1; public float leg = 1, breath = 1, quiet = 1; public bool grip; /* traits, see Chapter.cs */ public Vector3 Eye => cam.transform.position; public float Stride => stride; public bool Locked; public string Ground { get; protected set; } = "bark";
         public System.Action<float> Landed; public System.Action Jumped; public System.Action<float> Stepped;
-        const float R = .30f; int mask; Vector3 smoothUp = Vector3.up, vel; float air, bob, stride, eyeH = .72f, dip, roll, shake; Vector3 lastSafe; float grabWait;
+        protected const float R = .30f; protected int mask; protected Vector3 smoothUp = Vector3.up, vel; protected float air, dip, grabWait; float bob, stride, eyeH = .72f, roll, shake; protected Vector3 lastSafe;
         public float Shake { set => shake = Mathf.Max(shake, value); }
         // 0..1: how easy to see and hear
         public float Notice => quiet * NoticeRaw; float NoticeRaw => Frozen && Speed < .5f ? .12f : Speed < 1 ? .35f : Running ? 1f : .6f;
 
-        void Awake() { I = this; mask = ~(1 << 2); smoothUp = Up; }
+        protected virtual void Awake() { I = this; mask = ~(1 << 2); smoothUp = Up; }
         public void Place(Vector3 p, Vector3 fwd) { transform.position = p; vel = Vector3.zero; Up = smoothUp = Vector3.up; Fwd = Vector3.ProjectOnPlane(fwd, Up).normalized; Pitch = 0; Grounded = true; Snap(3); lastSafe = transform.position; Pose(1); }
         public void Aim(Vector3 at) { var d = at - Eye; Fwd = Vector3.ProjectOnPlane(d, smoothUp).normalized; Pitch = -Mathf.Asin(Mathf.Clamp(Vector3.Dot(d.normalized, smoothUp), -1, 1)) * Mathf.Rad2Deg; }
         bool Cast(Vector3 o, Vector3 d, float l, out RaycastHit h) => Physics.SphereCast(o, R * .55f, d, out h, l, mask, QueryTriggerInteraction.Ignore);
 
         void Snap(float reach) { if (Cast(transform.position + Up * 1.2f, -Up, reach + 1.2f, out var h)) { transform.position = h.point; Up = h.normal; } }
 
-        void Update()
+        protected virtual void Update()
         {
             float dt = Mathf.Min(Time.deltaTime, .04f); if (dt <= 0) return;
             var look = Locked ? Vector2.zero : Pad.Look; Fwd = Quaternion.AngleAxis(look.x, smoothUp) * Fwd; Pitch = Mathf.Clamp(Pitch - look.y, -82, 82);
@@ -65,25 +65,26 @@ namespace Prehistoric
             foreach (var o in new[] { a, -a, b, -b }) if (Physics.Raycast(h.point + o + Up * .8f, -Up, out var g, 1.7f, mask, QueryTriggerInteraction.Ignore) && Vector3.Dot(g.normal, Up) > .1f) { n += g.normal; c++; }
             n.Normalize(); var nu = Vector3.Slerp(Up, n, 1 - Mathf.Exp(-dt * 16)); Turn(Quaternion.FromToRotation(Up, nu)); transform.position = h.point; Ground = Name(h); if (Up.y > .7f) lastSafe = h.point;
         }
-        static string Name(RaycastHit h) { var p = h.collider.transform.parent; return p != null && p.name == "Ground" ? "litter" : WorldInfo.I != null && WorldInfo.I.InDen(h.point) ? "nest" : "bark"; }
-        void Turn(Quaternion q) { Up = (q * Up).normalized; vel = q * vel; Fwd = q * Fwd; }
+        protected static string Name(RaycastHit h) { var p = h.collider.transform.parent; return p != null && p.name == "Ground" ? "litter" : WorldInfo.I != null && WorldInfo.I.InDen(h.point) ? "nest" : "bark"; }
+        protected void Turn(Quaternion q) { Up = (q * Up).normalized; vel = q * vel; Fwd = q * Fwd; }
 
-        void Leap(Vector2 mv)
+        protected virtual void Leap(Vector2 mv)
         {
             Vector3 look = cam.transform.forward, up = Vector3.Slerp(Vector3.up, Up, .45f).normalized; float k = Mathf.Lerp(.55f, 1, mv.magnitude) * (Running ? 1.12f : 1) * Mathf.Lerp(.75f, 1, Stamina); Vector3 o = Vector3.Slerp(Vector3.ProjectOnPlane(look, Up), look, .5f).normalized;
             vel = o * jumpOut * leg * k + up * jumpUp * (.5f + .5f * leg) * (.7f + .3f * k) + Up * 4; Grounded = false; air = 0; grabWait = .12f; Stamina = Mathf.Max(0, Stamina - .10f); transform.position += Up * .35f; Jumped?.Invoke();
         }
-        void Fly(float dt)
+        protected virtual void Fly(float dt)
         {
             air += dt; grabWait -= dt; vel += Vector3.down * (gravity * dt); vel *= 1 - .22f * dt; if (vel.y < -88) vel.y = -88; // a small animal never falls very fast
             Up = Vector3.Slerp(Up, Vector3.up, 1 - Mathf.Exp(-dt * 2.2f)); var mv = Locked ? Vector2.zero : Pad.Move; vel += (Fwd * mv.y + Vector3.Cross(smoothUp, Fwd) * mv.x) * (13 * dt);
             Vector3 p = transform.position + Up * R; float len = vel.magnitude * dt; Speed = vel.magnitude;
             if (Physics.SphereCast(p - vel.normalized * .1f, grabWait > 0 ? R * .4f : R, vel.normalized, out var h, len + .15f, mask, QueryTriggerInteraction.Ignore) && (grabWait <= 0 || h.distance > .3f))
             {
-                float hit = Mathf.Max(0, -Vector3.Dot(vel, h.normal)); transform.position = h.point; var q = Quaternion.FromToRotation(Up, h.normal); Turn(q); vel = Vector3.ProjectOnPlane(vel, Up) * .35f; Grounded = true; Ground = Name(h); dip = Mathf.Min(.42f, hit * .008f); Landed?.Invoke(hit); return;
+                Catch(h.point, h.normal, Name(h)); return;
             }
             transform.position += vel * dt;
         }
+        protected void Catch(Vector3 p, Vector3 n, string what) { float hit = Mathf.Max(0, -Vector3.Dot(vel, n)); transform.position = p; Turn(Quaternion.FromToRotation(Up, n)); vel = Vector3.ProjectOnPlane(vel, Up) * .35f; Grounded = true; Ground = what; dip = Mathf.Min(.42f, hit * .008f); Landed?.Invoke(hit); }
 
         void Pose(float dt)
         {

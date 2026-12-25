@@ -17,4 +17,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Burrow.unity
     guid: 7a4220a83d8a11e4b99cb737555cd962
+  - enabled: 1
+    path: Assets/_Project/Scenes/Canopy.unity
+    guid: ec199a999cceba645afa9ee9ba81370a
   m_configObjects: {}

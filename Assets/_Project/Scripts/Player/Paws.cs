@@ -9,6 +9,8 @@ namespace Prehistoric
         public Climber who; public Digger digger; public float big = 1, strands = 420; public SkinnedMeshRenderer skin; public Shader fur; public float size = 1.2f; public GameObject held;
         readonly Transform[] a = new Transform[2], b = new Transform[2], c = new Transform[2]; readonly Quaternion[] ra = new Quaternion[2], rb = new Quaternion[2], rc = new Quaternion[2]; readonly Vector3[] hand = new Vector3[2]; readonly Vector3[] norm = { Vector3.up, Vector3.up }; float l1, l2; float eat; Vector3 eyeWas; int mask = ~(1 << 2); bool init;
         public void EatNow() => eat = 1;
+        float snatch; Vector3 snatchAt; /// <summary>One hand shoots out to a place, and both bring it to the mouth.</summary>
+        public void Snatch(Vector3 at) { snatch = 1; snatchAt = at; eat = 0; }
 
         void Start()
         {
@@ -26,7 +28,7 @@ namespace Prehistoric
         }
         void LateUpdate()
         {
-            IWalker w = digger ? digger : (IWalker)who; if (!init || w == null || !w.Cam) return; float dt = Time.deltaTime; Vector3 moved = w.Eye - eyeWas; eyeWas = w.Eye; if (!w.Grounded) { hand[0] += moved; hand[1] += moved; } var cam = w.Cam.transform; Vector3 up = Vector3.Slerp(w.Up, cam.up, .25f).normalized, f = Vector3.ProjectOnPlane(w.Fwd, up).normalized, r = Vector3.Cross(up, f); eat = Mathf.MoveTowards(eat, 0, dt * .75f);
+            IWalker w = digger ? digger : (IWalker)who; if (!init || w == null || !w.Cam) return; float dt = Time.deltaTime; Vector3 moved = w.Eye - eyeWas; eyeWas = w.Eye; if (!w.Grounded) { hand[0] += moved; hand[1] += moved; } var cam = w.Cam.transform; Vector3 up = Vector3.Slerp(w.Up, cam.up, .25f).normalized, f = Vector3.ProjectOnPlane(w.Fwd, up).normalized, r = Vector3.Cross(up, f); eat = Mathf.MoveTowards(eat, 0, dt * .75f); if (snatch > 0 && (snatch -= dt * 4.5f) <= 0) eat = .8f;
             float go = Mathf.Clamp01(w.Speed / 5), half = (w.Running ? .62f : .34f) * big; if (held) held.SetActive(eat > .25f);
             for (int i = 0; i < 2; i++)
             {
@@ -41,6 +43,7 @@ namespace Prehistoric
                 {   // digging: one paw reaches out and tears down while the other swings back
                     float q = w.Claw * Mathf.PI * 2 + i * Mathf.PI; at = w.Eye + cam.forward * (big * (1.02f + .22f * Mathf.Cos(q))) + r * (s * big * (.26f + .05f * Mathf.Sin(q))) + cam.up * (big * (-.30f + .24f * Mathf.Sin(q))); n = Vector3.Slerp(cam.up, -cam.forward, .35f + .35f * Mathf.Sin(q)); raise = .5f + .5f * Mathf.Sin(q);
                 }
+                if (snatch > 0 && i == 1) { float e = Mathf.Sin(Mathf.Clamp01(1 - snatch) * Mathf.PI * .8f + .4f); at = Vector3.Lerp(at, Vector3.MoveTowards(w.Eye, snatchAt, 1.9f * big), e); n = Vector3.Slerp(n, -cam.forward, e * .6f); }
                 if (eat > 0) { float e = Mathf.Sin(Mathf.Clamp01(eat * 1.6f) * Mathf.PI * .5f); at = Vector3.Lerp(at, w.Eye + cam.forward * (.62f * big) - cam.up * ((.30f + Mathf.Sin(Time.time * 22) * .012f) * big) + r * (s * .10f * big), e); n = Vector3.Slerp(n, (r * -s + up * .2f).normalized, e); }
                 hand[i] = dt <= 0 || (hand[i] - at).sqrMagnitude > 9 ? at : Vector3.Lerp(hand[i], at, 1 - Mathf.Exp(-dt * (w.Grounded ? 42 : 14) * (w.Claw > 0 ? .55f : 1))); norm[i] = Vector3.Slerp(norm[i], n, 1 - Mathf.Exp(-dt * 16)).normalized;
                 Vector3 sh = cam.position - cam.up * (.44f * big) - cam.forward * (.26f * big) + r * (s * .22f * big) /* always just out of sight below the eyes */, d = hand[i] - sh; float D = Mathf.Clamp(d.magnitude, .1f, 10); d /= D; float k = Mathf.Max(1, D / ((l1 + l2) * .97f)), L1 = l1 * k, L2 = l2 * k, cs = Mathf.Clamp((L1 * L1 + D * D - L2 * L2) / (2 * L1 * D), -1, 1); // a long reach stretches a little, unseen
@@ -56,7 +59,7 @@ namespace Prehistoric
         public static void Dress(SkinnedMeshRenderer r, Shader s, int layers, float len, float strands)
         {
             var m = r.sharedMesh; if (m.colors32.Length == 0) { m = Object.Instantiate(m); Mark(m, r.bones); r.sharedMesh = m; } var src = r.sharedMaterial; var a = new Material[layers];
-            for (int i = 0; i < layers; i++) { a[i] = new Material(s); a[i].SetTexture("_MainTex", src.GetTexture("_MainTex")); a[i].SetColor("_Tint", src.GetColor("_Tint")); a[i].SetFloat("_Shell", i / (float)(layers - 1)); a[i].SetFloat("_Len", len); a[i].SetFloat("_Dens", strands); a[i].renderQueue = 2450 + i; } r.materials = a;
+            for (int i = 0; i < layers; i++) { a[i] = new Material(s); a[i].SetTexture("_MainTex", src.GetTexture("_MainTex")); a[i].SetColor("_Tint", src.GetColor("_Tint")); a[i].SetFloat("_Shell", i / (float)(layers - 1)); a[i].SetFloat("_Len", len); a[i].SetFloat("_Dens", strands); a[i].renderQueue = 2450 + i; if (i > 0) a[i].SetShaderPassEnabled("ShadowCaster", false); } r.materials = a;
         }
         static void Mark(Mesh m, Transform[] bones)
         {   // bare: toes, nose tip, ears are short

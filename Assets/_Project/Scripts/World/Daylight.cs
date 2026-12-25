@@ -26,7 +26,7 @@ namespace Prehistoric
             new Look{h=24,   sun=C(.45f,.6f,1f), inten=.35f, top=C(.010f,.017f,.045f), low=C(.03f,.05f,.10f), amb=C(.05f,.075f,.14f), mist=C(.018f,.03f,.058f), dens=.0045f},
         };
         public bool Night => hour < 5.6f || hour > 19.9f;
-        public int day = 1; public float autumn, winter, flash, fire, ash, nightEyes; public float haze = 1; public float desert, dust, cover; /* open dry land; a dust storm; how deep under the ground you are, 0..1 */ public static float LeafLoss, Char; // season and the last day, all 0..1
+        public int day = 1; public float autumn, winter, flash, fire, ash, nightEyes; public float haze = 1, bright = 1; /* more light in the shade at night, for eyes made for it */ public float desert, dust, cover; /* open dry land; a dust storm; how deep under the ground you are, 0..1 */ public static float LeafLoss, Char; // season and the last day, all 0..1
         int frame;
 
         void OnEnable() { I = this; Apply(); }
@@ -42,7 +42,7 @@ namespace Prehistoric
             Color M(Color x, Color y) => Color.Lerp(x, y, t);
             float dim = 1 - 0.75f * rain, inten = Mathf.Lerp(a.inten, b.inten, t) * (1 - 0.85f * rain);
             Color amb = M(a.amb, b.amb) * Mathf.Lerp(1, 0.6f, rain), sc = M(a.sun, b.sun), mist = M(a.mist, b.mist) * Mathf.Lerp(1, .8f, rain); Color skT = M(a.top, b.top), skL = M(a.low, b.low); float thick = 1, lift = nightEyes * Mathf.Clamp01(1 - inten / 1.6f);
-            amb = Color.Lerp(amb, new Color(amb.r * .92f, amb.g * .98f, amb.b * 1.18f), winter); mist = Color.Lerp(mist, new Color(mist.r * 1.25f, mist.g * 1.2f, mist.b * 1.6f), winter * .8f); mist = Color.Lerp(mist, new Color(mist.r * 1.35f, mist.g * 1.02f, mist.b * .72f), autumn * (1 - winter) * .8f); thick += winter * .35f; inten *= 1 - winter * .25f; amb *= 1 + 1.1f * lift; mist *= 1 + .8f * lift;
+            amb = Color.Lerp(amb, new Color(amb.r * .92f, amb.g * .98f, amb.b * 1.18f), winter); mist = Color.Lerp(mist, new Color(mist.r * 1.25f, mist.g * 1.2f, mist.b * 1.6f), winter * .8f); mist = Color.Lerp(mist, new Color(mist.r * 1.35f, mist.g * 1.02f, mist.b * .72f), autumn * (1 - winter) * .8f); thick += winter * .35f; inten *= 1 - winter * .25f; amb *= (1 + 1.1f * lift) * Mathf.Lerp(bright, 1, inten / 4.5f); mist *= 1 + .8f * lift;
             if (fire > 0) { float k = fire; amb = Color.Lerp(amb, new Color(.62f, .25f, .11f), k * .85f); mist = Color.Lerp(mist, new Color(.40f, .115f, .035f), k * .9f); skT = Color.Lerp(skT, new Color(1.1f, .22f, .06f), k); skL = Color.Lerp(skL, new Color(3.2f, .85f, .2f), k); sc = Color.Lerp(sc, new Color(1, .32f, .1f), k); inten = Mathf.Lerp(inten, 2.6f, k); thick += k * .6f; }
             if (ash > 0) { amb = Color.Lerp(amb, new Color(.33f, .34f, .36f), ash); mist = Color.Lerp(mist, new Color(.155f, .16f, .17f), ash); skT = Color.Lerp(skT, new Color(.32f, .33f, .35f), ash); skL = Color.Lerp(skL, new Color(.52f, .52f, .52f), ash); sc = Color.Lerp(sc, new Color(1, .93f, .82f), ash); inten = Mathf.Lerp(inten, 1.5f, ash); thick += ash * .5f; }
             if (desert > 0) { float k = desert, lit = Mathf.Clamp01(inten / 3); skL = Color.Lerp(skL, new Color(skL.r * 1.02f + .05f * lit, skL.g * .90f + .02f * lit, skL.b * .72f), k); skT = Color.Lerp(skT, new Color(skT.r * 1.25f, skT.g * 1.08f, skT.b * .86f), k); mist = Color.Lerp(mist, new Color(mist.r * 1.55f, mist.g * 1.12f, mist.b * .98f), k * lit); amb = Color.Lerp(amb, new Color(amb.r * 1.05f, amb.g * .97f, amb.b * .92f), k * lit); inten *= 1 + .16f * k * lit; }
