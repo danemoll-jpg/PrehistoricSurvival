@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 namespace Prehistoric
 {
     // Which chapter is played, and what one chapter hands on to the later ones. Each chapter has its own save; what is handed on is in legacy.json beside them.
-    //  -chapter cell|river|burrow|forest|canopy|stream|estuary|sea|valley|cat|ape|lake   goes straight to a chapter;  a check (-psCheck) without it goes to the forest, as before
+    //  -chapter cell|river|burrow|forest|canopy|stream|estuary|sea|valley|cat|ape|lake|ice   goes straight to a chapter;  a check (-psCheck) without it goes to the forest, as before
     public static class Chapters
     {
         [System.Serializable] sealed class Data { public int kept; public bool riverDone; public string last; public int river, burrow; public bool burrowDone, forestDone, canopyDone, cellDone, streamDone; public int sea; public bool mouthDone; public int sea2; public bool seaDone; public int valley; public bool valleyDone, catDone; public int ape; public bool apeDone; public int lake; public bool lakeDone, iceDone; }

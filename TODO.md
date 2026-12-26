@@ -1,6 +1,11 @@
 # Active plan: Primal Legacy
 
-## Round 15 (planned 2026-12-26, version 0.15.0): the painted cave, modern humans in the ice age
+## Round 15 (released 2026-12-26, version 0.15.0): the painted cave, modern humans in the ice age
+Built and tested by the test player from beginning to end (`-chapter ice -new -part whole`, about 13 minutes, no deaths), never played by hand.
+- Code: `Game/IceRules.cs` (story, steps 0 to 9), `Game/IceHud.cs`, `Game/Fang.cs` (now for both night cats, through `INight`), `World/IceLand.cs`, `IceAir.cs`, `IceHand.cs`, `Spears.cs`, `Marked.cs`, `Tusker.cs` (the mammoth), `Shaders/Pigment.shader` (drawings), tests `Game/IceCheck.cs`; built by `Editor/IceBuilder.cs` and `IceRig.cs` (`WorldBuilder.IceMake`, `IceAgain`).
+- To watch when Dan plays: aiming the spear with a controller, whether the cold is too hard or too easy, the mammoth (the test player was hit twice), drawing with the stick, brightness of the snow by day.
+- Test lesson: a part of a check that switches something off must switch it on again (ValleyCheck, "caught" left the group off, and the last walk then failed only in the full run).
+- Next: feedback from Dan first. Later list: VR; reindeer, woolly rhinoceros, cave bear and a wild horse from Dan's pictures.
 The last chapter of the path to people, and the end of the whole family tree.
 - Place: the Ardeche in France, about 36,000 years ago, below the natural stone arch (Pont d'Arc) and the cave of Chauvet. Cold steppe with thin Scots pine, a river with ice, cliffs of pale limestone, snow.
 - New to play: 1. COLD. A warmth bar; wind, snow and wet feet take it, fire, the camp and the lee of rocks give it back. Always announced. 2. You can MAKE fire now, anywhere there is wood: strike sparks into tinder, then blow (the pay-off for the Homo erectus chapter). 3. THE SPEAR: hold to aim, let go to throw, pick it up again. 4. THE CAVE: a torch, the dark, and painting.
