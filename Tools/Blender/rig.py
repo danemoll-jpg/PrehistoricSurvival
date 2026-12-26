@@ -231,6 +231,9 @@ for n in names:
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.remove_doubles(threshold=1e-5); bpy.ops.mesh.customdata_custom_splitnormals_clear(); bpy.ops.object.mode_set(mode='OBJECT')
     if 'snip' in a:
         import bmesh; b=bmesh.new(); b.from_mesh(ob.data); v=[q for q in b.verts if a['snip'](q.co)]; print('SNIPPED',len(v)); bmesh.ops.delete(b,geom=v,context='VERTS'); bmesh.ops.holes_fill(b,edges=[e for e in b.edges if e.is_boundary],sides=60); bmesh.ops.triangulate(b,faces=[f for f in b.faces if len(f.verts)>3]); b.to_mesh(ob.data); b.free()
+    if 'blunt' in a: # a stump of a tail pressed flat
+        for v in ob.data.vertices:
+            if v.co.y>a['blunt']: v.co.y=a['blunt']+(v.co.y-a['blunt'])*.22
     ob.data.use_auto_smooth=False
     for p in ob.data.polygons: p.use_smooth=True
     ad=bpy.data.armatures.new(n); ar=bpy.data.objects.new(n,ad); bpy.context.collection.objects.link(ar); bpy.context.view_layer.objects.active=ar; bpy.ops.object.mode_set(mode='EDIT'); eb=ad.edit_bones

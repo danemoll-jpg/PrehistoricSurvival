@@ -5,6 +5,14 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(ROOT, "Assets", "_Project", "Resources", "Sfx"); MAN = os.path.join(ROOT, "Tools", "audio_manifest.json")
 # name: (what it sounds like, seconds, loop, loudness LUFS, variations)
 S = {
+ "branch_creak": ("a living tree branch as thick as an arm bending slowly under a heavy weight, wood fibres creaking and groaning, close, no music", 1.6, 0, -18, 3),
+ "branch_crack": ("a thick tree branch cracking loudly and breaking off, then crashing down through leaves, close, no music", 2.4, 0, -11, 2),
+ "ape_grip": ("a strong bare hand slapping on to tree bark and gripping it, one short dry sound, a little leaf rustle", .5, 0, -22, 3),
+ "hyain_growl": ("a huge prehistoric predator the size of a bear growling very low in a forest, one long deep rumbling breath, menacing, no music", 2.6, 0, -14, 3),
+ "hyain_roar": ("a huge prehistoric predator roaring as it charges through undergrowth, very deep, hoarse, sudden, no music", 2.0, 0, -10, 2),
+ "hyain_snap": ("huge heavy jaws snapping shut, one hard bone clack with a short snarl, very close", .8, 0, -12, 2),
+ "hyain_step": ("one heavy soft footstep of a very large animal on a forest floor with dead leaves", .6, 0, -20, 3),
+ "ash_wind": ("a dead quiet forest while volcanic ash falls: soft steady hiss of fine ash on leaves, very low distant rumble of a volcano, no birds, no music", 22, 1, -27, 1),
  "ape_call": ("an ape calling to its group in open country: two short rising hoots, wah wah, natural, a chimpanzee like voice, no music", 1.4, 0, -16, 3),
  "ape_alarm": ("a chimpanzee like ape barking a sharp loud alarm, three quick harsh waa barks, outdoors, no music", 1.6, 0, -13, 3),
  "ape_mob": ("a group of six apes screaming and barking together in anger at a leopard, loud, outdoors, no music", 3.0, 0, -13, 2),

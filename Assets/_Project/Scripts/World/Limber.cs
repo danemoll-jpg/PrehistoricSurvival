@@ -16,6 +16,8 @@ namespace Prehistoric
         {
             float best = 1e9f, at = 0, s = 0, T = Total; q = seg[0].position; int n = Broken ? breakAt : seg.Length; for (int i = 0; i < n; i++) { Vector3 a = seg[i].position, d = seg[i].forward; float t = Mathf.Clamp(Vector3.Dot(p - a, d), 0, len[i]); float e = (a + d * t - p).sqrMagnitude; if (e < best) { best = e; at = (s + t) / T; q = a + d * t; } s += len[i]; } return at;
         }
+        /// <summary>The point of its middle line at a share of its length.</summary>
+        public Vector3 At(float u) { float s = Mathf.Clamp01(u) * Total; for (int i = 0; i < seg.Length; i++) { if (s <= len[i] || i == seg.Length - 1) return seg[i].position + seg[i].forward * s; s -= len[i]; } return seg[0].position; }
         public Transform Piece(Vector3 p) { float best = 1e9f; Transform o = seg[0]; for (int i = 0; i < (Broken ? breakAt : seg.Length); i++) { Vector3 a = seg[i].position, d = seg[i].forward; float t = Mathf.Clamp(Vector3.Dot(p - a, d), 0, len[i]), e = (a + d * t - p).sqrMagnitude; if (e < best) { best = e; o = seg[i]; } } return o; }
         public Vector3 Tip => seg[^1].position + seg[^1].forward * len[^1];
         public void Mend() { Broken = false; over = bend = vel = fall = 0; Set(); foreach (var c in GetComponentsInChildren<Collider>()) c.enabled = true; }

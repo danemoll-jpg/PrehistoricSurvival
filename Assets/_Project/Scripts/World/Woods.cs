@@ -19,6 +19,12 @@ namespace Prehistoric
         {
             var from = new System.Collections.Generic.Dictionary<int, int> { [a] = -1 }; var q = new System.Collections.Generic.Queue<int>(); q.Enqueue(a); while (q.Count > 0) { int t = q.Dequeue(); if (t == b) break; for (int l = 0; l < link.Length; l++) { int x = (int)link[l].z, y = (int)link[l].w, o = x == t ? y : y == t ? x : -1; if (o < 0 || from.ContainsKey(o)) continue; from[o] = l; q.Enqueue(o); } } var r = new System.Collections.Generic.List<int>(); if (!from.ContainsKey(b)) return r; for (int t = b; t != a;) { int l = from[t]; r.Insert(0, l); t = (int)link[l].z == t ? (int)link[l].w : (int)link[l].z; } return r;
         }
+        static readonly RaycastHit[] hits = new RaycastHit[24]; /// <summary>The forest floor under a point.</summary>
+        public static Vector3 Floor(Vector3 p) { int n = Physics.RaycastNonAlloc(new Vector3(p.x, 90, p.z), Vector3.down, hits, 160, ~(1 << 2), QueryTriggerInteraction.Ignore); for (int i = 0; i < n; i++) { var q = hits[i].collider.transform.parent; if (q && q.name == "Ground") return hits[i].point; } return new Vector3(p.x, 6, p.z); }
+        public int NearestTree(Vector3 p, bool high = true) { int b = 0; float d = 1e9f; for (int i = 0; i < trunk.Length; i++) { float e = (new Vector2(trunk[i].x - p.x, trunk[i].z - p.z)).sqrMagnitude; if (e < d) { d = e; b = i; } } return b; }
+        /// <summary>Places on the limbs of a tree, well apart, those nearest to a point first.</summary>
+        public System.Collections.Generic.List<int> Seats(int tree, Vector3 by, float apart, float lo = 85, float hi = 215)
+        { var c = new System.Collections.Generic.List<int>(); for (int i = first[tree]; i < first[tree + 1]; i++) if (kind[i] == 0 && up[i].y > .6f && place[i].y > lo && place[i].y < hi) c.Add(i); c.Sort((x, y) => (place[x] - by).sqrMagnitude.CompareTo((place[y] - by).sqrMagnitude)); var o = new System.Collections.Generic.List<int>(); foreach (int i in c) { bool ok = true; foreach (int j in o) if ((place[i] - place[j]).magnitude < apart) ok = false; if (ok) o.Add(i); } return o; }
         public int Tree(int p) { int t = 0; while (t + 2 < first.Length && first[t + 1] <= p) t++; return t; }
         public int Nearest(Vector3 q, int k = -1) { int b = -1; float d = 1e9f; for (int i = 0; i < place.Length; i++) if (k < 0 || kind[i] == k) { float e = (place[i] - q).sqrMagnitude; if (e < d) { d = e; b = i; } } return b; }
     }

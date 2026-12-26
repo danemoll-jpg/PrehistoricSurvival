@@ -5,18 +5,19 @@ using UnityEngine;
 
 namespace Prehistoric
 {
-    // Plays the ape's forest by itself: -chapter ape -part views,walk,hang,swing,mount,bridge,fall
+    // Plays the ape's forest by itself: -chapter ape -part views,walk,hang,bridge,trees | begin,eagle,child,ground,nest,ash,run,end | story (all of it in one go)
     public sealed class ApeCheck : MonoBehaviour
     {
-        Ape P; Woods W; string dir; int shot, bad; float t0; readonly System.Collections.Generic.List<string> err = new System.Collections.Generic.List<string>();
+        Ape P; Woods W; ApeRules Q; int frames, lives = 1; string dir; int shot, bad; float t0; readonly System.Collections.Generic.List<string> err = new System.Collections.Generic.List<string>();
         void Start() { if (!GameArgs.Has("-psCheck")) { Destroy(this); return; } dir = Chapters.Folder; Pad.Scripted = true; Application.logMessageReceived += (m, s, t) => { if (t is LogType.Exception or LogType.Error) err.Add(m + " " + s); }; t0 = Time.time; StartCoroutine(All()); }
         void Line(string s) => File.AppendAllText(Path.Combine(dir, "so-far.txt"), s + "\n"); void Ok(string n, bool g, string x = "") { if (!g) bad++; Line($"{(g ? "ok  " : "FAIL")}  {n}  {x}"); }
         IEnumerator Pic(string n) { yield return new WaitForEndOfFrame(); var x = ScreenCapture.CaptureScreenshotAsTexture(); File.WriteAllBytes(Path.Combine(dir, $"{++shot:00}_{n}.jpg"), x.EncodeToJPG(88)); Destroy(x); }
         void Stop() { Pad.SMove = Pad.SLook = Vector2.zero; Pad.SLeft = Pad.SRight = Pad.SRun = Pad.SJump = false; }
         IEnumerator All()
         {
-            yield return null; P = Ape.I; W = Woods.I; if (Daylight.I) Daylight.I.running = false; Line($"{Screen.width}x{Screen.height} {SystemInfo.graphicsDeviceName}"); yield return new WaitForSeconds(3);
-            foreach (var x in new (string n, System.Func<IEnumerator> f)[] { ("views", Views), ("walk", Walk), ("hang", Hang), ("bridge", Bridge), ("trees", Trees) }) if (GameArgs.Value("-part") == null || GameArgs.Value("-part").Split(',').Contains(x.n)) { Stop(); Line($"{Time.time - t0,8:0} s  part {x.n}"); yield return x.f(); }
+            yield return null; P = Ape.I; W = Woods.I; Q = ApeRules.I; Line($"{Screen.width}x{Screen.height} {SystemInfo.graphicsDeviceName}"); yield return new WaitForSeconds(3); Q.Card = null; string part = GameArgs.Value("-part") ?? "story"; frames = Time.frameCount; float ft = Time.realtimeSinceStartup;
+            foreach (var x in new (string n, int step, System.Func<IEnumerator> f)[] { ("views", -1, Views), ("walk", -1, Walk), ("hang", -1, Hang), ("bridge", -1, Bridge), ("trees", -1, Trees), ("beasts", -1, Beasts), ("begin", 0, Begin), ("over", 1, Over), ("eagle", 2, EagleDay), ("child", 3, ChildDay), ("ground", 4, GroundDay), ("nest", 5, Nest), ("ash", 6, AshDay), ("run", 7, Run), ("end", 8, End) }) if (part.Split(',').Contains(x.n) || part == "story" && x.step >= 0) { Stop(); Q.Card = null; Line($"{Time.time - t0,8:0} s  part {x.n}"); if (x.step >= 0 && x.step <= 7 && Q.D.step != x.step) { if (part == "story") Ok($"the story goes on to step {x.step}", false, "it is at " + Q.D.step); if (x.step >= 6) Q.D.day = 2; Q.Enter(x.step, true); } yield return x.f(); if (Q.D.lives > lives) { Line($"note  died {Q.D.lives - lives} times"); lives = Q.D.lives; } }
+            float per = (Time.frameCount - frames) / Mathf.Max(1, Time.realtimeSinceStartup - ft); Line($"note  {per:0} frames a second on average; {Q.D.lives - 1} deaths, {Q.D.falls} falls, {Q.D.hits} wounds, {P.Clambers} clambers, {Sfx.Played.Count} kinds of sound");
             Ok("no errors", err.Count == 0, err.Count + ""); foreach (var e in err.Take(6)) Line("ERROR " + e); Line(bad == 0 ? "ALL OK" : bad + " FAILED"); File.Copy(Path.Combine(dir, "so-far.txt"), Path.Combine(dir, "report.txt"), true); Application.Quit();
         }
         float Steer(Vector3 to) { P.Aim(to); return 0; }
@@ -25,6 +26,10 @@ namespace Prehistoric
             P.Place(W.place[W.home] + Vector3.up, Vector3.forward); yield return new WaitForSeconds(1); for (int i = 0; i < 4; i++) { P.Aim(P.Eye + Quaternion.Euler(0, i * 90, 0) * Vector3.forward * 20 + Vector3.down * 4); yield return new WaitForSeconds(.5f); yield return Pic("home" + i); }
             foreach (int t in new[] { 5, 14 }) { Vector3 p = W.trunk[t] + new Vector3(28, 0, 8); if (Physics.Raycast(p + Vector3.up * 40, Vector3.down, out var h, 90, ~(1 << 2))) { P.Place(h.point + Vector3.up, Vector3.forward); P.Aim(P.Eye + new Vector3(10, 4, 30)); yield return new WaitForSeconds(1); yield return Pic("ground"); } }
             var l = W.limbers.OrderBy(x => (x.transform.position - W.place[W.home]).sqrMagnitude).First(); P.Place(l.transform.position + Vector3.up * 3, l.transform.forward); P.Aim(l.Tip); yield return new WaitForSeconds(1); yield return Pic("thin");
+        }
+        IEnumerator Beasts()
+        {   // portraits
+            var H = Q.hunter; Q.enabled = false; Vector3 c = Woods.Floor(new Vector3(W.trunk[Q.Edge].x - 10, 0, W.trunk[Q.Edge].z + 110)); P.Place(c + Vector3.up, Vector3.forward); H.Come(P.Feet, 60, c + new Vector3(-14, 0, 58)); for (int i = 0; i < 3; i++) { yield return new WaitForSeconds(1.1f); P.Aim(H.Head); yield return null; yield return Pic("hyain" + i); } H.Away(1e9f); P.Place(W.place[W.home] + Vector3.up, Vector3.forward); for (int i = 0; i < 3; i++) { var k = i == 2 ? Q.child : Q.kin.all[i]; P.Aim(k.At + Vector3.up * 3); yield return new WaitForSeconds(.4f); yield return Pic("kin" + i); } Q.enabled = true;
         }
         IEnumerator Walk()
         {   // out along the limb and round the trunk, at every speed
@@ -38,24 +43,68 @@ namespace Prehistoric
         }
         IEnumerator Trees()
         {   // from the first tree to the far end of the forest, on the bark and over the thin branches
-            int goal = Enumerable.Range(0, W.trunk.Length).OrderByDescending(i => W.trunk[i].z - Mathf.Abs(W.trunk[i].x) * .3f).First(), tree = W.Tree(W.home), done = 0; var way = W.Trees(tree, goal); Line($"note  {way.Count} trees to go to the far end, {W.link.Length} ways over"); P.Place(W.place[W.home] + Vector3.up, Vector3.forward); yield return new WaitForSeconds(.5f);
-            foreach (int k in way.Take(8))
-            {
-                var e = W.link[k]; int a = (int)e.x, b = (int)e.y, ta = (int)e.z; if (ta != tree) (a, b) = (b, a); int from = Enumerable.Range(W.first[tree], W.first[tree + 1] - W.first[tree]).OrderBy(i => (W.place[i] - P.Feet).sqrMagnitude).First(); var path = W.Path(from, a); float t0 = Time.time, m = 0; int stuck = 0; string how = "walk"; foreach (int p in path) { float t1 = Time.time; while ((P.Feet - W.place[p]).magnitude > 4.5f && Time.time - t1 < 6) { P.Aim(W.place[p] + W.up[p] * 2.5f); Pad.SMove = Vector2.up; yield return null; } if ((P.Feet - W.place[p]).magnitude > 4.5f && stuck++ == 0) { Line($"note  stuck at {P.Feet:0.0} up {P.Up:0.0} speed {P.Speed:0.0} ground {P.Grounded} stamina {P.Stamina:0.0}, wants {W.place[p]:0.0} up {W.up[p]:0.0}"); yield return Pic("stuck"); } if (stuck > 5) break; } Stop(); m = (P.Feet - W.place[a]).magnitude; float t2 = Time.time - t0;
-                // over: along the branch if it starts here, else on to its thin end first, and then along it
-                var l = W.Thin(k); Vector3 to = W.place[b]; float t3 = Time.time; bool there = false, own = l && (l.transform.position - W.place[a]).magnitude < (l.transform.position - to).magnitude; string trace = ""; while (Time.time - t3 < 25 && !there)
-                {
-                    there = P.Grounded && !P.Under && !P.Mounting && (P.Feet - to).magnitude < 16 && (P.Feet - to).magnitude < (P.Feet - W.place[a]).magnitude; if (there) break; Pad.SMove = Vector2.up; Pad.SJump = false;
-                    if (P.Mounting) { yield return null; continue; }
-                    if (P.Under) { bool back = (P.Under.transform.position - to).magnitude < (P.Under.Tip - to).magnitude; P.Aim(back ? P.Under.transform.position + Vector3.up * 3 : P.Under.Tip + Vector3.up * 2); }
-                    else if (!l) { P.Aim(to + Vector3.up * 3); if (Time.time - t3 > 1 && P.Grounded) { how = "jump"; Pad.SJump = true; yield return null; Pad.SJump = false; } }
-                    else { l.Along(P.Eye, out var q); P.Aim(own ? Mid(l) : q); if ((q - P.Heart).magnitude < 11 || !own) Pad.SMove = Vector2.up * .4f; if (P.CanStep) { how = "step"; Pad.SJump = true; yield return null; Pad.SJump = false; } }
-                    if ((int)((Time.time - t3) / 5) > trace.Count(c => c == ';')) trace += $" {(P.Under ? "on " + P.Under.name : P.Grounded ? P.Ground : "air")} {P.Feet:0};"; yield return null;
-                } Stop(); if (!there) Line($"note  branch {(l ? $"{l.name} from {l.transform.position:0} tip {l.Tip:0}" : "none")}, own {own}, from {W.place[a]:0} to {to:0}: {trace}");
-                Line($"note  clambered {P.Clambers}; link {k}: {path.Count} places in {t2:0.0} s, {stuck} missed, {m:0.0} off; over {(W.place[a] - to).magnitude:0} by {how} {(there ? "OK" : "NO")} in {Time.time - t3:0.0} s; on {(P.Under ? P.Under.name : P.Ground)} at {P.Feet:0}, {(P.Feet - to).magnitude:0} from it"); if (there) done++; else { yield return Pic("no" + k); P.Place(to + Vector3.up, Vector3.forward); } tree = (int)(ta == tree ? e.w : e.z); yield return new WaitForSeconds(.4f);
-            }
-            Ok("from tree to tree", done >= Mathf.Min(8, way.Count) - 1, $"{done} of {Mathf.Min(8, way.Count)}"); Vector3 Mid(Limber l) { l.Along(P.Feet + l.transform.forward * 6, out var q); return q + Vector3.up * 2; }
+            int done = 0, tree = Q.Route[0]; P.Place(W.place[W.home] + Vector3.up, Vector3.forward); yield return new WaitForSeconds(.5f); for (int i = 0; i + 1 < Q.Route.Count; i++) { yield return Hop(W.Trees(Q.Route[i], Q.Route[i + 1])[0], Q.Route[i]); if (hopped) done++; } var way = Q.Route.Skip(1).ToList();
+            Ok("from tree to tree", done >= way.Count - 1, $"{done} of {way.Count}");
         }
+        Vector3 Mid(Limber l) { l.Along(P.Feet + l.transform.forward * 6, out var q); return q + Vector3.up * 2; }
+        bool hopped; int missed; IEnumerator Follow(int tree, int goal)
+        {   // over the bark of one tree to a place
+            missed = 0; int from = Enumerable.Range(W.first[tree], W.first[tree + 1] - W.first[tree]).OrderBy(i => (W.place[i] - P.Feet).sqrMagnitude).First(); foreach (int p in W.Path(from, goal)) { float t1 = Time.time; while ((P.Feet - W.place[p]).magnitude > 4.5f && Time.time - t1 < 6 && !Q.Dead) { P.Aim(W.place[p] + W.up[p] * 2.5f); Pad.SMove = Vector2.up; yield return null; } if ((P.Feet - W.place[p]).magnitude > 4.5f && missed++ == 0) { Line($"note  stuck at {P.Feet:0.0} up {P.Up:0.0} speed {P.Speed:0.0} on {(P.Under ? P.Under.name : P.Ground)} {P.Grounded}, wants {W.place[p]:0.0} up {W.up[p]:0.0}"); yield return Pic("stuck"); } if (missed > 4 || Q.Dead) break; } Stop();
+        }
+        IEnumerator Hop(int k, int tree, bool stay = false)
+        {   // to the start of the way over, and across
+            var e = W.link[k]; int a = (int)e.x, b = (int)e.y; if ((int)e.z != tree) (a, b) = (b, a); float t0 = Time.time; yield return Follow(tree, a); float t2 = Time.time - t0; var l = W.Thin(k); Vector3 to = W.place[b]; float t3 = Time.time; bool there = false, own = l && (l.transform.position - W.place[a]).magnitude < (l.transform.position - to).magnitude; string trace = ""; while (Time.time - t3 < 25 && !there && !Q.Dead)
+            {
+                there = P.Grounded && !P.Under && !P.Mounting && (P.Feet - to).magnitude < 16 && (P.Feet - to).magnitude < (P.Feet - W.place[a]).magnitude; if (there) break; Pad.SMove = Vector2.up; Pad.SJump = false; if (P.Mounting) { yield return null; continue; }
+                if (P.Under) { bool back = (P.Under.transform.position - to).magnitude < (P.Under.Tip - to).magnitude; P.Aim(back ? P.Under.transform.position + Vector3.up * 3 : P.Under.Tip + Vector3.up * 2); }
+                else if (!l) { P.Aim(to + Vector3.up); if (P.CanCross) { Pad.SJump = true; yield return null; Pad.SJump = false; } }
+                else { l.Along(P.Eye, out var q); P.Aim(own ? Mid(l) : q); if ((q - P.Heart).magnitude < 11 || !own) Pad.SMove = Vector2.up * .4f; if (P.CanStep) { Pad.SJump = true; yield return null; Pad.SJump = false; } }
+                if ((int)((Time.time - t3) / 5) > trace.Count(c => c == ';')) trace += $" {(P.Under ? "on " + P.Under.name : P.Grounded ? P.Ground : "air")} {P.Feet:0};"; yield return null;
+            } Stop(); hopped = there; Line($"note  way {k}: {t2:0.0} s on the bark, {missed} missed; over {(W.place[a] - to).magnitude:0} units {(there ? "OK" : "NO")} in {Time.time - t3:0.0} s{(there ? "" : $"; branch {(l ? $"{l.name} from {l.transform.position:0} tip {l.Tip:0}" : "none")}, own {own}, from {W.place[a]:0} to {to:0}: {trace}")}"); if (!there && !Q.Dead) { yield return Pic("no" + k); P.Place(to + Vector3.up, Vector3.forward); } yield return new WaitForSeconds(.3f);
+        }
+        int Here => W.Tree(W.Nearest(P.Feet)); IEnumerator To(int tree) { for (int n = 0; n < 9 && Here != tree && !Q.Dead; n++) { var ks = W.Trees(Here, tree); if (ks.Count == 0) break; yield return Hop(ks[0], Here); } }
+        IEnumerator Eat(int n, int tree, bool low = false)
+        {
+            for (int i = 0; i < n && !Q.Dead; i++) { var f = Q.fruits.Where(x => !x.gone && x.tree == tree && x.low == low).OrderBy(x => (x.at - P.Feet).sqrMagnitude).FirstOrDefault(); if (f == null) { Line("note  no fruit left"); break; } int was = Q.D.eaten; float t = Time.time; if (!low) yield return Follow(tree, Enumerable.Range(W.first[tree], W.first[tree + 1] - W.first[tree]).OrderBy(q => (W.place[q] - f.at).sqrMagnitude).First()); while ((f.at - P.Heart).magnitude > 9 && Time.time - t < 40 && !Q.Dead) { P.Aim(f.at + Vector3.up * 3); Pad.SMove = Vector2.up; Pad.SRun = low; yield return null; if (low && Q.hunter.Hot && Flat(Q.hunter.At - P.Feet).magnitude < 95) yield break; } Stop(); P.Aim(f.at); yield return null; Pad.SEat = true; yield return new WaitForSeconds(.5f); if (Q.D.eaten == was) Line($"note  could not eat at {f.at:0}, stood at {P.Feet:0}"); }
+        }
+        static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0, v.z); IEnumerator Until(System.Func<bool> f, float s) { for (float t = 0; t < s && !f(); t += Time.deltaTime) yield return null; }
+        int Low(int tree) => Enumerable.Range(W.first[tree], W.first[tree + 1] - W.first[tree]).Where(i => W.kind[i] == 1).OrderBy(i => W.place[i].y + (W.place[i] - P.Feet).magnitude * .05f).First();
+        IEnumerator Down(int tree) { yield return Follow(tree, Low(tree)); Vector3 o = Flat(P.Feet - W.trunk[tree]).normalized; for (float t = 0; t < 22 && !Q.OnGround; t += Time.deltaTime) { P.Aim(Woods.Floor(W.trunk[tree] + o * 34)); Pad.SMove = Vector2.up; yield return null; } Stop(); Line($"note  down at {P.Feet:0}, height {Q.Height:0.0}, up {P.Up:0.0}, on {P.Ground}"); }
+        IEnumerator Up(int tree, float high) { float t0 = Time.time; for (float t = 0; t < 26 && Q.Height < high && !Q.Dead; t += Time.deltaTime) { Vector3 tr = W.trunk[tree]; bool on = P.Up.y < .6f && Q.Height > 1; P.Aim(on ? P.Eye + Vector3.up * 12 - Flat(P.Up) * 5 : new Vector3(tr.x, P.Eye.y + 4, tr.z)); Pad.SMove = Vector2.up; Pad.SRun = true; yield return null; } Stop(); Line($"note  climbed to {Q.Height:0} in {Time.time - t0:0.0} s, up {P.Up:0.0}"); if (Q.Height < high) yield return Pic("notup"); }
+        // ---------------------------------------------------------------- the story
+        IEnumerator Begin() { yield return new WaitForSeconds(1.5f); yield return Pic("begin"); yield return Eat(3, Q.Route[0]); yield return new WaitForSeconds(.5f); Ok("three fruits, and on", Q.D.step == 1, $"step {Q.D.step}, eaten {Q.D.eaten}"); yield return Pic("eaten"); }
+        IEnumerator Over() { float t = Time.time; yield return To(Q.T1); yield return new WaitForSeconds(1); Ok("reaches the second fruit tree", Q.D.step == 2, $"after {Time.time - t:0} s, the group {(Q.kin.Centre - P.Feet).magnitude:0} away, {Q.kin.all.Count(c => c.Moving)} still on the way"); yield return Pic("tree2"); }
+        IEnumerator EagleDay()
+        {
+            var E = Q.eagle; yield return Eat(4, Q.T1); int seat = W.Seats(Q.T1, P.Feet, 4).OrderByDescending(i => W.place[i].y).First(); P.Place(W.place[seat] + Vector3.up, Vector3.forward); yield return new WaitForSeconds(.5f); Line($"note  sheltered up there: {BigEagle.Sheltered(P)}"); if (E.State == BigEagle.S.Away) E.Come(); yield return new WaitForSeconds(2.5f); P.Aim(E.At); yield return null; yield return Pic("eagle"); yield return Until(() => E.State is BigEagle.S.Dive or BigEagle.S.Away, 30); Line($"note  eagle {E.State}, dives {E.Dives}"); if (E.State == BigEagle.S.Dive) { P.Aim(E.At); yield return new WaitForSeconds(1.2f); P.Aim(E.At); yield return Pic("dive"); } int h = E.Hits; yield return Until(() => E.State == BigEagle.S.Away, 12); Line($"note  in the open: {E.Result}, health {Q.D.health:0.00}");
+            // and now with shelter
+            int close = Enumerable.Range(W.first[Q.T1], W.first[Q.T1 + 1] - W.first[Q.T1]).Where(i => W.kind[i] == 1 && W.place[i].y > 110).OrderBy(i => W.place[i].y).First(); P.Place(W.place[close] + W.up[close], Vector3.up); yield return new WaitForSeconds(.5f); h = E.Hits; bool s = BigEagle.Sheltered(P); E.Come(); yield return Until(() => E.State == BigEagle.S.Away, 40); Ok("at the trunk the eagle cannot get at you", E.Hits == h && s, $"sheltered {s}, {E.Result}"); yield return Until(() => Q.D.step == 3, 90); Ok("on to the child", Q.D.step == 3, $"step {Q.D.step}, dives {E.Dives}, hits {E.Hits}");
+        }
+        IEnumerator ChildDay()
+        {
+            int a = Q.GapA; yield return Follow(Q.T1, a); P.Aim(Q.child.At + Vector3.up * 2); yield return new WaitForSeconds(.5f); yield return Pic("child"); var l = Q.Bridge; bool own = (l.transform.position - W.place[a]).magnitude < (l.transform.position - W.place[Q.GapB]).magnitude; float t = 0, best = 0; Vector3 to = W.place[Q.GapB]; for (; t < 40 && !Q.ChildGoes; t += Time.deltaTime)
+            {
+                if (P.Mounting) { yield return null; continue; } if (!P.Under) { l.Along(P.Eye, out var q); P.Aim(own ? Mid(l) : q); Pad.SMove = Vector2.up * .5f; if (P.CanStep) { Pad.SJump = true; yield return null; Pad.SJump = false; } }
+                else { float u = l.Along(P.Feet, out _); best = Mathf.Max(best, own ? u : 1 - u); P.Aim(to + Vector3.up * (own ? 0 : 2)); bool end = own ? u > .97f : u < .06f; Pad.SMove = end ? Vector2.zero : Vector2.up * .8f; if (end || (to - P.Heart).magnitude < 10) Pad.SRight = true; if (P.hand[1].on && P.hand[1].limb == l) { Pad.SRight = false; yield return null; } } yield return null;
+            }
+            Ok("the bridge holds and the child dares", Q.ChildGoes, $"after {t:0.0} s, got to {best:0.00}, on {(P.Under ? P.Under.name : P.Ground)}, holding {P.Holding}, {(to - P.Heart).magnitude:0.0} from the other side"); Pad.SMove = Vector2.zero; P.Aim(Q.child.At + Vector3.up * 3); yield return new WaitForSeconds(1.2f); yield return Pic("bridge"); yield return new WaitForSeconds(1.3f); P.Aim(Q.child.At); yield return Pic("bridge2"); yield return Until(() => Q.D.step == 4, 25); Ok("the child is across", Q.D.step == 4, $"child {(Q.child.At - to).magnitude:0} from the far side"); Stop(); yield return new WaitForSeconds(.5f); if (!P.Under && !P.Grounded) P.Place(to + Vector3.up, Vector3.forward);
+        }
+        IEnumerator GroundDay()
+        {
+            if (P.Under) { for (float t = 0; t < 9 && P.Under; t += Time.deltaTime) { P.Aim(W.place[Q.GapB] + Vector3.up * 2); Pad.SMove = Vector2.up; yield return null; } Stop(); } yield return To(Q.T3); float h0 = Q.Height; yield return Pic("above"); yield return Down(Q.T3); Ok("climbs down to the ground", Q.OnGround, $"from {h0:0}, health {Q.D.health:0.00}"); yield return Pic("ground"); var H = Q.hunter; int n = 0; bool shot = false; for (int round = 0; round < 6 && !(Q.D.step == 5) && !Q.Dead; round++)
+            {
+                yield return Eat(3, Q.T3, true); if (H.Hot || H.Here && Q.Height < 20 && Flat(H.At - P.Feet).magnitude < 120) { n++; P.Aim(H.Head); yield return null; if (!shot) yield return Pic("hunter"); shot = true; if (n == 1) { Pad.SUse = true; yield return new WaitForSeconds(.3f); Line($"note  called: hunter {H.State}, {H.Result}"); } } yield return Up(Q.T3, 45); if (H.Here) { P.Aim(H.Head); yield return new WaitForSeconds(.4f); yield return Pic("below"); } if (Q.D.step == 5) break; yield return Until(() => !H.Here || Flat(H.At - P.Feet).magnitude > 140, 30); yield return Down(Q.T3);
+            }
+            Ok("three fallen fruits, and back up", Q.D.step == 5, $"step {Q.D.step}; hunted {H.Hunts}, bites {H.Hits}, stopped by the group {H.Scared}, deaths {Q.D.lives - 1}");
+        }
+        IEnumerator Nest() { yield return To(Q.T4); int s = W.Seats(Q.T4, P.Feet, 4)[0]; yield return Follow(Q.T4, s); yield return Until(() => Q.Prompt != null && Q.Prompt.Contains("nest"), 60); Ok("a place to sleep", Q.Prompt != null && Q.Prompt.Contains("nest"), $"hour {Daylight.I.hour:0.0}, {Q.Prompt}"); yield return Pic("evening"); Pad.SUse = true; yield return Until(() => Q.D.step == 6, 12); Ok("sleeps, and wakes to the ash", Q.D.step == 6 && Q.D.day == 2, $"day {Q.D.day}"); yield return new WaitForSeconds(4); Q.Card = null; }
+        IEnumerator AshDay() { yield return new WaitForSeconds(6); yield return Pic("ash"); Q.Card = null; float t = Time.time; yield return To(Q.Edge); yield return new WaitForSeconds(1.2f); Ok("reaches the edge of the trees", Q.D.step == 7, $"after {Time.time - t:0} s, {Q.D.broke} branches broke, {Q.D.falls} falls"); P.Aim(W.trunk[Q.Far] + Vector3.up * 60); yield return new WaitForSeconds(.4f); yield return Pic("edge"); }
+        IEnumerator Run()
+        {
+            var H = Q.hunter; for (int go = 0; go < 4 && !Q.Ending; go++) { yield return Until(() => !Q.Dead, 9); Q.Card = null; yield return Down(Q.Edge); int hits = H.Hits; Vector3 far = W.trunk[Q.Far]; bool shot = false; float t = 0; for (; t < 40 && Flat(far - P.Feet).magnitude > 20 && !Q.Dead; t += Time.deltaTime) { P.Aim(far + Vector3.up * 14); Pad.SMove = Vector2.up; Pad.SRun = P.Stamina > .05f; if (H.State == Hyain.S.Charge) { if (!shot) { shot = true; P.Aim(H.Head); yield return null; yield return Pic("charge"); } Pad.SUse = true; } yield return null; } Line($"note  across in {t:0.0} s, bites {H.Hits - hits}, stamina {P.Stamina:0.00}, hunter {H.State} {(H.Here ? Flat(H.At - P.Feet).magnitude : 0):0} away"); if (!Q.Dead) yield return Up(Q.Far, 50); yield return new WaitForSeconds(1); }
+            Ok("the far trees", Q.Ending, $"deaths {Q.D.lives - 1}"); yield return new WaitForSeconds(2); yield return Pic("far");
+        }
+        IEnumerator End() { yield return Until(() => Q.Choosing, 45); Ok("something to pass on", Q.Choosing); yield return Pic("gift"); Pad.SUse = true; yield return new WaitForSeconds(1); Ok("the last page", Q.Summary); yield return Pic("last"); }
         IEnumerator Bridge()
         {   // out to the thin end of several branches: how far does it carry you, and what is in reach from there?
             int n = 0, good = 0, over = 0; foreach (var l in W.limbers.OrderBy(x => (x.transform.position - W.place[W.home]).sqrMagnitude).Take(8))
