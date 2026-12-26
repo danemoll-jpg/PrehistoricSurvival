@@ -1,6 +1,11 @@
 # Active plan: Primal Legacy
 
-## Round 13 (planned 2026-12-26, version 0.13.0): the early ape
+## Round 13 (released 2026-12-26, version 0.13.0): the early ape
+Built and tested by the test player from beginning to end (`-chapter ape -new -part story`), never played by hand.
+- Code: `Player/Ape.cs` (hands on the triggers), `World/Limber.cs` (branches that bend and break), `World/Woods.cs`, `World/Cousins.cs` (the group), `Game/ApeRules.cs`, `Game/Hyain.cs`, `Game/BigEagle.cs`, tests `Game/ApeCheck.cs`; built by `Editor/ApeBuilder.cs` and `ApeRig.cs`.
+- The gifts work in the Australopithecus chapter: fewer digs and a fourth stone, longer reach, faster climbing (`-apeGift 0..2` for tests).
+- To watch when Dan plays: is holding, letting go and swinging easy with a controller; forks where a limb meets the trunk can still hold you up for a few seconds; the hunter is mostly seen through ferns; dry branches rarely break on the way through the ash.
+- Next: Homo erectus, then modern humans. Later list: VR.
 Dan's order (2026-12-26): the early ape comes after the valley. Pictures from Dan: Ekembo, Hyainailouros.
 - Place: Rusinga Island, Kenya, about 18 million years ago: thick, many-storeyed forest with a dry season, at the foot of a volcano. Ekembo was about as heavy as a baboon, had no tail, and climbed on all fours along the branches with strong gripping hands.
 - **What is new against the treetops chapter:** you are heavy. No leaps through the thin twigs: thin branches bend, creak and break. You climb with your hands: left trigger = left hand, right trigger = right hand. Hold on, reach, pull; hang under a branch; let a bending branch carry you across a gap.
