@@ -28,7 +28,7 @@ def green():
     for i in range(60): f = rnd.uniform(-1, 1); blade(d, C/2+f*130, C-8, f*20+rnd.uniform(-8, 8), rnd.uniform(300, 690), rnd.uniform(6, 11), f*55+rnd.uniform(-30, 30), (54, 70, 26), rnd.choice([(112, 128, 52), (96, 118, 44), (132, 138, 64), (150, 146, 76)]))
     return im
 def acacia():
-    im, d = new(); main = blade(d, C/2, C-8, 0, 700, 11, 10, (96, 78, 56), (112, 108, 62))
+    im, d = new(); main = blade(d, C/2, C-8, 0, 590, 11, 10, (96, 78, 56), (112, 108, 62))
     def leaf(x, y, ang, ln):
         p = blade(d, x, y, ang, ln, 3.6, rnd.uniform(-14, 14), (96, 108, 50), (110, 128, 58), 22)
         for k in range(2, len(p)-1):

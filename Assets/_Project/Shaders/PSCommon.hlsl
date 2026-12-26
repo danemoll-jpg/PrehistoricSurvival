@@ -45,6 +45,7 @@ half4 PsLit(float3 wpos, float4 cs, half3 n, half3 albedo, half smooth, half ao,
     half4 lit = UniversalFragmentPBR(d, albedo, 0, 0, smooth, ao * vis, bounce, 1); lit.rgb = PsSunk(lit.rgb, wpos, d.normalWS); return lit;
 }
 
+float4 _PsEye; // the player's eye (w = 1), for the grass: the same in the shadow pass
 float3 PsWindOffset(float3 p, float w)
 {
     float t = _Time.y, ph = dot(p.xz, _PsWind.xy) * 0.05;

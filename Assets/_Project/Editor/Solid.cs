@@ -165,13 +165,13 @@ namespace Prehistoric.EditorTools
     }
 
     // Leaves: bent cards from the atlas (Tools/make_textures.py CELLS order, 4 x 4), gathered into one mesh per 60-unit square
-    public enum Leaf { Redwood, Laurel, Plane, Ginkgo, Fern, Cycad, Lichen, Moss, DeadLeaf, DeadGinkgo, DeadRedwood, Fibre }
+    public enum Leaf { Redwood, Laurel, Plane, Ginkgo, Fern, Cycad, Lichen, Moss, DeadLeaf, DeadGinkgo, DeadRedwood, Fibre, Tall, Grass, Acacia, Sedge }
     public sealed class Cards
     {
         class Bin { public List<Vector3> v = new List<Vector3>(), n = new List<Vector3>(); public List<Vector2> u = new List<Vector2>(); public List<Color> c = new List<Color>(); public List<int> t = new List<int>(); }
         readonly Dictionary<Vector3Int, Bin> bins = new Dictionary<Vector3Int, Bin>(); readonly float size; public int Count;
-        static readonly float[] W = { .83f, .74f, 1.01f, .99f, .44f, .49f, .9f, 1f, .84f, .9f, .96f, 1f }; // used part of the cell's width
-        static readonly float[] H = { 1, 1, 1, 1, 1, 1, 1, .47f, 1, 1, 1, .64f };
+        static readonly float[] W = { .83f, .74f, 1.01f, .99f, .44f, .49f, .9f, 1f, .84f, .9f, .96f, 1f, .98f, .98f, .6f, .82f }; // used part of the cell's width
+        static readonly float[] H = { 1, 1, 1, 1, 1, 1, 1, .47f, 1, 1, 1, .64f, .94f, .88f, .97f, .92f };
         public Cards(float binSize) { size = binSize; }
         /// <summary>root = the stem's foot, dir = towards the tip, up = the side that faces the sky; len in units; droop bends the tip down.</summary>
         public void Add(Leaf k, Vector3 root, Vector3 dir, Vector3 up, float len, float droop, float vis, float shade, float yellow, float wind, Vector3? soft = null, int seg = 3, float narrow = 1)

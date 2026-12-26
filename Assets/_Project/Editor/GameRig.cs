@@ -14,6 +14,7 @@ namespace Prehistoric.EditorTools
 
         static void Import()
         {
+            foreach (var f in Directory.Exists("Assets/_Project/Resources/Music") ? Directory.GetFiles("Assets/_Project/Resources/Music", "*.ogg") : new string[0]) { var ai = (AudioImporter)AssetImporter.GetAtPath(f.Replace('\\', '/')); var ss = ai.defaultSampleSettings; if (ss.loadType == AudioClipLoadType.Streaming && ai.loadInBackground) continue; ss.loadType = AudioClipLoadType.Streaming; ss.compressionFormat = AudioCompressionFormat.Vorbis; ss.quality = .6f; ai.defaultSampleSettings = ss; ai.loadInBackground = true; ai.SaveAndReimport(); }
             foreach (var f in Directory.GetFiles(Art + "Animals", "*.png", SearchOption.AllDirectories).Concat(Directory.GetFiles(Art + "Food", "*.png", SearchOption.AllDirectories)))
             {
                 var p = f.Replace('\\', '/'); var ti = (TextureImporter)AssetImporter.GetAtPath(p); if (ti == null) continue; bool n = p.EndsWith("_n.png"), r = p.EndsWith("_r.png"); var want = n ? TextureImporterType.NormalMap : TextureImporterType.Default; int size = p.Contains("Food") ? 512 : r ? 1024 : p.EndsWith("ambulocetus_a.png") || p.EndsWith("dorudon_a.png") || p.EndsWith("basilosaurus_a.png") ? 4096 : 2048;

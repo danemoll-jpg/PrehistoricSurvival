@@ -20,6 +20,8 @@ namespace Prehistoric
         public static bool Sniff => Scripted ? Tap(ref SSniff) : (G != null && (G.rightShoulder.wasPressedThisFrame || G.leftShoulder.wasPressedThisFrame)) || (K != null && K.rKey.wasPressedThisFrame);
         /// <summary>-1 / +1: choose the one before or after among what is in the cheeks</summary>
         public static int Pick { get { if (Scripted) { int v = SPick; SPick = 0; return v; } int r = 0; if (G != null) r += (G.dpad.right.wasPressedThisFrame ? 1 : 0) - (G.dpad.left.wasPressedThisFrame ? 1 : 0); if (K != null) r += (K.rightArrowKey.wasPressedThisFrame ? 1 : 0) - (K.leftArrowKey.wasPressedThisFrame ? 1 : 0); return Mathf.Clamp(r, -1, 1); } }
+        public static int SLevel; /// <summary>-1 / +1: quieter or louder</summary>
+        public static int Level { get { if (Scripted) { int v = SLevel; SLevel = 0; return v; } int r = 0; if (G != null) r += (G.dpad.up.wasPressedThisFrame ? 1 : 0) - (G.dpad.down.wasPressedThisFrame ? 1 : 0); if (K != null) r += (K.upArrowKey.wasPressedThisFrame ? 1 : 0) - (K.downArrowKey.wasPressedThisFrame ? 1 : 0); return Mathf.Clamp(r, -1, 1); } }
         static float flickWas; static int flickFrame = -1, flickVal;
         /// <summary>-1 / +1 once per push of the left stick, for choosing on a card</summary>
         public static int Flick { get { if (flickFrame == Time.frameCount) return flickVal; flickFrame = Time.frameCount; float x = Move.x; flickVal = Mathf.Abs(x) > .6f && Mathf.Abs(flickWas) < .4f ? (int)Mathf.Sign(x) : 0; if (Mathf.Abs(x) < .4f || flickVal != 0) flickWas = x; return flickVal; } }
