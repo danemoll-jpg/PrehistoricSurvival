@@ -7,9 +7,10 @@
 # AUDIO PEAK is the proof and must be 0.
 param([Parameter(Mandatory = $true)][string]$Exe, [string]$GameArgs = "", [Parameter(Mandatory = $true)][string]$Log,
       [int]$Width = 1920, [int]$Height = 1080, [int]$TimeoutSec = 1800, [string]$RegKey = "HKCU\Software\Primal Legacy\Primal Legacy")
-$tmp = Join-Path $env:TEMP ("he_reg_" + [guid]::NewGuid().ToString("N") + ".reg")
-cmd /c "reg query `"$RegKey`" >nul 2>&1"; $hadKey = ($LASTEXITCODE -eq 0)
-if ($hadKey) { cmd /c "reg export `"$RegKey`" `"$tmp`" /y >nul 2>&1" }
+# One fixed backup file: if it is still there, the last test was cut off before it could put the settings back, so that file holds Dan's own.
+$tmp = Join-Path (Split-Path $PSScriptRoot) "local\window-settings-before-test.reg"
+if (Test-Path $tmp) { $hadKey = $true; "SETTINGS taken from the backup of an interrupted test" }
+else { cmd /c "reg query `"$RegKey`" >nul 2>&1"; $hadKey = ($LASTEXITCODE -eq 0); if ($hadKey) { cmd /c "reg export `"$RegKey`" `"$tmp`" /y >nul 2>&1" } }
 try {
     & (Join-Path $PSScriptRoot "run_hidden.ps1") -Exe $Exe -ArgList "$GameArgs -screen-fullscreen 0 -screen-width $Width -screen-height $Height -logFile `"$Log`"" -TimeoutSec $TimeoutSec
     $code = $LASTEXITCODE
