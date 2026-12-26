@@ -6,7 +6,7 @@ namespace Prehistoric
     // Hanging by the hands you swing with the left stick, look up and push forward to pull yourself up, and let go to drop. Thin branches (Limber) bend under you.
     public sealed class Ape : Climber
     {
-        public static new Ape I { get; private set; } public const float Size = 7.5f, Arm = 7.2f, Reach = 11.5f, Chest = 3.6f; public System.Action<int> Gripped, Slipped; public System.Action Pulled; public float Strength = 1; public int Grips { get; private set; }
+        public static new Ape I { get; private set; } public const float Size = 7.5f, Arm = 7.2f, Reach = 11.5f, Chest = 3.6f, Save = 24; /* in a fall you can throw yourself this far to catch something */ public System.Action<int> Gripped, Slipped; public System.Action Pulled; public float Strength = 1; public int Grips { get; private set; }
         public struct Hand { public bool on, wants; public Transform t; public Vector3 at, n; public Limber limb; public float rope, since; public bool block; /* let go: the trigger has to come up first */ public Vector3 P => t ? t.TransformPoint(at) : at; public Vector3 N => t ? t.TransformDirection(n) : n; }
         public readonly Hand[] hand = new Hand[2]; public bool Holding => hand[0].on || hand[1].on; public bool Hanging => !Grounded && Holding; public bool Mounting => mount > 0; public Limber Under { get; private set; }
         /// <summary>Where a hand would go now.</summary>
@@ -81,12 +81,13 @@ namespace Prehistoric
             }
             if (best < 12) return; if (Physics.SphereCast(e, .55f, f, out var h, Reach + 1, mask, QueryTriggerInteraction.Ignore) && Name(h) != "litter" && (h.point - h0).magnitude < Reach) { HasSpot = true; Spot = h.point; SpotN = h.normal; spotT = h.collider.transform; spotL = h.collider.GetComponentInParent<Limber>(); }
             if (HasSpot || Grounded || Holding || mount > 0) return; // falling: a hand held out takes whatever comes past
-            Vector3 fl = Vector3.ProjectOnPlane(f, Vector3.up).normalized; best = 1e9f; for (int k = 0; k < 10; k++) { Vector3 d = Quaternion.AngleAxis(k * 36, Vector3.up) * fl + Vector3.up * (k % 2 == 0 ? .3f : -.5f); if (Physics.SphereCast(h0, .8f, d, out h, Reach, mask, QueryTriggerInteraction.Ignore) && Name(h) != "litter" && h.distance < best) { best = h.distance; HasSpot = true; Spot = h.point; SpotN = h.normal; spotT = h.collider.transform; spotL = h.collider.GetComponentInParent<Limber>(); } }
+            Vector3 fl = Vector3.ProjectOnPlane(f, Vector3.up).normalized; best = 1e9f; Vector3 ahead = h0 + vel * .12f; for (int k = 0; k < 24; k++) { Vector3 d = (Quaternion.AngleAxis(k * 45, Vector3.up) * fl + Vector3.up * (k < 8 ? .3f : k < 16 ? -.4f : -1.4f)).normalized; if (Physics.SphereCast(h0, .8f, d, out h, Save, mask, QueryTriggerInteraction.Ignore) && Name(h) != "litter" && h.distance < best) { best = h.distance; HasSpot = true; Spot = h.point; SpotN = h.normal; spotT = h.collider.transform; spotL = h.collider.GetComponentInParent<Limber>(); } }
+            foreach (var l in limbers) { if (!l || (l.transform.position - h0).sqrMagnitude > 80 * 80) continue; l.Along(ahead, out var q); float m = (q - h0).magnitude; if (m < Save && m - 5 < best) { best = m - 5; HasSpot = true; Spot = q; SpotN = Vector3.up; spotT = l.Piece(q); spotL = l; } }
         }
         void Fingers(int i, bool press, float dt)
         {
             ref var h = ref hand[i]; if (!press) h.block = false; if (h.block) press = false; h.wants = press; if (!press) { h.on = false; return; } if (h.on) { h.since += dt; if (h.limb && h.limb.Broken && h.limb.Along(h.P, out _) >= .49f) { h.on = false; Slipped?.Invoke(i); } return; }
-            if (!HasSpot || mount > 0) return; ref var o = ref hand[1 - i]; if (o.on && (o.P - Spot).magnitude < 1.1f) return; h.on = true; h.since = 0; h.t = spotT; h.at = spotT ? spotT.InverseTransformPoint(Spot) : Spot; h.n = spotT ? spotT.InverseTransformDirection(SpotN) : SpotN; h.limb = spotL; h.rope = Mathf.Clamp((Spot - Heart).magnitude, 2.5f, Reach); Grips++; Gripped?.Invoke(i);
+            if (!HasSpot || mount > 0) return; ref var o = ref hand[1 - i]; if (o.on && (o.P - Spot).magnitude < 1.1f) return; h.on = true; h.since = 0; h.t = spotT; h.at = spotT ? spotT.InverseTransformPoint(Spot) : Spot; h.n = spotT ? spotT.InverseTransformDirection(SpotN) : SpotN; h.limb = spotL; h.rope = Mathf.Clamp((Spot - Heart).magnitude, 2.5f, Grounded ? Reach : Save); Grips++; Gripped?.Invoke(i);
         }
         /// <summary>Standing with a hand held: no further than the arm; a push beyond it swings you off.</summary>
         void Tether()
@@ -109,7 +110,7 @@ namespace Prehistoric
             air = 0; Vector2 mv = Locked ? Vector2.zero : Pad.Move; Up = Vector3.Slerp(Up, Vector3.up, 1 - Mathf.Exp(-dt * 5)); Vector3 up = Vector3.up * Chest, c = transform.position + up, f = Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up).normalized, r = Vector3.Cross(Vector3.up, f); int n = (hand[0].on ? 1 : 0) + (hand[1].on ? 1 : 0); float look = cam.transform.forward.y;
             bool pull = mv.y > .4f && look > .12f, down = mv.y < -.4f && look > .12f; Stamina = Mathf.Clamp01(Stamina - dt * (n == 2 ? .022f : .050f) * breath / Strength - (pull ? dt * .05f : 0)); if (Stamina <= 0) { LoseGrip(); return; }
             vel += Vector3.down * (gravity * dt) + (f * (pull || down ? 0 : mv.y) + r * mv.x) * (30 * dt); vel *= 1 - (mv.sqrMagnitude > .1f ? .35f : 1.5f) * dt; Vector3 q = c + vel * dt;
-            for (int i = 0; i < 2; i++) if (hand[i].on) { float want = pull ? 2.3f : down ? Arm + 1.5f : Mathf.Min(hand[i].rope, Arm); hand[i].rope = Mathf.MoveTowards(hand[i].rope, want, dt * (pull ? 9 : 7)); }
+            for (int i = 0; i < 2; i++) if (hand[i].on) { float want = pull ? 2.3f : down ? Arm + 1.5f : Mathf.Min(hand[i].rope, Arm); hand[i].rope = Mathf.MoveTowards(hand[i].rope, want, dt * (hand[i].rope > Reach ? 40 : pull ? 9 : 7)); }
             for (int k = 0; k < 4; k++) for (int i = 0; i < 2; i++) if (hand[i].on) { Vector3 d = q - hand[i].P; float m = d.magnitude; if (m > hand[i].rope) { q -= d * ((m - hand[i].rope) / m * (n == 2 ? .8f : 1)); } }
             { Vector3 nv = (q - c) / dt; vel = Vector3.ClampMagnitude(Vector3.Lerp(vel, nv, .92f), 60); }
             Vector3 go = q - c; float l = go.magnitude; if (l > 1e-4f && Physics.SphereCast(c, 1.5f, go / l, out var h, l + .1f, mask, QueryTriggerInteraction.Ignore)) { q = c + go / l * Mathf.Max(0, h.distance - .1f); vel = Vector3.ProjectOnPlane(vel, h.normal) * .8f; q += Vector3.ProjectOnPlane(go, h.normal) * .5f; }
