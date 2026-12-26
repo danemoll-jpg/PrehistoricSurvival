@@ -117,9 +117,20 @@ def mouth(ob,j):
     for side in (0,1):
         r=rim[side]; L=sorted([v for v in r if v.co.x>0],key=lambda v:-v.co.y); Rr=sorted([v for v in r if v.co.x<=0],key=lambda v:v.co.y); ring=L+Rr; nv=[b.verts.new(v.co) for v in ring]
         for v in nv: v[lay]=side
-        q=b.faces.new(nv); q.normal_update()
+        # not a flat lid: gum, then a hollow; the lower half has a tongue in it, the upper one an arched palate
+        hw=max(abs(v.co.x) for v in ring); fr=min(v.co.y for v in ring); prev=nv; sg=1 if side else -1
+        for s_,dep in (((.80,0),(.64,-.24),(.50,-.10),(.30,.03)) if side else ((.80,0),(.62,-.20),(.34,-.32))):
+            cur=[]
+            for v in ring:
+                near=max(0,1-(v.co.y-fr)/(hw*1.2)); back=max(0,min(1,(hy-v.co.y)/(hw*1.5))); local=min(hw,max(abs(wx) for wx in [q.co.x for q in ring if abs(q.co.y-v.co.y)<hw*.5]))
+                c=Vector((v.co.x*s_,v.co.y+(1-s_)*hw*1.1*near,v.co.z)); c=c-up*above(c)+up*(dep*local*back*sg); w_=b.verts.new(c); w_[lay]=side; cur.append(w_)
+            for i in range(len(ring)):
+                j2=(i+1)%len(ring); fc=b.faces.new((prev[i],prev[j2],cur[j2],cur[i])); fc.material_index=1; fc.smooth=True; fc.normal_update()
+                if (fc.normal.dot(up)>0)!=(side==1): fc.normal_flip()
+            prev=cur
+        q=b.faces.new(prev); q.normal_update()
         if (q.normal.dot(up)>0)!=(side==1): q.normal_flip()
-        q.material_index=1; bmesh.ops.triangulate(b,faces=[q])
+        q.material_index=1; q.smooth=True; bmesh.ops.triangulate(b,faces=[q])
         # teeth: along both edges, longer towards the front, a little inside the lip
         s=j['teeth']; front=min(v.co.y for v in ring); wide=lambda y,sg:min((v for v in ring if v.co.x*sg>0),key=lambda v:abs(v.co.y-y)).co.x; y=front+.006; i=0
         while y<hy-.03:

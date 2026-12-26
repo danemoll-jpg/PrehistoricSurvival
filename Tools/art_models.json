@@ -79,5 +79,14 @@
  "c_ambulocetus": {
   "tris": 40000,
   "tex": "4k"
+ },
+ "c_dorudon": {
+  "image": "c_dorudon_fin",
+  "tris": 40000,
+  "tex": "4k"
+ },
+ "c_basilosaurus": {
+  "tris": 50000,
+  "tex": "4k"
  }
 }

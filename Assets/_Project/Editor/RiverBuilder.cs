@@ -52,11 +52,12 @@ namespace Prehistoric.EditorTools
             var sc = EditorSceneManager.OpenScene(RiverScene); ProjectSetup.Run(); Mats(); var R = UnityEngine.Object.FindAnyObjectByType<River>(); foreach (var g in sc.GetRootGameObjects()) if (g.name is not ("World" or "Game" or "Sun" or "Look")) UnityEngine.Object.DestroyImmediate(g); foreach (var t in new[] { typeof(RiverRules), typeof(RiverHud), typeof(RiverCheck), typeof(RiverAir) }) UnityEngine.Object.DestroyImmediate(R.GetComponent(t)); while (R.transform.childCount > 0) UnityEngine.Object.DestroyImmediate(R.transform.GetChild(0).gameObject);
             R.GetComponent<Daylight>().Apply(); R.Apply(); GameRig.AddRiver(R); AssetDatabase.SaveAssets(); EditorSceneManager.SaveScene(sc); Title(); ProjectSetup.Build();
         }
+        public static void TitleMake() { Title(); ProjectSetup.Build(); }
         static void Title()
         {
             var sc = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single); var c = new GameObject("Eyes").AddComponent<Camera>(); c.clearFlags = CameraClearFlags.SolidColor; c.backgroundColor = Color.black; c.cullingMask = 0; c.gameObject.AddComponent<AudioListener>(); c.gameObject.AddComponent<UniversalAdditionalCameraData>().renderPostProcessing = false; var t = new GameObject("Title").AddComponent<Title>();
             Texture2D P(string n) { var p = "Assets/_Project/Art/Title/" + n + ".jpg"; var ti = AssetImporter.GetAtPath(p) as TextureImporter; if (ti == null) return null; if (ti.mipmapEnabled || ti.maxTextureSize != 2048) { ti.mipmapEnabled = false; ti.maxTextureSize = 2048; ti.npotScale = TextureImporterNPOTScale.None; ti.SaveAndReimport(); } return AssetDatabase.LoadAssetAtPath<Texture2D>(p); }
-            t.poster = P("poster"); t.stream = P("stream"); t.mouth = P("mouth"); EditorSceneManager.SaveScene(sc, TitleScene); EditorBuildSettings.scenes = ProjectSetup.Scenes.Where(File.Exists).Select(s => new EditorBuildSettingsScene(s, true)).ToArray();
+            t.poster = P("poster"); t.stream = P("stream"); t.mouth = P("estuary"); EditorSceneManager.SaveScene(sc, TitleScene); EditorBuildSettings.scenes = ProjectSetup.Scenes.Where(File.Exists).Select(s => new EditorBuildSettingsScene(s, true)).ToArray();
         }
 
         static void BedMesh()
