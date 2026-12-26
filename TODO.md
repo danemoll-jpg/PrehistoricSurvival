@@ -1,5 +1,14 @@
 # Active plan: Primal Legacy
 
+## Round 13 (planned 2026-12-26, version 0.13.0): the early ape
+Dan's order (2026-12-26): the early ape comes after the valley. Pictures from Dan: Ekembo, Hyainailouros.
+- Place: Rusinga Island, Kenya, about 18 million years ago: thick, many-storeyed forest with a dry season, at the foot of a volcano. Ekembo was about as heavy as a baboon, had no tail, and climbed on all fours along the branches with strong gripping hands.
+- **What is new against the treetops chapter:** you are heavy. No leaps through the thin twigs: thin branches bend, creak and break. You climb with your hands: left trigger = left hand, right trigger = right hand. Hold on, reach, pull; hang under a branch; let a bending branch carry you across a gap.
+- By day, in a group. Fruit ripens in another tree each day; the thicker your branch, the safer; the best fruit hangs on the thin ends.
+- Dangers, always announced first: the great hunter Hyainailouros under the trees (on the ground you are slow), a big eagle above (go under the leaves), a branch that breaks (it creaks first; a second hand saves you). The child that cannot cross: make a bridge with your own body.
+- The volcano smokes from the first day. Ending: ash falls, the group crosses the ground past the hunter's den to the next forest.
+- Evidence: forest and closed canopy (nature.com/articles/ncomms4236); tooth pits of creodonts and beak marks of birds of prey on these apes, and one place with several of them, perhaps a den (Kirsten Jenkins, nationalgeographic.com/science/article/hungry-carnivores-helped-create-kenyas-primate-fossil-record). Not known: which hunter made the marks. To be said on the closing page; still to look up: diet, tail, size of Hyainailouros.
+
 ## Round 12 (released 2026-12-26, version 0.12.0): one valley, played from both sides
 Dan (2026-12-26): play other animals of the same time, from their point of view, for example the sabre-toothed cat whose prey can be Australopithecus. Picked on a card: "Australopithecus and the cat". The early ape comes afterwards. Dan also asked how true the game is to what scientists know: stay close to the evidence where it does not hurt the fun, and say on the closing page what is debated.
 - Place: Hadar, Ethiopia, about 3.2 million years ago: a river with a strip of tall trees, marsh with sedges at a lake, open woodland, grass as tall as you. Known from there: Australopithecus afarensis (Lucy), three-toed horses, antelopes, monkeys, elephants, hippos, cats.

@@ -98,5 +98,15 @@
   "image": "c_dinofelis",
   "tris": 45000,
   "tex": "4k"
+ },
+ "c_ekembo": {
+  "image": "c_ekembo_clean",
+  "tris": 45000,
+  "tex": "4k"
+ },
+ "c_hyainailouros": {
+  "image": "c_hyainailouros",
+  "tris": 40000,
+  "tex": "4k"
  }
 }

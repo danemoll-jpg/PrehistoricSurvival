@@ -2,7 +2,8 @@
 import bpy, sys, os, shutil, numpy as np
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # a model that stands across: its middle line seen from above, nose first (from views.py)
-LINE={'c_dinofelis':[(-.71,-.80),(-.715,-.55),(-.715,-.30),(-.64,-.04),(-.47,.14),(-.22,.29),(.05,.42),(.25,.51),(.42,.57),(.68,.625),(.94,.67),(1.1,.70)]}
+LINE={'c_ekembo':[(.30,-.95),(.31,-.75),(.27,-.52),(.19,-.30),(.08,-.05),(-.03,.17),(-.14,.40),(-.24,.63),(-.32,.82),(-.38,.95)],'c_hyainailouros':[(.15,-.95),(.12,-.80),(.06,-.62),(.0,-.45),(-.02,-.2),(-.03,.05),(-.02,.3),(0,.5),(.06,.65),(.14,.80),(.22,.95)],
+  'c_dinofelis':[(-.71,-.80),(-.715,-.55),(-.715,-.30),(-.64,-.04),(-.47,.14),(-.22,.29),(.05,.42),(.25,.51),(.42,.57),(.68,.625),(.94,.67),(1.1,.70)]}
 for n in sys.argv[sys.argv.index('--')+1:]:
     bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=f"{R}/SourceArt/Meshy/{n}/model.glb"); ob=[o for o in bpy.data.objects if o.type=='MESH'][0]
     m=ob.matrix_world.copy(); ob.parent=None; ob.matrix_world=m; bpy.context.view_layer.objects.active=ob; ob.select_set(True); bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
