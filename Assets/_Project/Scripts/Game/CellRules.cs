@@ -23,14 +23,14 @@ namespace Prehistoric
         }
         /// <summary>Everything as the save says.</summary>
         public void Setup() { Drop.I.era = D.stage == 2 ? 1 : 0; Drop.I.Apply(); P.strong = D.stage > 0; P.collars = D.stage == 2; P.own.bits.Clear(); if (D.stage > 0) for (int i = 0; i < (D.stage == 2 ? 3 : 1); i++) P.own.Add(new Vector3(i == 1 ? .66f : -.62f + i * .1f, -.36f + i * .06f, .70f - i * .08f) * .6f, .05f, Inside[2]); P.SetCells(D.cells, false); hunter.Away(D.stage == 2 ? 16 : 10); }
-        string Aim() => D.stage == 0 ? Seeking ? "Something red is moving out there. Swallow it." : "Swim into the small ones and swallow them." : Ready ? D.stage == 1 ? "You are big enough to split in two." : "Split again, and hold on." : D.stage == 1 ? "Eat until you are big enough to split in two." : TooBig ? "One more time." : "Eat for all of you.";
+        string Aim() => D.stage == 0 ? Seeking ? "Something red is moving out there. Swallow it." : "Swim into the small ones and swallow them." : Ready ? D.stage == 1 ? "You are big enough to split in two." : "Split again, and hold on." : D.stage == 1 ? "Eat until you are big enough to split in two." : TooBig ? "One more time." : "Eat enough to feed all your cells.";
         void Say(string s) { Note = s; NoteT = 6; }
         public void Hunted() { met = true; Say($"A hunter has felt you. Swim away{(P.strong ? $", dash with {Pad.N("A", "Space")}," : "")} or hold still while it is far"); Sfx.Play("engulfer_near", .8f); P.Shake = .3f; Buzz(.3f, .1f, .3f); }
         public void Bulged() { Sfx.At("engulfer_reach", hunter.At, .9f, 60); P.Shake = .2f; }
         public void Caught() { Pulls = 0; HurtT = .6f; P.Shake = .8f; Sfx.Play("engulf", .9f); Buzz(.7f, .4f, .4f); }
         public void Escaped(int how) { if (!Dead) Say(how == 0 ? "You held still, and it lost you." : "It is too slow for you. It drifts away."); }
         public void Fails() { P.Shake = .6f; Sfx.Play("cell_free", .9f); Buzz(.4f, .3f, .3f); if (!D.done) Say("Its arm slides off. All of you together are too big to swallow."); Failed++; } public int Failed { get; private set; }
-        public void Swallowed() { if (Dead) return; D.health = 0; Dead = true; P.Locked = true; D.lives++; Card = "Swallowed.\nBut you had split many times before, and another of you swims on."; cardT = 5; }
+        public void Swallowed() { if (Dead) return; D.health = 0; Dead = true; P.Locked = true; D.lives++; Card = "You were swallowed.\nBut you had split many times before, so you carry on as one of the others."; cardT = 5; }
         void Again() { Dead = false; P.Locked = false; D.health = 1; hunter.Away(26); P.Place(Drop.I.Somewhere(Vector3.up * 12, 4, 30), Random.onUnitSphere); Save(); }
         void Buzz(float a, float b, float t) { Pad.Rumble(a, b); rumble = t; }
         public void Save() { if (Dead) return; try { Directory.CreateDirectory(Path.GetDirectoryName(file)); File.WriteAllText(file, JsonUtility.ToJson(D)); } catch (IOException e) { Debug.LogWarning("save: " + e.Message); } }

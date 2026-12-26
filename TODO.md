@@ -1,5 +1,15 @@
 # Active plan: Primal Legacy
 
+## Round 12 (planned 2026-12-26, version 0.12.0): one valley, played from both sides
+Dan (2026-12-26): play other animals of the same time, from their point of view, for example the sabre-toothed cat whose prey can be Australopithecus. Picked on a card: "Australopithecus and the cat". The early ape comes afterwards. Dan also asked how true the game is to what scientists know: stay close to the evidence where it does not hurt the fun, and say on the closing page what is debated.
+- Place: Hadar, Ethiopia, about 3.2 million years ago: a river with a strip of tall trees, marsh with sedges at a lake, open woodland, grass as tall as you. Known from there: Australopithecus afarensis (Lucy), three-toed horses, antelopes, monkeys, elephants, hippos, cats.
+- **Side 1, Australopithecus:** upright, eyes 1.2 m up, in a group with a child. Day: down from the sleeping tree, forage (figs, roots dug with a stick, sedge roots, eggs, termites), drink, back up before dark. The cat stalks in the grass. Answers, always announced first: stay in the group, stand still and look, call, throw stones together, climb. Ending: across the open plain to a new grove, the child carried.
+- **Side 2, Dinofelis:** same valley, same days. Stalk low in the grass, mind the wind, rush, hold; cubs to feed. Dangers: hunger, a kick or a stone that lames you, the group that sees you and drives you off together. Main prey: horses and antelopes, as the chemistry of its teeth says; the group is the hard, risky prey, never the only way.
+- Both sides end on the same evening, seen once from each.
+- Debated, to be said in the game: whether Dinofelis hunted Australopithecus (bones lie together in South African caves; carbon in the teeth points to grass eaters); how much afarensis still slept in trees; throwing stones and digging sticks are guesses.
+- Sources: pmc.ncbi.nlm.nih.gov/articles/PMC3696813 (diet at Hadar), maropeng.co.za/news/entry/dinofelis_hominid_hunter_or_misunderstood_feline, nhm.ac.uk/discover/australopithecus-afarensis-lucy-species.html.
+- Pictures there: australopithecus, dinofelis. Stand-in: the little horse, larger, as three-toed horse. To ask Dan for: an antelope, a big gelada monkey, an elephant.
+
 ## Round 8 (2026-12-25): the owl, the hunter and the horse from Dan's pictures
 - The owl and Vulpavus replace the stand-ins in the treetops. New: Sifrhippus, five of them with a foal, on the forest floor (`World/Herd.cs`). They graze, look up when the hunter is about, flee from the fire and from you, and harm nobody. From high up leaves hide them; you hear them.
 For Dan to check: size and look of the three, whether the horses should do more than live there.

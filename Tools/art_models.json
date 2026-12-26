@@ -88,5 +88,15 @@
  "c_basilosaurus": {
   "tris": 50000,
   "tex": "4k"
+ },
+ "c_australopithecus": {
+  "image": "c_australopithecus",
+  "tris": 45000,
+  "tex": "4k"
+ },
+ "c_dinofelis": {
+  "image": "c_dinofelis",
+  "tris": 45000,
+  "tex": "4k"
  }
 }

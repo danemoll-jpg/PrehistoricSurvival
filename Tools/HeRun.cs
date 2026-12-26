@@ -145,6 +145,13 @@ public static class HeRun
         [PreserveSig] int GetSessionInstanceIdentifier(out IntPtr id);
         [PreserveSig] int GetProcessId(out uint pid);
     }
+    [ComImport, Guid("87CE5498-68D6-44E5-9215-6DA47EF883D8"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    interface ISimpleAudioVolume
+    {
+        [PreserveSig] int SetMasterVolume(float level, IntPtr ctx); [PreserveSig] int GetMasterVolume(out float level); [PreserveSig] int SetMute(int mute, IntPtr ctx); [PreserveSig] int GetMute(out int mute);
+    }
+    /// <summary>Second lock on silence: Windows itself mutes the sound of the test program (and of no other), so even a crash cannot be heard.</summary>
+    public static bool MuteSessions = false;
     [ComImport, Guid("C02216F6-8C67-4B5B-9D00-D008E73E0064"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
     interface IAudioMeterInformation
     {
@@ -191,7 +198,7 @@ public static class HeRun
                                     if (spid != (uint)pid) continue;
                                     IntPtr idp; s.GetSessionInstanceIdentifier(out idp);
                                     string id = d + ":" + Marshal.PtrToStringUni(idp); Marshal.FreeCoTaskMem(idp);
-                                    if (seen.Add(id)) { meters[id] = (IAudioMeterInformation)s; AudioSessions++; }
+                                    if (seen.Add(id)) { meters[id] = (IAudioMeterInformation)s; AudioSessions++; if (MuteSessions) ((ISimpleAudioVolume)s).SetMute(1, IntPtr.Zero); }
                                 }
                             }
                         }

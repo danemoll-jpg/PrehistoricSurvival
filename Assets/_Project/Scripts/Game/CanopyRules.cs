@@ -39,7 +39,7 @@ namespace Prehistoric
         public void Hurt(float d, string how, Vector3 from) { if (Dead || hurtWait > 0 || Sleeping || Ending) return; D.health -= d * dmg; D.hits++; hurtWait = 1.6f; HurtT = 1; P.Shake = 1; Sfx.Play("squeal", .8f, .1f); Pad.Rumble(.9f, .7f); rumble = .35f; if (D.health <= 0) Die(how); }
         void Drain(float d, string how) { if (Dead) return; D.health -= d; HurtT = Mathf.Max(HurtT, .22f); if (D.health <= 0) Die(how); }
         void Die(string how) { if (Dead) return; D.health = 0; Dead = true; P.Locked = true; Card = $"{how}\nAnother of your kind sets out from the last sleeping hole.\nIt knows everything you had learned."; cardT = 5; }
-        void Again() { Dead = false; D.health = 1; D.lives++; D.food = Mathf.Max(.6f, D.food); D.hour = Dusk; foreach (var b in food) if (b.gone > 0) b.gone = .1f; Night(false); Card = null; cardT = 0; Say("The same night once more."); Save(); }
+        void Again() { Dead = false; D.health = 1; D.lives++; D.food = Mathf.Max(.6f, D.food); D.hour = Dusk; foreach (var b in food) if (b.gone > 0) b.gone = .1f; Night(false); Card = null; cardT = 0; Say("Try the same night again."); Save(); }
         public void Save() { if (Dead || Ending && !D.done) return; if (!Sleeping) { D.hour = D.night == 3 ? Dusk : Daylight.I.hour; D.at = P.Swims || Safe ? Vector3.zero : P.Feet; if (D.at == Vector3.zero && !Choosing && W.Den(P.Eye) != D.night - 1) D.at = P.Feet; } try { Directory.CreateDirectory(Path.GetDirectoryName(file)); File.WriteAllText(file, JsonUtility.ToJson(D)); } catch (IOException e) { Debug.LogWarning("save: " + e.Message); } }
         void OnApplicationQuit() { Save(); Pad.Rumble(0, 0); } void OnApplicationPause(bool p) { if (p && W) Save(); }
 

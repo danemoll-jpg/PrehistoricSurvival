@@ -14,6 +14,8 @@ if (-not $PidFile) { $PidFile = Join-Path $env:TEMP "prehistoric_pids.txt" }
 $procId = 0
 $code = -1
 try {
+    # Windows remembers a muted program by its path: only ever the test build, never the installed game or the Unity editor
+    [HeRun]::MuteSessions = ($Exe -replace "/", "\") -like "*\Builds\Next\PrimalLegacy.exe"
     $h = [HeRun]::Start((Resolve-Path $Exe).Path, $ArgList, [bool]$Console, [ref]$procId)
     Add-Content -Path $PidFile -Value "$(Get-Date -Format s) $procId $Exe"
     Write-Output "started PID $procId on WinSta0\$([HeRun]::TestDesktop), Below Normal priority"

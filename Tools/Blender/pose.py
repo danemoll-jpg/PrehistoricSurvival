@@ -1,0 +1,11 @@
+# tries the bones: bends them and takes a picture.  blender -b -P Tools/Blender/pose.py -- name out.jpg "bone:x,y,z bone:x,y,z ..." [az] [el]   (turns in degrees about the model's own axes: x = nodding, y = leaning, z = turning)
+import bpy,sys,os,math
+from mathutils import Vector,Matrix
+R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); a=sys.argv[sys.argv.index('--')+1:]; n,out,pose=a[:3]; az=float(a[3]) if len(a)>3 else 60; el=float(a[4]) if len(a)>4 else 10
+bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=f"{R}/Assets/_Project/Art/Animals/{n}/{n}.fbx"); ar=[o for o in bpy.data.objects if o.type=='ARMATURE'][0]; ob=[o for o in bpy.data.objects if o.type=='MESH'][0]
+for t in pose.split():
+    b,r=t.split(':'); r=[math.radians(float(x)) for x in r.split(',')]; pb=ar.pose.bones[b]; bpy.context.view_layer.update(); m=ar.matrix_world@pb.matrix; h=m.translation.copy(); q=Matrix.Rotation(r[2],4,'Z')@Matrix.Rotation(r[1],4,'Y')@Matrix.Rotation(r[0],4,'X'); pb.matrix=ar.matrix_world.inverted()@(Matrix.Translation(h)@q@Matrix.Translation(-h)@m); bpy.context.view_layer.update()
+g=ob.evaluated_get(bpy.context.evaluated_depsgraph_get()); P=[ob.matrix_world@v.co for v in g.data.vertices]; mn=Vector([min(p[i] for p in P) for i in range(3)]); mx=Vector([max(p[i] for p in P) for i in range(3)]); c=(mn+mx)/2; s=max(mx-mn)*1.05
+img=[f for f in os.listdir(f"{R}/SourceArt/Meshy") if f.startswith('c_'+n)]; sc=bpy.context.scene; sc.render.engine='BLENDER_WORKBENCH'; sc.display.shading.light='STUDIO'; sc.display.shading.color_type='SINGLE'; sc.display.shading.single_color=(.6,.5,.4); sc.display.shading.show_cavity=True; sc.render.resolution_x=sc.render.resolution_y=700; sc.render.image_settings.file_format='JPEG'
+cam=bpy.data.objects.new('c',bpy.data.cameras.new('c')); sc.collection.objects.link(cam); sc.camera=cam; cam.data.type='ORTHO'; cam.data.ortho_scale=s; cam.data.clip_end=1e4
+d=Vector((math.sin(math.radians(az))*math.cos(math.radians(el)),-math.cos(math.radians(az))*math.cos(math.radians(el)),math.sin(math.radians(el)))); cam.location=c+d*s*2; cam.rotation_euler=(-d).to_track_quat('-Z','Y').to_euler(); sc.render.filepath=os.path.abspath(out); bpy.ops.render.render(write_still=True); print('POSED',n)
