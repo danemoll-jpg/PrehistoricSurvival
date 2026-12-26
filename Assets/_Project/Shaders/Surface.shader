@@ -7,7 +7,7 @@ Shader "PS/Surface"
         _BaseA("Base",2D)="grey"{} _BaseN("Base normal",2D)="bump"{} _MossA("Moss",2D)="grey"{} _MossN("Moss normal",2D)="bump"{}
         _InA("Inside",2D)="grey"{} _InN("Inside normal",2D)="bump"{} _NestA("Nest",2D)="grey"{} _NestN("Nest normal",2D)="bump"{}
         _Scale("Tiles per unit: base, moss, inside, nest", Vector)=(0.22,0.3,0.2,0.2)
-        _Tint("Tint",Color)=(1,1,1,1) _MossTint("Moss tint",Color)=(1,1,1,1)
+        _Tint("Tint",Color)=(1,1,1,1) _MossTint("Moss tint",Color)=(1,1,1,1) _World("Laid straight in the world (things that never move)",Float)=0
     }
     SubShader
     {
@@ -17,7 +17,7 @@ Shader "PS/Surface"
         TEXTURE2D(_BaseA); TEXTURE2D(_BaseN); TEXTURE2D(_MossA); TEXTURE2D(_MossN); TEXTURE2D(_InA); TEXTURE2D(_InN); TEXTURE2D(_NestA); TEXTURE2D(_NestN);
         SAMPLER(sampler_BaseA);
         CBUFFER_START(UnityPerMaterial)
-        float4 _Scale; half4 _Tint, _MossTint;
+        float4 _Scale; half4 _Tint, _MossTint; half _World;
         CBUFFER_END
         struct A { float4 v:POSITION; float3 n:NORMAL; float4 t:TANGENT; half4 c:COLOR; float4 l:TEXCOORD0; float3 ax:TEXCOORD1; UNITY_VERTEX_INPUT_INSTANCE_ID };
         struct V { float4 cs:SV_POSITION; float3 wp:TEXCOORD0; half3 n:TEXCOORD1; half3 x:TEXCOORD2; half3 ax:TEXCOORD3; float4 l:TEXCOORD4; half4 c:COLOR; };
@@ -64,6 +64,7 @@ Shader "PS/Surface"
             }
             half4 frag(V i) : SV_Target
             {
+                if (_World > 0.5) { i.ax = half3(0, 1, 0); i.x = half3(1, 0, 0); i.l = float4(i.wp.x, -i.wp.z, i.wp.y, 1); }
                 half3 N = normalize(i.n), Z = normalize(i.ax), X = normalize(i.x - Z * dot(i.x, Z)), Y = cross(Z, X);
                 half3 w = abs(half3(dot(N, X), dot(N, Y), dot(N, Z))); w = pow(w, 6); w /= w.x + w.y + w.z; w = saturate(w - 0.03); w /= w.x + w.y + w.z;
                 float dist = distance(i.wp, _WorldSpaceCameraPos), near = saturate(1.4 - dist / 22);

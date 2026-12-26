@@ -16,7 +16,7 @@ namespace Prehistoric
         public void Rally(Vector3 at, float secs = 9) { bool was = Rallied; Danger = at; rally = Mathf.Max(rally, secs); if (!was) { Mobs++; Sfx.At("ape_mob", Centre + Vector3.up * 10, 1, 420); shout = 2.2f; Spotted?.Invoke(); } }
         public void Calm() { rally = 0; Alarm = 0; }
         /// <summary>Into the trees for the night.</summary>
-        public void ToBed(int notThis) { Asleep = true; var P = ValleyLand.I.perches; var free = Enumerable.Range(0, P.Length).Where(i => i != notThis && P[i].home).ToList(); foreach (var f in all) { if (f == child && childOff || free.Count == 0) continue; int k = free.OrderBy(i => (P[i].foot - f.At).sqrMagnitude).First(); free.Remove(k); f.perch = -1; bed[f] = k; f.Go(P[k].foot, 13); } } readonly Dictionary<Folk, int> bed = new Dictionary<Folk, int>();
+        public void ToBed(int notThis) { Asleep = true; var P = ValleyLand.I.perches; var free = Enumerable.Range(0, P.Length).Where(i => i != notThis && P[i].home).ToList(); foreach (var f in all) if (f.InTree) { free.Remove(f.perch); bed[f] = f.perch; } foreach (var f in all) { if (f.InTree || f == child && childOff || free.Count == 0) continue; int k = free.OrderBy(i => (P[i].foot - f.At).sqrMagnitude).First(); free.Remove(k); f.perch = -1; bed[f] = k; f.Go(P[k].foot, 13); } } readonly Dictionary<Folk, int> bed = new Dictionary<Folk, int>();
         public void InBed() { foreach (var kv in bed) if (!kv.Key.InTree) kv.Key.Sit(kv.Value); } public void Wake() { Asleep = false; bed.Clear(); foreach (var f in all) if (f.InTree) f.ClimbDown(); }
         void Update()
         {

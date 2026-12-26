@@ -47,5 +47,6 @@ def sedge():
 at = np.asarray(Image.open(P).convert("RGBA")).copy(); assert at.shape[0] == C*4
 for i, f in enumerate((tall, green, acacia, sedge)):
     im = np.asarray(f().convert("RGBa").resize((C, C), Image.LANCZOS).convert("RGBA")).copy(); im[:6] = 0; im[:, :6] = 0; im[:, -6:] = 0; al = im[..., 3]; ys, xs = np.where(al > 60); idx = nd.distance_transform_edt(al < 200, return_distances=False, return_indices=True)
+    g = im[..., :3].astype(float); g = g+(g@np.array([.3, .6, .1])[:, None]-g)*(.38, .16, .22, .15)[i]; im = np.dstack([np.clip(g, 0, 255).astype(np.uint8), al])   # sun-bleached, not golden
     at[3*C:, i*C:(i+1)*C] = np.dstack([im[..., :3][idx[0], idx[1]], al]); print(f.__name__, "half width used", round(2*max(C/2-xs.min(), xs.max()-C/2)/C, 2), "height", round((C-8-ys.min())/C, 2), "covered", round((al > 100).mean(), 2))
 Image.fromarray(at, "RGBA").save(P); v = Image.new("RGB", (C*4, C), (150, 175, 205)); r = Image.fromarray(at[3*C:], "RGBA"); v.paste(r, (0, 0), r); v.resize((1536, 384)).save(P.parents[4]/"local/savanna_leaves.jpg")

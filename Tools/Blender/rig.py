@@ -85,7 +85,7 @@ A={
   mid=[('hips',None,(.05,.0),(.04,.17)),('spine','hips',(.04,.17),(.04,.35)),('chest','spine',(.04,.35),(.04,.55)),('neck','chest',(.04,.55),(.01,.67)),('head','neck',(.01,.67),(-.02,.94))],
   pair=[('armU','chest',(.18,.06,.57),(.41,.05,.27)),('armL','armU',(.41,.05,.27),(.60,.015,-.035)),('hand','armL',(.60,.015,-.035),(.655,.0,-.14)),('fingers','hand',(.655,.0,-.14),(.70,-.015,-.255)),('thumb','hand',(.655,-.01,-.06),(.735,-.03,-.10)),
         ('legU','hips',(.10,.04,.03),(.17,.05,-.44)),('legL','legU',(.17,.05,-.44),(.165,.07,-.855)),('foot','legL',(.165,.07,-.855),(.17,-.20,-.925))]),
- 'dinofelis':dict(src='c_dinofelis_s',length=14,
+ 'dinofelis':dict(src='c_dinofelis_s',length=14,jaw=dict(hinge=(-1.045,.240),front=(-1.205,.2755),teeth=.0095,cx=.043,sabre=.052,whiskers=True),
   mid=[('hips',None,(.55,.26),(.25,.22)),('spine','hips',(.25,.22),(-.05,.20)),('chest','spine',(-.05,.20),(-.45,.22)),('neck','chest',(-.45,.22),(-.80,.33)),('head','neck',(-.80,.33),(-1.22,.36)),
        ('tail1','hips',(.62,.28),(.75,.15)),('tail2','tail1',(.75,.15),(.90,.0)),('tail3','tail2',(.90,.0),(1.05,-.08)),('tail4','tail3',(1.05,-.08),(1.19,-.02))],
   left=[('armU','chest',(.18,-.69,.18),(.20,-.53,-.13)),('armL','armU',(.20,-.53,-.13),(.18,-.71,-.48)),('hand','armL',(.18,-.71,-.48),(.17,-.93,-.63)),
@@ -127,14 +127,33 @@ def mouth(ob,j):
     if beak>-9: f=[q for q in b.faces if above(q.calc_center_median())<0 and min(v.co.y for v in q.verts)<beak+.02 and min(v.co.y for v in q.verts)>beak-.05 and all(v.co.z>.1 for v in q.verts)]; bmesh.ops.bisect_plane(b,geom=list({x for q in f for x in list(q.verts)+list(q.edges)}|set(f)),plane_co=Vector((0,beak,0)),plane_no=Vector((0,1,0)),dist=1e-5)
     def low(q): c=q.calc_center_median(); return above(c)<0 and c.y<hy and c.y>beak
     b.normal_update(); lower={q for q in b.faces if low(q)}; cut=[e for e in b.edges if len(e.link_faces)==2 and (e.link_faces[0] in lower)!=(e.link_faces[1] in lower) and (all(abs(above(v.co))<4e-4 for v in e.verts) or all(abs(v.co.y-beak)<4e-4 for v in e.verts))]
-    lay=b.verts.layers.int.new('jaw'); bmesh.ops.split_edges(b,edges=cut); lower={q for q in b.faces if low(q)}
+    if j.get('whiskers'): # they cross the line of the lips too: only the longest cut is the mouth, the rest stays whole and stays with the head
+        left=set(cut); parts=[]
+        while left:
+            st=[left.pop()]; part=[]
+            while st:
+                e=st.pop(); part.append(e)
+                for v in e.verts:
+                    for o in v.link_edges:
+                        if o in left: left.discard(o); st.append(o)
+            parts.append(part)
+        parts.sort(key=lambda q:-sum(e.calc_length() for e in q)); cut=parts[0]; print('cuts',[len(q) for q in parts][:12])
+    lay=b.verts.layers.int.new('jaw'); lips={tuple(v.co) for e in cut for v in e.verts}; bmesh.ops.split_edges(b,edges=cut); lower={q for q in b.faces if low(q)}
+    if j.get('whiskers'):
+        st=[q for q in lower if any(tuple(v.co) in lips for v in q.verts)]; seen=set(st)
+        while st:
+            q=st.pop()
+            for e in q.edges:
+                for o in e.link_faces:
+                    if o in lower and o not in seen: seen.add(o); st.append(o)
+        lower=seen
     for q in lower:
         for v in q.verts: v[lay]=1
     for k in (1,2):
         ob.data.materials.append(bpy.data.materials.new(['','gum','teeth'][k]))
     rim={0:[],1:[]}
     for v in b.verts:
-        if v.is_boundary and abs(above(v.co))<4e-4 and v.co.y<hy+.002 and v.co.y>beak-.002: rim[1 if any(q in lower for q in v.link_faces) else 0].append(v)
+        if v.is_boundary and abs(above(v.co))<4e-4 and v.co.y<hy+.002 and v.co.y>beak-.002 and (not j.get('whiskers') or tuple(v.co) in lips): rim[1 if any(q in lower for q in v.link_faces) else 0].append(v)
     for side in (0,1):
         r=rim[side]; L=sorted([v for v in r if v.co.x>0],key=lambda v:-v.co.y); Rr=sorted([v for v in r if v.co.x<=0],key=lambda v:v.co.y); ring=L+Rr; nv=[b.verts.new(v.co) for v in ring]
         for v in nv: v[lay]=side
@@ -154,10 +173,10 @@ def mouth(ob,j):
         q.material_index=1; q.smooth=True; bmesh.ops.triangulate(b,faces=[q])
         # teeth: along both edges, longer towards the front, a little inside the lip
         s=j['teeth']; front=min(v.co.y for v in ring); wide=lambda y,sg:min((v for v in ring if v.co.x*sg>0),key=lambda v:abs(v.co.y-y)).co.x; y=front+.006; i=0
-        while y<hy-.03:
+        while y<hy-(.085 if j.get('whiskers') else .03):
             t=(y-front)/(hy-front); h=s*(1.35-.6*t)*(1 if i%2 else .8)*(1.25 if .04<t<.16 else 1); w=h*.27
             for sg in (1,-1):
-                x=wide(y+(.003 if side else 0),sg); x-=sg*(w*1.25+.0008)
+                x=wide(y+(.003 if side else 0),sg); x-=sg*(w*1.25+(.005 if j.get('whiskers') else .0008))
                 if x*sg<.002: continue
                 yy=y+(s*.45 if side else 0); z=hz+(yy-hy)*(fz-hz)/(fy-hy); dn=1 if side else -1; c=Vector((x,yy,z)); tip=b.verts.new(c+Vector((0,h*.12,dn*h))); base=[b.verts.new(c+Vector((math.cos(a)*w*.8,math.sin(a)*w,-dn*.002))) for a in (0,1.047,2.094,3.142,4.189,5.236)]
                 for v in base+[tip]: v[lay]=side
@@ -165,6 +184,17 @@ def mouth(ob,j):
                     fc=b.faces.new((base[k],base[(k+1)%6],tip)); fc.normal_update(); fc.material_index=2
                     if fc.normal.dot(fc.calc_center_median()-c)<0: fc.normal_flip()
             y+=s*1.05; i+=1
+        if side==0 and 'sabre' in j: # the two long upper canines: bent back, seen outside the lower lip when the mouth is shut
+            H_=j['sabre']; yy=front+.022
+            for sg in (1,-1):
+                x=wide(yy,sg)-sg*.0015; z=hz+(yy-hy)*(fz-hz)/(fy-hy); rows=[]
+                for k in range(8):
+                    t=k/7; c=Vector((x-sg*.002*t,yy+.010*t*t,z+.012-(H_+.012)*t)); w=.0078*(1-t)**.62+.0004; row=[b.verts.new(c+Vector((math.cos(q)*w*.72,math.sin(q)*w,0))) for q in [m*math.pi/5 for m in range(10)]]; rows.append(row)
+                    for v in row: v[lay]=0
+                for k in range(7):
+                    for m in range(10):
+                        fc=b.faces.new((rows[k][m],rows[k+1][m],rows[k+1][(m+1)%10],rows[k][(m+1)%10])); fc.normal_update(); fc.material_index=2; fc.smooth=True
+                        if fc.normal.dot(fc.calc_center_median()-Vector((x,yy,fc.calc_center_median().z)))<0: fc.normal_flip()
     if beak>-9: # the front of the lower jaw behind the overhanging beak
         for side in (0,1):
             r=[v for v in b.verts if v.is_boundary and abs(v.co.y-beak)<4e-4 and above(v.co)<4e-4 and (any(q in lower for q in v.link_faces))==(side==1)]
@@ -205,7 +235,11 @@ for n in names:
         if sum(g.weight for g in v.groups)>.01: continue
         miss+=1; best=min(seg,key=lambda s:(v.co-(s[1]+(s[2]-s[1])*max(0,min(1,(v.co-s[1]).dot(s[2]-s[1])/(s[2]-s[1]).length_squared)))).length); (ob.vertex_groups.get(best[0]) or ob.vertex_groups.new(name=best[0])).add([v.index],1,'REPLACE')
     if 'jaw' in a:
-        jaw=mouth(ob,a['jaw']) # only now: the bones find their skin best on a closed mesh
+        cx=a['jaw'].get('cx',0) # a head that looks a little to one side: its middle is moved to 0 for the cutting
+        for v in ob.data.vertices: v.co.x-=cx
+        jaw=mouth(ob,a['jaw'])
+        for v in ob.data.vertices: v.co.x+=cx
+        # only now: the bones find their skin best on a closed mesh
         J=ob.vertex_groups.get('jaw') or ob.vertex_groups.new(name='jaw'); H=ob.vertex_groups['head']; hy=a['jaw']['hinge'][0]
         for v in ob.data.vertices:
             old=sum(g.weight for g in v.groups if g.group==J.index); J.remove([v.index])
