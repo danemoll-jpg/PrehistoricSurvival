@@ -52,11 +52,31 @@ Photorealistic full-body picture of a single adult Sifrhippus sandrae, the earli
 |---|---|---|
 | `c_indohyus.png` | back to the sea 1, you | done |
 | `c_ambulocetus.png` | back to the sea 1, the hunter; 2, you | done |
-| `c_dorudon.png` | back to the sea 3, you | made |
-| `c_basilosaurus.png` | back to the sea 3, the hunter | made |
+| `c_dorudon.png` | back to the sea 3, you | done |
+| `c_basilosaurus.png` | back to the sea 3, the hunter | done |
 | `c_ekembo.png`, `c_hyainailouros.png` | path to people, the early ape and its hunter | later |
-| `c_australopithecus.png`, `c_dinofelis.png` | path to people | later |
+| `c_australopithecus.png`, `c_dinofelis.png` | the valley, you on either side | done |
 | `c_homo_erectus.png` | path to people | later |
 | `c_ice_age_human.png`, `c_mammoth.png`, `c_cave_lion.png` | path to people, the ice age | later |
 
-Still wanted: 4 Lystrosaurus, 5 Broomistega, 6 Procolophon.
+## 11. The valley's horse: `c_eurygnathohippus.png` (replaces the enlarged tiny horse in the valley)
+```
+Photorealistic full-body picture of a single adult Eurygnathohippus, a three-toed horse of the African grasslands about three million years ago, the size of a small zebra, as a reference for making a 3D model. Slender horse body with long thin legs, on every foot one large hoof in the middle and one small hoofed toe on each side that does not touch the ground, long head with a broad square muzzle, upright ears, short stiff upright mane, tail with a tuft of long hair at the end. Short smooth coat, sandy brown with faint darker stripes on the shoulders and upper legs, pale belly and muzzle. Pose: standing still on level ground on all four legs, legs straight and clearly apart so that all four can be seen, head up, head and body facing the same way, mouth closed, tail hanging free of the legs. View: three-quarter view from the front, camera at the animal's shoulder height, no lens distortion. The whole animal is in the picture from nose to tail, with empty space all round. Plain light grey background, soft even studio light, sharp focus everywhere. No shadow on the ground, no base, no plinth, no plants, no other animals, no people, no text, no watermark. Square picture, at least 2048 x 2048 pixels.
+```
+
+## 12. The antelope: `c_antelope.png` (new prey for the cat)
+```
+Photorealistic full-body picture of a single adult male Aepyceros, an early impala of the African grasslands about three million years ago, as a reference for making a 3D model. Light slender body, long thin legs with narrow split hooves, slim neck, narrow head with large dark eyes and long pointed ears, two ridged horns that curve back, out and up, each horn thick enough to be modelled, short thin tail. Short smooth coat, reddish brown on the back, lighter fawn on the sides, white belly, thin black line on each thigh. Pose: standing still on level ground on all four legs, legs straight and clearly apart so that all four can be seen, head up, head and body facing the same way, mouth closed, tail hanging free of the legs. View: three-quarter view from the front, camera at the animal's shoulder height, no lens distortion. The whole animal is in the picture from nose to tail, with empty space all round. Plain light grey background, soft even studio light, sharp focus everywhere. No shadow on the ground, no base, no plinth, no plants, no other animals, no people, no text, no watermark. Square picture, at least 2048 x 2048 pixels.
+```
+
+## 13. The grass-eating monkey: `c_theropithecus.png` (company and an alarm for both sides)
+```
+Photorealistic full-body picture of a single adult male Theropithecus, a large ground-living relative of the gelada monkey from the African grasslands about three million years ago, as a reference for making a 3D model. Heavy body, strong arms a little longer than the legs, hands and feet with clear separate fingers and toes, short deep face with a rounded muzzle, heavy brow, small ears, bare pink patch of skin on the chest, thick mane over the shoulders kept short enough to show the shape of the arms, tail with a tuft at the end. Dark brown fur, paler on the chest and the inside of the arms. Pose: standing still on level ground on all four legs, legs straight and clearly apart so that all four can be seen, head up, head and body facing the same way, mouth closed, tail hanging free of the legs. View: three-quarter view from the front, camera at the animal's shoulder height, no lens distortion. The whole animal is in the picture from nose to tail, with empty space all round. Plain light grey background, soft even studio light, sharp focus everywhere. No shadow on the ground, no base, no plinth, no plants, no other animals, no people, no text, no watermark. Square picture, at least 2048 x 2048 pixels.
+```
+
+## 14. The elephant: `c_palaeoloxodon.png` (a giant to keep away from)
+```
+Photorealistic full-body picture of a single adult Palaeoloxodon recki, a very large straight-tusked elephant of East Africa about three million years ago, as a reference for making a 3D model. Tall high-shouldered body, thick straight pillar legs with rounded feet and visible toenails, big domed forehead with a ridge across it, medium-sized ears held a little away from the head, long trunk hanging straight down in front and not touching the legs, two long, nearly straight tusks pointing forward and slightly down, thin tail with a tuft. Wrinkled grey-brown skin, dusty, nearly hairless. Pose: standing still on level ground on all four legs, legs straight and clearly apart so that all four can be seen, head up, head and body facing the same way, mouth closed, tail hanging free of the legs. View: three-quarter view from the front, camera at the animal's shoulder height, no lens distortion. The whole animal is in the picture from nose to tail, with empty space all round. Plain light grey background, soft even studio light, sharp focus everywhere. No shadow on the ground, no base, no plinth, no plants, no other animals, no people, no text, no watermark. Square picture, at least 2048 x 2048 pixels.
+```
+
+Still wanted: 4 Lystrosaurus, 5 Broomistega, 6 Procolophon, 11 to 14 for the valley. The game works without all of them.

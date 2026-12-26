@@ -17,7 +17,7 @@ namespace Prehistoric
         public static void Heart(AudioSource a) => heart = a;
         protected override void Awake() { base.Awake(); for (int i = 0; i < 2; i++) { var a = src[i] = gameObject.AddComponent<AudioSource>(); a.loop = true; a.mute = GameArgs.Muted; a.volume = 0; a.spatialBlend = 0; a.priority = 0; a.ignoreListenerPause = true; } }
         void Change(string scene)
-        { swell = 0; string s = Song.TryGetValue(scene, out var x) ? x : null; if (s == now) return; now = s; Report(); was = Time.realtimeSinceStartup; low = 9; high = 0; var c = s == null || GameArgs.Has("-noSongs") ? null : Resources.Load<AudioClip>("Music/" + s); on = 1 - on; src[on].Stop(); src[on].clip = c; src[on].volume = 0; level = 0; if (c) src[on].Play(); }
+        { swell = 0; string s = Song.TryGetValue(scene, out var x) ? x : null; if (s == now) return; Report(); now = s; was = Time.realtimeSinceStartup; low = 9; high = 0; var c = s == null || GameArgs.Has("-noSongs") ? null : Resources.Load<AudioClip>("Music/" + s); on = 1 - on; src[on].Stop(); src[on].clip = c; src[on].volume = 0; level = 0; if (c) src[on].Play(); }
         void Update()
         {
             float dt = Mathf.Min(Time.unscaledDeltaTime, .1f); swell -= dt; bool page = now == "m_title", still = Time.timeScale == 0; float want = page ? 1 : still ? .5f : swell > 0 ? .8f : .42f; if (heart && !page && !still) want *= 1 - .85f * Mathf.Clamp01(heart.volume * 1.6f); level = Mathf.MoveTowards(level, want, dt * (want < level ? .5f : .16f)); float v = Volume / 10f; src[on].volume = level * Mathf.Pow(v, 1.5f); var o = src[1 - on]; if (o.isPlaying && (o.volume = Mathf.MoveTowards(o.volume, 0, dt * .5f)) <= 0) o.Stop();
