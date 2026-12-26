@@ -26,8 +26,8 @@ namespace Prehistoric
         {
             float dt = Mathf.Min(Time.deltaTime, .04f); if (dt <= 0) return; if (Grounded && seat) { Vector3 d = seat.TransformPoint(seatAt) - transform.position; if (d.sqrMagnitude < 25) transform.position += d; }
             tired -= dt; Seek(); for (int i = 0; i < 2; i++) Fingers(i, !Locked && tired <= 0 && (i == 0 ? Pad.Left : Pad.Right), dt);
-            if (Grounded && Up.y < .15f && !Holding && Stamina < .03f) { Grounded = false; air = 0; vel = Up * 6; }
-            on = null; bool was = Grounded; base.Update(); if (Grounded && Up.y < .25f) Stamina = Mathf.Max(0, Stamina - dt * .20f); // clinging to a trunk or under a limb is work
+            if (Grounded && Up.y < -.3f && !Holding && Stamina < .03f) { Grounded = false; air = 0; vel = Up * 6; }
+            on = null; bool was = Grounded; base.Update(); if (Grounded && Up.y < -.3f) Stamina = Mathf.Max(0, Stamina - dt * .20f); // clinging under a limb is work; a trunk always holds you, so that a tired ape can still get away
             if (Grounded && was && Holding) Tether();
             if (Grounded && on) { seat = on; seatAt = seat.InverseTransformPoint(transform.position); } else if (!Grounded) seat = null; Under = Grounded && seat ? seat.GetComponentInParent<Limber>() : null;
             Clamber(dt);

@@ -99,7 +99,7 @@ namespace Prehistoric
         void Hands()
         {
             Prompt = null; if (Card != null) return; var p = new List<string>(); Fruit f = null; float b = 11; foreach (var x in fruits) if (!x.gone) { float m = (x.at - P.Heart).magnitude; if (m < b) { b = m; f = x; } } if (f != null) { p.Add($"{Y}  Eat the fruit"); if (Pad.Eat) { f.gone = true; f.o.SetActive(false); D.eaten++; if (!(D.step == 4 && !f.low)) picks++; D.food = Mathf.Min(1, D.food + .13f); D.health = Mathf.Min(1, D.health + .04f); P.Stamina = Mathf.Min(1, P.Stamina + .3f); Sfx.Play("eat", .7f, .15f); GetHands()?.EatNow(); return; } }
-            if (D.step == 5 && cur == T4 && P.Grounded && !P.OnThin && P.Up.y > .6f && Height > 60 && Daylight.I.hour > 16) { p.Add($"{X}  Bend branches into a nest, and sleep"); if (Pad.Use) { Resting = true; restT = 0; P.Locked = true; Sfx.Play("branch_creak", .5f); hunter.Away(1e9f); eagle.Hold(1e6f); return; } } else if (Pad.Use) Call(); if (P.CanStep) p.Add($"{A}  Step on to the thin branch"); else if (P.CanCross) p.Add($"{A}  Step across to the other tree"); if (P.Holding && P.Grounded) p.Add($"{A}  Let your feet go and hang"); if (p.Count > 0) Prompt = string.Join("        ", p.Take(3));
+            if (D.step == 5 && (cur == T4 || W.Tree(W.Nearest(P.Feet)) == T4) && P.Grounded && Height > 60 && Daylight.I.hour > 16) { p.Add($"{X}  Bend branches into a nest, and sleep"); if (Pad.Use) { Resting = true; restT = 0; P.Locked = true; Sfx.Play("branch_creak", .5f); hunter.Away(1e9f); eagle.Hold(1e6f); return; } } else if (Pad.Use) Call(); if (P.CanStep) p.Add($"{A}  Step on to the thin branch"); else if (P.CanCross) p.Add($"{A}  Step across to the other tree"); if (P.Holding && P.Grounded) p.Add($"{A}  Let your feet go and hang"); if (p.Count > 0) Prompt = string.Join("        ", p.Take(3));
         }
         Paws paws; Paws GetHands() => paws ? paws : paws = FindAnyObjectByType<Paws>();
         void Call()
@@ -145,7 +145,7 @@ namespace Prehistoric
         }
         void Finish()
         {
-            Ending = true; P.Locked = true; Save(); D.done = true; hunter.Away(1e9f); try { File.WriteAllText(file, JsonUtility.ToJson(D)); } catch (IOException) { } Prompt = null; Card = null; NoteT = 0; cardT = 7; void R(string s, float t) => reel.Enqueue((s, t)); R("Behind you the ash covers the forest you were born in.\nIt lies soft and deep over the leaves, the fruit and the bones.", 7); R($"You ate {D.eaten} fruits, caught yourself {(D.saves == 1 ? "once" : D.saves + " times")} in a fall, and carried a child across a gap. {(D.lives == 1 ? "You came through it all." : $"{D.lives - 1} of the group did not see the new forest.")}", 7); R("Eighteen million years later, people will dig in that ash and find you.", 6);
+            Ending = true; P.Locked = true; Save(); D.done = true; hunter.Away(1e9f); try { File.WriteAllText(file, JsonUtility.ToJson(D)); } catch (IOException) { } Prompt = null; Card = null; NoteT = 0; cardT = 7; void R(string s, float t) => reel.Enqueue((s, t)); R("Behind you the ash covers the forest you were born in.\nIt lies soft and deep over the leaves, the fruit and the bones.", 7); R($"You ate {D.eaten} fruits{(D.saves == 0 ? "" : $", caught yourself {(D.saves == 1 ? "once" : D.saves + " times")} in a fall")}, and helped a child across a gap. {(D.lives == 1 ? "You came through it all." : $"{D.lives - 1} of the group did not see the new forest.")}", 7); R("Eighteen million years later, people will dig in that ash and find you.", 6);
         }
         void End(float dt)
         {
