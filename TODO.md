@@ -1,6 +1,6 @@
 # Active plan: Primal Legacy
 
-## Round 12 (planned 2026-12-26, version 0.12.0): one valley, played from both sides
+## Round 12 (built 2026-12-26, version 0.12.0): one valley, played from both sides
 Dan (2026-12-26): play other animals of the same time, from their point of view, for example the sabre-toothed cat whose prey can be Australopithecus. Picked on a card: "Australopithecus and the cat". The early ape comes afterwards. Dan also asked how true the game is to what scientists know: stay close to the evidence where it does not hurt the fun, and say on the closing page what is debated.
 - Place: Hadar, Ethiopia, about 3.2 million years ago: a river with a strip of tall trees, marsh with sedges at a lake, open woodland, grass as tall as you. Known from there: Australopithecus afarensis (Lucy), three-toed horses, antelopes, monkeys, elephants, hippos, cats.
 - **Side 1, Australopithecus:** upright, eyes 1.2 m up, in a group with a child. Day: down from the sleeping tree, forage (figs, roots dug with a stick, sedge roots, eggs, termites), drink, back up before dark. The cat stalks in the grass. Answers, always announced first: stay in the group, stand still and look, call, throw stones together, climb. Ending: across the open plain to a new grove, the child carried.
@@ -8,6 +8,10 @@ Dan (2026-12-26): play other animals of the same time, from their point of view,
 - Both sides end on the same evening, seen once from each.
 - Debated, to be said in the game: whether Dinofelis hunted Australopithecus (bones lie together in South African caves; carbon in the teeth points to grass eaters); how much afarensis still slept in trees; throwing stones and digging sticks are guesses.
 - Sources: pmc.ncbi.nlm.nih.gov/articles/PMC3696813 (diet at Hadar), maropeng.co.za/news/entry/dinofelis_hominid_hunter_or_misunderstood_feline, nhm.ac.uk/discover/australopithecus-afarensis-lucy-species.html.
+- **Built and checked by the test player:** both sides part by part and from beginning to end (Australopithecus about 9 minutes, cat about 6), silent, no errors, about 60 pictures a second.
+- **Music (Dan: a title song and a song for each era; eight songs from Dan):** `Core/Music.cs`, made equally loud and looped by `Tools/make_music.py` from `SourceArt/Music` (not in git). Soft in play, nearly gone when something hunts you, louder at big moments; own volume with up and down on the first page and the pause page. Any song may be missing.
+- **For Dan to check:** is the music too loud or too soft (nobody else has heard the mix)? Is the cat's hunt too easy? Do the two sides feel different enough? Steam Deck not tried.
+- Liberties: the digging stick, stones thrown together, the cat's cubs and how it feeds them, the enlarged little horse.
 - Pictures there: australopithecus, dinofelis. Stand-in: the little horse, larger, as three-toed horse. To ask Dan for: an antelope, a big gelada monkey, an elephant.
 
 ## Round 8 (2026-12-25): the owl, the hunter and the horse from Dan's pictures
