@@ -108,5 +108,10 @@
   "image": "c_hyainailouros",
   "tris": 40000,
   "tex": "4k"
+ },
+ "c_homo_erectus": {
+  "image": "c_homo_erectus",
+  "tris": 45000,
+  "tex": "4k"
  }
 }

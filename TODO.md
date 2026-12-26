@@ -1,5 +1,13 @@
 # Active plan: Primal Legacy
 
+## Round 14 (planned 2026-12-26, version 0.14.0): Homo erectus, the keeper of the fire
+- Place: a lake below a volcano in the Rift Valley, about 1 million years ago (after Olorgesailie, Kenya: thousands of hand axes, elephants, giant baboons). Tall, long legs, sweats, runs far.
+- What is new to play: 1. FIRE. Found burning after lightning, carried home as a torch, fed with wood, kept alive through the night and the rain. It lights the dark, keeps the cats off and cooks. 2. STONE. Strike flakes off a stone at the right spot and the right moment, the hand axe is better the better you strike; it cuts meat and wood. 3. THE LONG RUN. Animals are faster but overheat. Follow tracks at a steady pace, keep them moving, do not let them rest in the shade, drink before you go.
+- Story: morning at the lake with the group; make the hand axe; the storm and the burning tree; carry the fire home; first night, eyes round the fire; the long run; share the meat; the fire goes out in the rain and has to be fetched again; the walk out of the valley with the torch. Gift for modern humans.
+- Fair: every danger is announced; fire always wins against the cats; if the fire dies there is always a way to get it back; death costs a little time, never the tools.
+- Evidence: burnt bone and ash in Wonderwerk Cave, South Africa, about 1 million years old (Berna and others 2012). Older traces (Koobi Fora, 1.5 million) are disputed. Running prey down is an idea of Bramble and Lieberman (2004), seen in peoples of recent times, disputed for Homo erectus. The sewn leather clothes in the picture are a liberty: sewing is much younger. Say so on the last page.
+- Models: homo_erectus (picture is here). Antelope: picture 12, not here yet; the little horse (sifrhippus) can stand in for tests. Night hunter: Dinofelis is there.
+
 ## Round 13 (released 2026-12-26, version 0.13.0): the early ape
 Built and tested by the test player from beginning to end (`-chapter ape -new -part story`), never played by hand.
 - Code: `Player/Ape.cs` (hands on the triggers), `World/Limber.cs` (branches that bend and break), `World/Woods.cs`, `World/Cousins.cs` (the group), `Game/ApeRules.cs`, `Game/Hyain.cs`, `Game/BigEagle.cs`, tests `Game/ApeCheck.cs`; built by `Editor/ApeBuilder.cs` and `ApeRig.cs`.
