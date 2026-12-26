@@ -133,5 +133,20 @@
   "image": "c_elephant",
   "tris": 45000,
   "tex": "4k"
+ },
+ "c_ice_age_human": {
+  "image": "c_ice_age_human",
+  "tris": 45000,
+  "tex": "4k"
+ },
+ "c_mammoth": {
+  "image": "c_mammoth",
+  "tris": 45000,
+  "tex": "4k"
+ },
+ "c_cave_lion": {
+  "image": "c_cave_lion",
+  "tris": 45000,
+  "tex": "4k"
  }
 }

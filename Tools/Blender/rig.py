@@ -97,6 +97,26 @@ A={
   mid=[('hips',None,(.03,-.02),(.03,.14)),('spine','hips',(.03,.14),(.03,.34)),('chest','spine',(.03,.34),(.04,.60)),('neck','chest',(.04,.60),(.02,.70)),('head','neck',(.02,.70),(.0,.94))],
   pair=[('armU','chest',(.21,.05,.54),(.41,.06,.325)),('armL','armU',(.41,.06,.325),(.545,-.03,.125)),('hand','armL',(.545,-.03,.125),(.60,-.06,.03)),('fingers','hand',(.60,-.06,.03),(.635,-.075,-.085)),('thumb','hand',(.575,-.05,.09),(.655,-.07,.085)),
         ('legU','hips',(.10,.04,.0),(.135,.04,-.43)),('legL','legU',(.135,.04,-.43),(.19,.065,-.83)),('foot','legL',(.19,.065,-.83),(.19,-.17,-.925))]),
+ # the ice age: a modern human (1.68 m) in sewn furs, the mammoth, the cave lion
+ 'homo_sapiens':dict(src='c_ice_age_human',length=16.8,
+  mid=[('hips',None,(.01,-.02),(.01,.15)),('spine','hips',(.01,.15),(.01,.35)),('chest','spine',(.01,.35),(.02,.61)),('neck','chest',(.02,.61),(.0,.72)),('head','neck',(.0,.72),(-.02,.94))],
+  pair=[('armU','chest',(.17,.02,.55),(.345,.0,.335)),('armL','armU',(.345,.0,.335),(.485,-.045,.12)),('hand','armL',(.485,-.045,.12),(.545,-.085,.0)),('fingers','hand',(.545,-.085,.0),(.595,-.125,-.09)),('thumb','hand',(.52,-.07,.075),(.615,-.13,.015)),
+        ('legU','hips',(.09,.01,.0),(.16,.01,-.45)),('legL','legU',(.16,.01,-.45),(.21,.04,-.83)),('foot','legL',(.21,.04,-.83),(.225,-.17,-.925))]),
+ 'mammoth':dict(src='c_mammoth_s',length=44.6,stiff=lambda c:c.y<-.62 and abs(c.x)>.075,
+  mid=[('hips',None,(.78,.19),(.44,.27)),('spine','hips',(.44,.27),(.10,.305)),('chest','spine',(.10,.305),(-.19,.32)),('neck','chest',(-.19,.32),(-.36,.35)),('head','neck',(-.36,.35),(-.74,.26)),
+       ('trunk1','head',(-.775,.19),(-.88,-.06)),('trunk2','trunk1',(-.88,-.06),(-.935,-.25)),('trunk3','trunk2',(-.935,-.25),(-.97,-.46)),
+       ('tail1','hips',(1.0,.13),(1.10,-.07)),('tail2','tail1',(1.10,-.07),(1.16,-.26))],
+  left=[('armU','chest',(.17,-.12,.12),(.19,-.08,-.25)),('armL','armU',(.19,-.08,-.25),(.205,-.08,-.50)),('hand','armL',(.205,-.08,-.50),(.205,-.17,-.64)),
+        ('legU','hips',(.18,.72,.10),(.20,.74,-.25)),('legL','legU',(.20,.74,-.25),(.225,.80,-.50)),('foot','legL',(.225,.80,-.50),(.225,.74,-.64))],
+  right=[('armU','chest',(-.15,-.03,.12),(-.15,.0,-.25)),('armL','armU',(-.15,.0,-.25),(-.15,.0,-.50)),('hand','armL',(-.15,.0,-.50),(-.15,-.06,-.64)),
+        ('legU','hips',(-.11,.68,.10),(-.10,.70,-.25)),('legL','legU',(-.10,.70,-.25),(-.11,.715,-.50)),('foot','legL',(-.11,.715,-.50),(-.11,.63,-.64))]),
+ 'cave_lion':dict(src='c_cave_lion_s',length=25.5,jaw=dict(hinge=(-.930,.2775),front=(-1.055,.2425),teeth=.0085,sabre=.026,whiskers=True),
+  mid=[('hips',None,(.47,.30),(.22,.28)),('spine','hips',(.22,.28),(-.08,.27)),('chest','spine',(-.08,.27),(-.46,.27)),('neck','chest',(-.46,.27),(-.79,.38)),('head','neck',(-.79,.38),(-1.09,.35)),
+       ('tail1','hips',(.567,.277),(.71,.02)),('tail2','tail1',(.71,.02),(.79,-.10)),('tail3','tail2',(.79,-.10),(.90,-.22)),('tail4','tail3',(.90,-.22),(1.08,-.27))],
+  left=[('armU','chest',(.14,-.53,.12),(.155,-.50,-.17)),('armL','armU',(.155,-.50,-.17),(.15,-.50,-.50)),('hand','armL',(.15,-.50,-.50),(.16,-.66,-.61)),
+        ('legU','hips',(.11,.42,.18),(.15,.36,-.15)),('legL','legU',(.15,.36,-.15),(.12,.52,-.40)),('foot','legL',(.12,.52,-.40),(.14,.40,-.61))],
+  right=[('armU','chest',(-.14,-.53,.12),(-.155,-.53,-.17)),('armL','armU',(-.155,-.53,-.17),(-.12,-.55,-.50)),('hand','armL',(-.12,-.55,-.50),(-.14,-.66,-.61)),
+        ('legU','hips',(-.11,.36,.18),(-.16,.22,-.15)),('legL','legU',(-.16,.22,-.15),(-.17,.33,-.40)),('foot','legL',(-.17,.33,-.40),(-.19,.18,-.61))]),
  # the early ape: no tail; hands with fingers of their own, because you see them hold on
  'ekembo':dict(src='c_ekembo_s',length=7.6,blunt=.90,
   mid=[('hips',None,(.88,.50),(.55,.50)),('spine','hips',(.55,.50),(.12,.50)),('chest','spine',(.12,.50),(-.35,.54)),('neck','chest',(-.35,.54),(-.62,.62)),('head','neck',(-.62,.62),(-1.0,.55))],
@@ -277,6 +297,11 @@ for n in names:
     for v in ob.data.vertices:
         if sum(g.weight for g in v.groups)>.01: continue
         miss+=1; best=min(seg,key=lambda s:(v.co-(s[1]+(s[2]-s[1])*max(0,min(1,(v.co-s[1]).dot(s[2]-s[1])/(s[2]-s[1]).length_squared)))).length); (ob.vertex_groups.get(best[0]) or ob.vertex_groups.new(name=best[0])).add([v.index],1,'REPLACE')
+    if 'stiff' in a: # tusks never bend
+        for v in ob.data.vertices:
+            if a['stiff'](v.co):
+                for g in [x.group for x in v.groups]: ob.vertex_groups[g].remove([v.index])
+                ob.vertex_groups['head'].add([v.index],1,'REPLACE')
     if 'jaw' in a:
         cx=a['jaw'].get('cx',0) # a head that looks a little to one side: its middle is moved to 0 for the cutting
         for v in ob.data.vertices: v.co.x-=cx
