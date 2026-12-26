@@ -3,10 +3,18 @@ import bpy, sys, os, shutil, numpy as np
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # a model that stands across: its middle line seen from above, nose first (from views.py)
 LINE={'c_ekembo':[(.30,-.95),(.31,-.75),(.27,-.52),(.19,-.30),(.08,-.05),(-.03,.17),(-.14,.40),(-.24,.63),(-.32,.82),(-.38,.95)],'c_hyainailouros':[(.15,-.95),(.12,-.80),(.06,-.62),(.0,-.45),(-.02,-.2),(-.03,.05),(-.02,.3),(0,.5),(.06,.65),(.14,.80),(.22,.95)],
+  'c_elephant':[(.46,.90),(.28,.68),(.14,.47),(.05,.25),(-.05,.02),(-.14,-.17),(-.19,-.33),(-.205,-.55),(-.21,-.95)][::-1],'c_theropithecus':[(-.03,-.95),(.005,-.57),(0,0),(-.02,.43),(-.057,.63),(-.14,.78),(-.257,.88)],
   'c_dinofelis':[(-.71,-.80),(-.715,-.55),(-.715,-.30),(-.64,-.04),(-.47,.14),(-.22,.29),(.05,.42),(.25,.51),(.42,.57),(.68,.625),(.94,.67),(1.1,.70)]}
+# only the head is turned: everything above z0..z1 turns back about an upright axis (x, y) by so many degrees
+TWIST={'c_antelope':(.15,.36,-.01,-.43,35)}
 for n in sys.argv[sys.argv.index('--')+1:]:
     bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=f"{R}/SourceArt/Meshy/{n}/model.glb"); ob=[o for o in bpy.data.objects if o.type=='MESH'][0]
     m=ob.matrix_world.copy(); ob.parent=None; ob.matrix_world=m; bpy.context.view_layer.objects.active=ob; ob.select_set(True); bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+    if n in TWIST:
+        z0,z1,ax,ay,deg=TWIST[n]
+        for v in ob.data.vertices:
+            k=min(1,max(0,(v.co.z-z0)/(z1-z0))); k=k*k*(3-2*k)*np.radians(deg); x,y=v.co.x-ax,v.co.y-ay; v.co.x=ax*(1-k/np.radians(deg))+x*np.cos(k)-y*np.sin(k); v.co.y=ay+x*np.sin(k)+y*np.cos(k)
+        ob.data.use_auto_smooth=False; o=f"{R}/SourceArt/Meshy/{n}_s"; os.makedirs(o,exist_ok=True); bpy.ops.export_scene.gltf(filepath=o+"/model.glb",use_selection=True); print("TURNED",n); continue
     p=np.array([v.co for v in ob.data.vertices]); ys=np.linspace(p[:,1].min(),p[:,1].max(),24); cx=[]; cy=[]
     for a,b in zip(ys[:-1],ys[1:]):
         c=(a+b)/2; q=p[(p[:,1]>=a)&(p[:,1]<b)]; top=np.percentile(q[:,2],97); q=q[q[:,2]>(top-.12)]   # the back only: legs and whiskers do not count

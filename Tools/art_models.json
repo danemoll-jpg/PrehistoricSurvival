@@ -113,5 +113,25 @@
   "image": "c_homo_erectus",
   "tris": 45000,
   "tex": "4k"
+ },
+ "c_antelope": {
+  "image": "c_antelope",
+  "tris": 40000,
+  "tex": "4k"
+ },
+ "c_horse": {
+  "image": "c_horse",
+  "tris": 40000,
+  "tex": "4k"
+ },
+ "c_theropithecus": {
+  "image": "c_theropithecus_clean",
+  "tris": 45000,
+  "tex": "4k"
+ },
+ "c_elephant": {
+  "image": "c_elephant",
+  "tris": 45000,
+  "tex": "4k"
  }
 }

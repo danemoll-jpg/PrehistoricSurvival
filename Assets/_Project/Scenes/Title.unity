@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &407861401
+--- !u!1 &175829720
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,62 +127,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 407861403}
-  - component: {fileID: 407861402}
-  m_Layer: 0
-  m_Name: Title
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &407861402
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 407861401}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 873b5a9fd4247c24ea8b8e330eee3db1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Prehistoric.Title
-  icons: []
-  poster: {fileID: 2800000, guid: e0f8ff72118145c42b6fcaeb8306ed6d, type: 3}
-  stream: {fileID: 2800000, guid: b757729c79ffd0642a395305daa8233a, type: 3}
-  mouth: {fileID: 2800000, guid: 953ece8b29544fc43b3e5b0b65b9dbfe, type: 3}
-  sea: {fileID: 2800000, guid: dd492ec9822b1d643852b0c5c5fbbca6, type: 3}
-  valley: {fileID: 2800000, guid: dc35f1b36246ad449832c7f9a68f6fae, type: 3}
-  cat: {fileID: 2800000, guid: 989fbb8351cb91b46b4b8c302aa34fa5, type: 3}
-  ape: {fileID: 2800000, guid: 7f61253d8d194474f80d736ecd5e6e66, type: 3}
---- !u!4 &407861403
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 407861401}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &728936632
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 728936636}
-  - component: {fileID: 728936635}
-  - component: {fileID: 728936634}
-  - component: {fileID: 728936633}
+  - component: {fileID: 175829724}
+  - component: {fileID: 175829723}
+  - component: {fileID: 175829722}
+  - component: {fileID: 175829721}
   m_Layer: 0
   m_Name: Eyes
   m_TagString: Untagged
@@ -190,13 +138,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &728936633
+--- !u!114 &175829721
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 728936632}
+  m_GameObject: {fileID: 175829720}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
@@ -234,21 +182,21 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!81 &728936634
+--- !u!81 &175829722
 AudioListener:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 728936632}
+  m_GameObject: {fileID: 175829720}
   m_Enabled: 1
---- !u!20 &728936635
+--- !u!20 &175829723
 Camera:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 728936632}
+  m_GameObject: {fileID: 175829720}
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
@@ -293,13 +241,66 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!4 &728936636
+--- !u!4 &175829724
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 728936632}
+  m_GameObject: {fileID: 175829720}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &616341487
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 616341489}
+  - component: {fileID: 616341488}
+  m_Layer: 0
+  m_Name: Title
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &616341488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 616341487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 873b5a9fd4247c24ea8b8e330eee3db1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Prehistoric.Title
+  icons: []
+  poster: {fileID: 2800000, guid: e0f8ff72118145c42b6fcaeb8306ed6d, type: 3}
+  stream: {fileID: 2800000, guid: b757729c79ffd0642a395305daa8233a, type: 3}
+  mouth: {fileID: 2800000, guid: 953ece8b29544fc43b3e5b0b65b9dbfe, type: 3}
+  sea: {fileID: 2800000, guid: dd492ec9822b1d643852b0c5c5fbbca6, type: 3}
+  valley: {fileID: 2800000, guid: dc35f1b36246ad449832c7f9a68f6fae, type: 3}
+  cat: {fileID: 2800000, guid: 989fbb8351cb91b46b4b8c302aa34fa5, type: 3}
+  ape: {fileID: 2800000, guid: 7f61253d8d194474f80d736ecd5e6e66, type: 3}
+  lake: {fileID: 0}
+--- !u!4 &616341489
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 616341487}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -312,5 +313,5 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 728936636}
-  - {fileID: 407861403}
+  - {fileID: 175829724}
+  - {fileID: 616341489}
