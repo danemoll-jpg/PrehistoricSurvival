@@ -1,7 +1,7 @@
 // Many small silver fish drawn at once; each bends as it swims, and flashes when its side catches the light.
 Shader "PS/Fish"
 {
-    Properties { _MainTex("Colour",2D)="white"{} _Tint("Tint",Color)=(1,1,1,1) _Bend("Bend: size, waves, speed",Vector)=(0.10,3.4,15,0) }
+    Properties { _MainTex("Colour",2D)="white"{} _Tint("Tint",Color)=(1,1,1,1) _Bend("Bend: size, waves, speed",Vector)=(0.055,7,15,0) }
     SubShader
     {
         Tags{"RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" "Queue"="Geometry"}
@@ -19,7 +19,7 @@ Shader "PS/Fish"
             #if defined(UNITY_INSTANCING_ENABLED)
             id = unity_InstanceID;
             #endif
-            i.v.x += sin(_Time.y * _Bend.z + id * 1.7 + i.v.z * _Bend.y) * _Bend.x * saturate(0.6 - i.v.z); o.wp = TransformObjectToWorld(i.v.xyz); o.cs = TransformWorldToHClip(o.wp); o.n = TransformObjectToWorldNormal(i.n); o.uv = i.uv; o.h = frac(id * 0.618); return o; }
+            i.v.x += sin(_Time.y * _Bend.z + id * 1.7 + i.v.z * _Bend.y) * _Bend.x * saturate(0.35 - i.v.z); o.wp = TransformObjectToWorld(i.v.xyz); o.cs = TransformWorldToHClip(o.wp); o.n = TransformObjectToWorldNormal(i.n); o.uv = i.uv; o.h = frac(id * 0.618); return o; }
         ENDHLSL
         Pass
         {
