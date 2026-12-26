@@ -98,10 +98,19 @@ A={
        ('tail1','hips',(.20,.06),(.38,.05)),('tail2','tail1',(.38,.05),(.56,.02)),('tail3','tail2',(.56,.02),(.74,.0)),('tail4','tail3',(.74,.0),(.95,-.005))],
   pair=[('armU','chest',(.10,-.42,.04),(.15,-.38,-.05)),('armL','armU',(.15,-.38,-.05),(.17,-.47,-.19)),('hand','armL',(.17,-.47,-.19),(.19,-.57,-.235)),
         ('legU','hips',(.10,.09,.06),(.15,.18,-.09)),('legL','legU',(.15,.18,-.09),(.17,.17,-.20)),('foot','legL',(.17,.17,-.20),(.24,.05,-.235))]),
+ 'dorudon':dict(src='c_dorudon',length=50,jaw=dict(hinge=(-.690,.0945),front=(-.943,.089),teeth=.011),
+  mid=[('hips',None,(.10,.07),(-.10,.06)),('spine','hips',(-.10,.06),(-.28,.055)),('chest','spine',(-.28,.055),(-.46,.06)),('neck','chest',(-.46,.06),(-.62,.08)),('head','neck',(-.62,.08),(-.95,.095)),
+       ('tail1','hips',(.14,.07),(.32,.07)),('tail2','tail1',(.32,.07),(.50,.065)),('tail3','tail2',(.50,.065),(.66,.05)),('tail4','tail3',(.66,.05),(.82,.045)),('tail5','tail4',(.82,.045),(.95,.08))],
+  pair=[('armU','chest',(.11,-.39,.02),(.23,-.37,-.06)),('armL','armU',(.23,-.37,-.06),(.35,-.35,-.13)),('hand','armL',(.35,-.35,-.13),(.47,-.33,-.20))]),
+ 'basilosaurus':dict(src='c_basilosaurus',length=160,jaw=dict(hinge=(-.781,.007),front=(-.930,-.037),have=True), # its picture has the mouth open already
+  mid=[('hips',None,(.12,.05),(-.10,.045)),('spine','hips',(-.10,.045),(-.32,.04)),('chest','spine',(-.32,.04),(-.54,.04)),('neck','chest',(-.54,.04),(-.70,.05)),('head','neck',(-.70,.05),(-.95,.01)),
+       ('tail1','hips',(.16,.05),(.34,.05)),('tail2','tail1',(.34,.05),(.50,.055)),('tail3','tail2',(.50,.055),(.66,.055)),('tail4','tail3',(.66,.055),(.84,.06)),('tail5','tail4',(.84,.06),(.95,.08))],
+  pair=[('armU','chest',(.10,-.49,.01),(.20,-.485,-.05)),('armL','armU',(.20,-.485,-.05),(.29,-.48,-.10)),('hand','armL',(.29,-.48,-.10),(.39,-.47,-.14))]),
 }
 def mouth(ob,j):
     """Cuts the lower jaw free along the line of the lips, closes both halves with gum and sets teeth. Material slots: 0 skin, 1 gum, 2 teeth. Returns {vertex: weight of the jaw}."""
     import bmesh; hy,hz=j['hinge']; fy,fz=j['front']; b=bmesh.new(); b.from_mesh(ob.data); d=Vector((0,fy-hy,fz-hz)).normalized(); up=Vector((0,-d.z,d.y)); up=up if up.z>0 else -up; at=Vector((0,hy,hz)); above=lambda c:(c-at).dot(up)
+    if j.get('have'): W={v.index:(lambda t:t*t*(3-2*t))(max(0,min(1,(hy-v.co.y)/.045))) for v in b.verts if v.co.y<hy and above(v.co)<0}; b.free(); print('JAW ready made',len(W)); return W
     f=[q for q in b.faces if min(v.co.y for v in q.verts)<hy and min(v.co.z for v in q.verts)<hz+.05 and all(v.co.y<hy+.03 for v in q.verts)]; g=list({x for q in f for x in list(q.verts)+list(q.edges)}|set(f)); bmesh.ops.bisect_plane(b,geom=g,plane_co=at,plane_no=up,dist=1e-5); beak=j.get('beak',-9)
     if beak>-9: f=[q for q in b.faces if above(q.calc_center_median())<0 and min(v.co.y for v in q.verts)<beak+.02 and min(v.co.y for v in q.verts)>beak-.05 and all(v.co.z>.1 for v in q.verts)]; bmesh.ops.bisect_plane(b,geom=list({x for q in f for x in list(q.verts)+list(q.edges)}|set(f)),plane_co=Vector((0,beak,0)),plane_no=Vector((0,1,0)),dist=1e-5)
     def low(q): c=q.calc_center_median(); return above(c)<0 and c.y<hy and c.y>beak

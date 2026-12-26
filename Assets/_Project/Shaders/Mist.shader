@@ -48,7 +48,7 @@ Shader "Hidden/PS/Mist"
                     for (int s = 0; s < N; s++)
                     {
                         float f = (s + j) / N, t = we * f * f, nxt = we * ((s + 1.0) / N) * ((s + 1.0) / N), dt = nxt - prev; prev = nxt; float3 p = o + d * t; float dep = _PsWater.x - p.y;
-                        float dens = _PsMurk.w * (0.65 + 0.7 * Noise(p * 0.09 + float3(0, _Time.y * 0.05, _Time.y * 0.15))); float2 q = p.xz + sd.xz / sd.y * dep; // where this light came in through the surface
+                        float dens = _PsMurk.w * (0.65 + 0.7 * Noise(p * 0.09 + float3(0, _Time.y * 0.05, _Time.y * 0.15))); float2 q = p.xz + sd.xz / sd.y * dep; q *= lerp(1, 0.16, _PsSea.x); // where this light came in through the surface
                         float ray = PsNoise2(q * 0.55 + _Time.y * 0.35) * PsNoise2(q * 0.21 - _Time.y * 0.22); ray = saturate(ray * 3.2 - 0.55); half sh = MainLightRealtimeShadow(TransformWorldToShadowCoord(p));
                         float a = 1 - exp(-dens * dt), lit = exp(-dep * _PsWater.y * 1.2); sum += T * a * lit * (_MistSun.rgb * _PsMurk.rgb * (ph * sh * ray * 2.4 + 0.10) + _PsMurk.rgb * _PsAmbTop.rgb * 0.42); T *= 1 - a;
                     }

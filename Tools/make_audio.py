@@ -5,6 +5,20 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(ROOT, "Assets", "_Project", "Resources", "Sfx"); MAN = os.path.join(ROOT, "Tools", "audio_manifest.json")
 # name: (what it sounds like, seconds, loop, loudness LUFS, variations)
 S = {
+ "sea_deep": ("deep under water in a wide warm ocean: soft low muffled rumble, slow surge of water, faint crackle of tiny shrimps far away, calm, spacious, steady, no music, no whales", 20, 1, -26, 1),
+ "sea_top": ("floating at the surface of the open ocean on a calm warm day: small waves slapping and lapping softly, light wind, no gulls, no people, steady", 20, 1, -26, 1),
+ "sea_rush": ("water rushing fast past the ears of a swimming dolphin, under water, steady smooth muffled stream, no bubbles bursting, no music", 12, 1, -24, 1),
+ "sea_leap": ("a dolphin bursting up out of the sea at speed: a sharp wet burst of water and spray, then drops falling", 1.4, 0, -17, 2),
+ "sea_crash": ("a whale falling back into the sea after a leap: one huge heavy splash, deep boom, water raining down", 2.4, 0, -13, 2),
+ "sea_whoosh": ("something gigantic rushing past very close under water, deep fast whoosh with a trail of bubbles", 1.6, 0, -14, 2),
+ "sea_thud": ("a heavy body ramming into a huge animal under water, one deep dull thud, muffled", 1.0, 0, -13, 2),
+ "sea_gulp": ("a dolphin snapping up a whole mouthful of small fish under water, several quick crunches and a swirl of bubbles", 1.0, 0, -17, 3),
+ "titan_groan": ("a gigantic sea monster groaning far away in the deep ocean, one long very low swelling growl, ominous, under water, no music", 4.0, 0, -16, 3),
+ "titan_charge": ("a gigantic sea animal roaring under water just before it attacks: a rising deep guttural bellow, bubbles, close, terrifying, no music", 2.0, 0, -12, 2),
+ "titan_hurt": ("a gigantic sea animal grunting in pain under water, one short deep bellow, bubbles", 1.4, 0, -14, 2),
+ "whale_call": ("a young whale calling its family under water: two rising clear moaning notes, far echo in the ocean, natural, no music", 2.6, 0, -16, 2),
+ "kin_song": ("a medium sized whale answering under water: one short soft creaking moan, warm, some distance away, natural, no music", 2.0, 0, -19, 4),
+ "whale_song": ("humpback whales singing slowly in the distance at night in a deep ocean, long gentle moans with echo, peaceful, steady, no music", 22, 1, -24, 1),
  "bull_roar": ("a huge bull crocodile bellowing low in the water, deep rumbling threatening roar, open jaws, close, natural, no music", 2.2, 0, -14, 2),
  "horse_squeal": ("a small pony squealing in sudden fright, one short high whinny scream, outdoors", 1.2, 0, -16, 2),
  "indo_squeal": ("a small deer crying out in sudden fright, one short high bleat, outdoors, close", 1.0, 0, -16, 2),

@@ -63,7 +63,7 @@ namespace Prehistoric.EditorTools
         public static void Build()
         {
             Name(); AssetDatabase.SaveAssets(); string dir = Path.GetFullPath(System.Environment.GetEnvironmentVariable("PS_BUILD") ?? "Builds/Windows"); Directory.CreateDirectory(dir);
-            var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = System.Array.FindAll(Scenes, File.Exists), locationPathName = dir + "/PrimalLegacy.exe", target = BuildTarget.StandaloneWindows64 });
+            var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = System.Array.FindAll(System.Environment.GetEnvironmentVariable("PS_SEA") == null ? Scenes : System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Append(Scenes, "Assets/_Project/Scenes/Sea.unity")), File.Exists), locationPathName = dir + "/PrimalLegacy.exe", target = BuildTarget.StandaloneWindows64 });
             if (File.Exists("Builds/Launcher/PrehistoricSurvival.exe")) File.Copy("Builds/Launcher/PrehistoricSurvival.exe", dir + "/PrehistoricSurvival.exe", true); Directory.CreateDirectory(dir + "/Artwork"); foreach (var f in Directory.GetFiles("SourceArt/Title/Artwork")) File.Copy(f, dir + "/Artwork/" + Path.GetFileName(f), true);
             File.WriteAllText(dir + "/BUILD_INFO.txt", $"Primal Legacy {GameVersion.Version} (build {GameVersion.Build}), {r.summary.result}\n"); Debug.Log($"BUILD {r.summary.result} errors {r.summary.totalErrors} size {r.summary.totalSize / 1048576} MB in {r.summary.totalTime.TotalSeconds:0} s"); if (Application.isBatchMode) EditorApplication.Exit(r.summary.result == BuildResult.Succeeded ? 0 : 1);
         }

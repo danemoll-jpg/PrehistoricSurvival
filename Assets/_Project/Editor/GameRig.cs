@@ -16,7 +16,7 @@ namespace Prehistoric.EditorTools
         {
             foreach (var f in Directory.GetFiles(Art + "Animals", "*.png", SearchOption.AllDirectories).Concat(Directory.GetFiles(Art + "Food", "*.png", SearchOption.AllDirectories)))
             {
-                var p = f.Replace('\\', '/'); var ti = (TextureImporter)AssetImporter.GetAtPath(p); if (ti == null) continue; bool n = p.EndsWith("_n.png"), r = p.EndsWith("_r.png"); var want = n ? TextureImporterType.NormalMap : TextureImporterType.Default; int size = p.Contains("Food") ? 512 : r ? 1024 : p.EndsWith("ambulocetus_a.png") ? 4096 : 2048;
+                var p = f.Replace('\\', '/'); var ti = (TextureImporter)AssetImporter.GetAtPath(p); if (ti == null) continue; bool n = p.EndsWith("_n.png"), r = p.EndsWith("_r.png"); var want = n ? TextureImporterType.NormalMap : TextureImporterType.Default; int size = p.Contains("Food") ? 512 : r ? 1024 : p.EndsWith("ambulocetus_a.png") || p.EndsWith("dorudon_a.png") || p.EndsWith("basilosaurus_a.png") ? 4096 : 2048;
                 if (ti.textureType == want && ti.sRGBTexture == !(n || r) && ti.maxTextureSize == size) continue; ti.textureType = want; ti.sRGBTexture = !(n || r); ti.maxTextureSize = size; ti.anisoLevel = 4; ti.wrapMode = p.Contains("snake") ? TextureWrapMode.Clamp : TextureWrapMode.Repeat; ti.textureCompression = TextureImporterCompression.CompressedHQ; ti.SaveAndReimport();
             }
             foreach (var f in Directory.GetFiles(Art, "*.fbx", SearchOption.AllDirectories))

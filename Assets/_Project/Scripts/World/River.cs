@@ -22,9 +22,10 @@ namespace Prehistoric
         }
         public void Apply()
         {
-            if (surface) surface.position = new Vector3(0, level, 0); float day = Daylight.I ? Mathf.InverseLerp(5.4f, 7.5f, Daylight.I.hour) * Mathf.InverseLerp(20.2f, 18, Daylight.I.hour) : 1; Shader.SetGlobalVector("_PsWater", new Vector4(level, .040f, 2.1f * day, 1)); Shader.SetGlobalVector("_PsMurk", new Vector4(tint.x, tint.y, tint.z, murk)); Shader.SetGlobalVector("_PsDry", new Vector4(-level, 0, 0, 0)); Shader.SetGlobalVectorArray(Rings, rings);
+            if (surface) surface.position = new Vector3(0, level, 0); float day = Daylight.I ? Mathf.InverseLerp(5.4f, 7.5f, Daylight.I.hour) * Mathf.InverseLerp(20.2f, 18, Daylight.I.hour) : 1; Shader.SetGlobalVector("_PsWater", new Vector4(level, fade, 2.1f * day, 1)); Shader.SetGlobalVector("_PsSea", new Vector4(sea, 0, 0, 0)); Shader.SetGlobalVector("_PsMurk", new Vector4(tint.x, tint.y, tint.z, murk)); Shader.SetGlobalVector("_PsDry", new Vector4(-level, 0, 0, 0)); Shader.SetGlobalVectorArray(Rings, rings);
         }
-        public float murk = .036f; public Vector3 tint = new Vector3(.40f, .37f, .17f);
+        /// <summary>How fast the light goes with the depth; 1 in the open sea.</summary>
+        public float fade = .040f, sea; public float murk = .036f; public Vector3 tint = new Vector3(.40f, .37f, .17f);
         public void Ring(Vector3 p, float k) { rings[ring] = new Vector4(p.x, p.z, 0, k); ring = (ring + 1) % 10; }
         /// <summary>Height of the ground, whether under water or not.</summary>
         public float Bed(float x, float z)

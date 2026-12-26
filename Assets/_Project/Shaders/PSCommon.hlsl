@@ -9,6 +9,7 @@ half4 _PsSeason, _PsSeason2; // autumn, frost, share of leaves gone, burnt; spri
 half4 _PsWet;     // x = how wet everything is
 
 float4 _PsWater;  // the river: height of its surface, how fast light fades, strength of the moving light patterns, 1 = there is water (0 in the forest)
+float4 _PsSea;    // x = 1 in the open sea: longer waves, wider nets of light
 half4 _PsMurk;    // colour of the murk, density
 float PsHash(float2 p) { p = frac(p * float2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return frac((p.x + p.y) * p.x * 17.13); }
 float PsNoise2(float2 x) { float2 i = floor(x), f = frac(x); f = f * f * (3 - 2 * f); return lerp(lerp(PsHash(i), PsHash(i + float2(1, 0)), f.x), lerp(PsHash(i + float2(0, 1)), PsHash(i + float2(1, 1)), f.x), f.y); }
@@ -22,7 +23,7 @@ half PsCaustic(float2 p, float t)
 half3 PsSunk(half3 rgb, float3 wpos, half3 n)
 {
     float dep = _PsWater.x - wpos.y; if (_PsWater.w < 0.5 || dep <= 0) return rgb;
-    float3 L = _MainLightPosition.xyz; float2 q = wpos.xz - L.xz / max(L.y, 0.35) * dep; half c = PsCaustic(q * 0.42, _Time.y * 0.55) * saturate(n.y * 0.8 + 0.35) * exp(-dep * 0.05);
+    float3 L = _MainLightPosition.xyz; float2 q = wpos.xz - L.xz / max(L.y, 0.35) * dep; half c = PsCaustic(q * lerp(0.42, 0.15, _PsSea.x), _Time.y * 0.55) * saturate(n.y * 0.8 + 0.35) * exp(-dep * lerp(0.05, 0.014, _PsSea.x));
     return rgb * exp(-dep * _PsWater.y * half3(1.35, 1.0, 1.7)) * (0.72 + c * _PsWater.z);
 }
 half3 PsAmbient(half3 n) { return n.y > 0 ? lerp(_PsAmbMid.rgb, _PsAmbTop.rgb, n.y) : lerp(_PsAmbMid.rgb, _PsAmbLow.rgb, -n.y); }
