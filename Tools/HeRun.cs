@@ -160,21 +160,21 @@ public static class HeRun
 
     static Thread _meter; static volatile bool _metering;
     /// <summary>Loudest peak (0..1) any audio session of the process reached while metered.</summary>
-    public static float AudioPeak;
+    public static float AudioPeak; /* when it was loud, and whether Windows had it muted then */ public static string AudioLoud = "";
     /// <summary>How many of the process's audio sessions were found, and how many meter readings were taken.</summary>
     public static int AudioSessions, AudioReadings;
     public static string AudioError = "";
 
     public static void StartAudioMeter(int pid)
     {
-        _metering = true; AudioPeak = 0; AudioSessions = 0; AudioReadings = 0; AudioError = "";
+        _metering = true; AudioPeak = 0; AudioLoud = ""; AudioSessions = 0; AudioReadings = 0; AudioError = "";
         _meter = new Thread(() =>
         {
             try
             {
                 var en = (IMMDeviceEnumerator)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid("BCDE0395-E52F-467C-8E3D-C4579291692E")));
                 var meters = new Dictionary<string, IAudioMeterInformation>();
-                var seen = new HashSet<string>();
+                var seen = new HashSet<string>(); var began = DateTime.Now;
                 int tick = 0;
                 while (_metering)
                 {
@@ -205,7 +205,7 @@ public static class HeRun
                     }
                     foreach (var m in meters.Values)
                     {
-                        float p; if (m.GetPeakValue(out p) == 0) { AudioReadings++; if (p > AudioPeak) AudioPeak = p; }
+                        float p; if (m.GetPeakValue(out p) == 0) { AudioReadings++; if (p > .0005f && AudioLoud.Split(';').Length < 12) { int mu = -1; float mv = -1; try { ((ISimpleAudioVolume)m).GetMute(out mu); ((ISimpleAudioVolume)m).GetMasterVolume(out mv); } catch { } AudioLoud += string.Format("{0:HH:mm:ss.fff} ({1:0.0} s in) {2:0.000}, muted by Windows {3}, volume {4:0.00}; ", DateTime.Now, (DateTime.Now - began).TotalSeconds, p, mu, mv); } if (p > AudioPeak) AudioPeak = p; }
                     }
                     Thread.Sleep(20);
                 }

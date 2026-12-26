@@ -37,6 +37,7 @@ finally {
 }
 $err = if ([HeRun]::AudioError) { " error: $([HeRun]::AudioError)" } else { "" }
 Write-Output ("AUDIO PEAK {0:0.000000} (audio sessions {1}, meter readings {2}){3}" -f [HeRun]::AudioPeak, [HeRun]::AudioSessions, [HeRun]::AudioReadings, $err)
+if ([HeRun]::AudioLoud) { Write-Output "AUDIO LOUD $([HeRun]::AudioLoud)" }
 Write-Output "FOCUS TAKEN $([HeRun]::FocusTaken)"
 Write-Output "EXIT $code"
 exit $code
