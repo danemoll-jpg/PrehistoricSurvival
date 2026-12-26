@@ -1,0 +1,33 @@
+using System.Linq;
+using UnityEngine;
+
+namespace Prehistoric
+{
+    // The mammoth. It lets you come near, then it warns: it turns to you, lifts its trunk and trumpets. Whoever stays sees it stamp, and only then it charges, straight ahead: it is too heavy to turn quickly.
+    // It is open to the spears from the side, and while it gets its breath back.
+    public sealed class Tusker : MonoBehaviour
+    {
+        public enum S { Graze, Warn, Stamp, Charge, Rest, Leave, Fall, Dead } public S State { get; private set; } public Animal body; public Vector3[] places; public float life = 7, full = 7; public System.Action<S> Now; public System.Func<int, Vector3?> Other; /* where the hunters stand */ public System.Action Trod; public bool AtYou { get; private set; } = true; public int Charges, Missed; public bool awake; /* it takes the hunt seriously */
+        public Vector3 At => transform.position; public Vector3 Head => At + transform.forward * 20 + Vector3.up * 26; public float Speed => sp; float t, yaw, sp, fall, breath, ears, lift, rumble, swing; int spot; bool hit; Transform[] trunk; Quaternion[] keep; Vector3 way; static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0, v.z);
+        void Awake() { trunk = new[] { "trunk1", "trunk2", "trunk3" }.Select(n => body.Bone(n)).Where(b => b).ToArray(); } void Start() { body.FootDown = p => { if (!Strider.I) return; float m = (p - Strider.I.Feet).magnitude; Sfx.At("giant_step", p, sp > 25 ? 1 : .5f, 260, .1f); IceAir.I.Snow(p, sp > 25 ? 12 : 4); if (m < 90) Strider.I.Shake = (sp > 25 ? .42f : .12f) * (1 - m / 90); }; }
+        void Set(S s) { State = s; t = 0; Now?.Invoke(s); } public void Put(Vector3 p, float face) { transform.position = ValleyLand.On(p); yaw = face; sp = 0; fall = 0; life = full; hit = false; awake = false; Charges = Missed = 0; State = S.Graze; t = 0; transform.rotation = Quaternion.Euler(0, yaw, 0); }
+        /// <summary>A spear in its side counts, one against the skull does not.</summary>
+        public bool Struck(Vector3 dir, float power) { if (State is S.Fall or S.Dead) return false; float front = Vector3.Dot(Flat(dir).normalized, -transform.forward); bool good = front < .72f; life -= good ? power : power * .15f; awake = true; ears = 1; if (life <= 0) { Sfx.At("mammoth_fall", Head, 1, 900); Set(S.Fall); } else if (State is S.Graze or S.Warn) { Set(S.Warn); t = .9f; } else if (Random.value < .5f) Sfx.At("mammoth_low", Head, .9f, 500, .08f); return good; }
+        void Update()
+        {
+            float dt = Mathf.Min(Time.deltaTime, .06f); var P = Strider.I; if (dt <= 0 || !P || !ValleyLand.I) return; t += dt; Vector3 me = At, you = P.Feet, tgt = AtYou ? you : Other?.Invoke(Charges) ?? you, d = Flat(tgt - me), dir = d.normalized, to = transform.forward; float m = d.magnitude, my = Flat(you - me).magnitude, want = 0, turn = 50;
+            switch (State)
+            {
+                case S.Graze: { Vector3 g = Flat(places[spot] - me); if (g.magnitude > 30) { to = ValleyLand.I.Round(me, g.normalized, 14); want = 9; } else if (t > 26) { spot = (spot + 1) % places.Length; t = 0; } if (my < 92) { AtYou = true; Set(S.Warn); } break; }
+                case S.Warn: to = dir; ears = 1; if (t > .1f && t - dt <= .1f) Sfx.At("mammoth_trumpet", Head, 1, 900, .05f); if (t > (awake ? 1.7f : 3.4f)) { if (awake || my < 74) Set(S.Stamp); else { Set(S.Graze); } } break;
+                case S.Stamp: to = dir; turn = 75; ears = 1; if ((rumble -= dt) < 0) { rumble = .42f; Vector3 f = me + transform.forward * 14; Sfx.At("giant_step", f, 1, 300, .1f); IceAir.I.Snow(f, 14); if (my < 130) P.Shake = .3f; } if (t > 1.9f) { hit = false; Charges++; way = dir; Set(S.Charge); Sfx.At("mammoth_trumpet", Head, 1, 900, .05f); } break;
+                case S.Charge: { ears = 1; to = Vector3.Dot(dir, transform.forward) > .3f && m > 24 ? dir : transform.forward; turn = 24; want = 58; float side = Mathf.Abs(Vector3.Dot(Flat(you - me), transform.right)), ahead = Vector3.Dot(Flat(you - me), transform.forward); if (!hit && side < 8.5f && ahead > -10 && ahead < 25) { hit = true; Trod?.Invoke(); P.Push((transform.right * Mathf.Sign(Vector3.Dot(Flat(you - me), transform.right) + .01f) + transform.forward * .6f) * 62); } Vector3 nx = me + transform.forward * 30; bool wall = !ValleyLand.I.Free(nx, 6) || River.I.Depth(nx) > 3; if (t > 3.6f || wall || Vector3.Dot(dir, transform.forward) < -.2f && t > .8f && m > 34) { if (!hit) Missed++; breath = wall ? 4.6f : 3.4f; Set(S.Rest); } break; }
+                case S.Rest: ears = .3f; if (t > breath) { AtYou = !(Other != null && Charges % 2 == 1 && Other(Charges).HasValue); Set(my > 300 ? S.Graze : S.Warn); } break;
+                case S.Fall: fall = Mathf.MoveTowards(fall, 1, dt * .55f); if (fall >= 1) { IceAir.I.Snow(me, 60); P.Shake = .5f; Set(S.Dead); } break;
+            }
+            float ty = Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg, was = yaw; if (State is not (S.Fall or S.Dead)) yaw = Mathf.MoveTowardsAngle(yaw, ty, dt * turn * (sp < 1 && want <= 0 ? .8f : 1)); sp = Mathf.MoveTowards(sp, want, dt * (want > sp ? 38 : 26)); me += Quaternion.Euler(0, yaw, 0) * Vector3.forward * (sp * dt); me = ValleyLand.I.Keep(me, 12, 2); me.y = Mathf.Lerp(At.y, ValleyLand.Y(me.x, me.z), 1 - Mathf.Exp(-dt * 12)); float e = Mathf.SmoothStep(0, 1, fall); transform.SetPositionAndRotation(me, Quaternion.Euler(0, yaw, 80 * e)); if (fall > 0) transform.position = ValleyLand.On(me) + Vector3.up * (5.5f * e); if (State is not (S.Dead or S.Fall) && my < 13) P.Push(Flat(you - me).normalized * (90 * dt));
+            float turnRate = Mathf.Abs(Mathf.DeltaAngle(was, yaw)) / dt; body.speed = Mathf.Max(sp, turnRate * .12f); body.strideLength = sp > 25 ? 30 : 19; body.lift = sp > 25 ? .30f : .20f; body.stride += body.speed * dt / body.strideLength; body.turn = Mathf.Lerp(body.turn, Mathf.Clamp(Mathf.DeltaAngle(was, yaw) / dt / 60, -1, 1), .1f); body.enabled = State != S.Dead; body.lookAt = State is S.Graze or S.Rest ? me + transform.forward * 60 + Vector3.up * 14 : State is S.Fall ? (Vector3?)null : tgt + Vector3.up * 18; lift = Mathf.MoveTowards(lift, State == S.Warn && t < 1.5f ? 1 : State == S.Charge ? -.35f : 0, dt * 2.4f); ears = Mathf.MoveTowards(ears, 0, dt * .3f);
+        }
+        void LateUpdate() { if (State == S.Dead || trunk == null) return; float dt = Time.deltaTime; swing += dt * (1 + sp * .05f); for (int i = 0; i < trunk.Length; i++) { trunk[i].Rotate(transform.right, -lift * (i == 0 ? 42 : 34) + Mathf.Sin(swing * 1.3f - i * .8f) * 4, Space.World); trunk[i].Rotate(transform.forward, Mathf.Sin(swing * .8f - i * .9f) * (5 + 2 * i), Space.World); } }
+    }
+}

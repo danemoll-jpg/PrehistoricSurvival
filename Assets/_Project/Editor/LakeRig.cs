@@ -12,8 +12,8 @@ namespace Prehistoric.EditorTools
     public static partial class GameRig
     {
         const float Tallness = 1.3f; // the legs of Homo erectus against those of Australopithecus, for which Upright was made
-        static Upright Human(string name, float size, Transform parent)
-        { var a = Creature("homo_erectus", Skin("Animals", "homo_erectus", .35f), Vector3.zero, parent, 8, .4f); var g = a.gameObject; Object.DestroyImmediate(a); g.name = name; g.transform.localScale = Vector3.one * size; g.AddComponent<SkyProbe>().up = 12; var u = g.AddComponent<Upright>(); u.big = Tallness; return u; }
+        static Upright Human(string name, float size, Transform parent, string kind = "homo_erectus")
+        { var a = Creature(kind, Skin("Animals", kind, .35f), Vector3.zero, parent, 8, .4f); var g = a.gameObject; Object.DestroyImmediate(a); g.name = name; g.transform.localScale = Vector3.one * size; g.AddComponent<SkyProbe>().up = 12; var u = g.AddComponent<Upright>(); u.big = Tallness; return u; }
         static Material Mote(string n, float lf, float fire, float dst, float grain = 1) { var p = Gen + n + ".mat"; var m = AssetDatabase.LoadAssetAtPath<Material>(p); if (!m) { m = new Material(Shader.Find("PS/Mote")); AssetDatabase.CreateAsset(m, p); } m.SetFloat("_Leaf", lf); m.SetFloat("_Fire", fire); m.SetFloat("_Dst", dst); m.SetFloat("_Grain", grain); EditorUtility.SetDirty(m); return m; }
         /// <summary>The same points twice: a round cobble, and the hand axe that is in it, pointed, thin, with the scars of the flakes.</summary>
         static void Knapped(out Vector3[] raw, out Vector3[] sharp, out int[] tri)

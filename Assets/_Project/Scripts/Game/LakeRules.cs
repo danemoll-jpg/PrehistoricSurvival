@@ -7,7 +7,7 @@ namespace Prehistoric
 {
     // The rules of the Homo erectus chapter: three days by the lake. A hand axe, a burning tree, a fire that has to be fed, the long run, a night of rain, and the walk out of the valley with the torch.
     // Fire always wins against the cat. Every danger is announced. If the fire dies there is always a way to get it back, and death never costs a tool.
-    public sealed class LakeRules : MonoBehaviour
+    public sealed class LakeRules : MonoBehaviour, INight
     {
         public static LakeRules I { get; private set; } [System.Serializable] public sealed class Data { public int day = 1, step, lives = 1, hits, driven, stones, arms, pile, strikes, wood, relit, flights; public float hour = 6.6f, food = .55f, water = .45f, health = 1, axe, torch, hearth; public bool hasAxe, done, seen, sensed, meat, built; }
         public static readonly (string name, string what)[] Gifts = { ("Keepers of the fire", "Your descendants' fires and torches burn longer"), ("Sharp tools", "Your descendants' weapons hit harder"), ("Tireless legs", "Your descendants can run for longer") };
@@ -16,7 +16,7 @@ namespace Prehistoric
         Strider P; River V; ValleyLand L; LakeLand N; string file; float cardT, stepT, rumble, hurtWait, hint, callWait, rainWant, restT, thunder, blow, spentT; bool told, told2, throwing, swinging, warnedLow, warnedTorch; int drank, cuts, gate; readonly HashSet<int> gone = new HashSet<int>(); readonly Queue<(string s, float t)> reel = new Queue<(string, float)>(); AudioSource aDay, aNight, aHeart, aRain;
         // what Australopithecus passed on: a longer stride tires later, skilled hands strike and cut better, a close group comes sooner
         int Gift => Chapters.ValleyGift; public int StonesMax => Gift == 1 ? 4 : 3; float Reach_ => Gift == 2 ? 330 : 220; public int ArmsMax => 3;
-        void Awake() { I = this; file = Path.Combine(Chapters.Folder, "lake.json"); if (File.Exists(file) && !GameArgs.Has("-new")) try { D = JsonUtility.FromJson<Data>(File.ReadAllText(file)) ?? D; } catch { D = new Data(); } if (D.done) D = new Data { seen = true, sensed = true }; }
+        void Awake() { I = this; Fang.Q = this; file = Path.Combine(Chapters.Folder, "lake.json"); if (File.Exists(file) && !GameArgs.Has("-new")) try { D = JsonUtility.FromJson<Data>(File.ReadAllText(file)) ?? D; } catch { D = new Data(); } if (D.done) D = new Data { seen = true, sensed = true }; }
         void Start()
         {
             P = Strider.I; V = River.I; L = ValleyLand.I; N = LakeLand.I; if (Gift == 0) { P.tire *= .65f; P.rest *= 1.35f; } Daylight.I.running = false; Daylight.I.hour = D.hour; Daylight.I.day = D.day; Cursor.lockState = GameArgs.Has("-psCheck") ? CursorLockMode.None : CursorLockMode.Locked; Stones.I.cat = cat; troop.cat = hunters.cat = cat; troop.voice = hunters.voice = "ho_"; herd.cat = horses.cat = new Me(); cat.Away(1e9f); P.Stepped = () => Sfx.Play(P.Deep > .6f ? "splash" : "grass_step", P.Running ? .5f : .28f, .14f); P.Waded = b => Sfx.Play("splash", .4f, .1f);

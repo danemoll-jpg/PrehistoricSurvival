@@ -6,7 +6,7 @@ namespace Prehistoric
     // All controls, controller first. The check (Check.cs) can press them too.
     public static class Pad
     {
-        public static bool Scripted; public static Vector2 SMove, SLook; public static bool SJump, SRun, SUse, SEat, SFreeze, SSniff, SHold; public static int SPick;
+        public static bool Scripted; public static Vector2 SMove, SLook; public static bool SJump, SRun, SUse, SEat, SFreeze, SSniff, SHold, SJumpHold; public static int SPick;
         static Gamepad G => Gamepad.current; static Keyboard K => Keyboard.current;
         public static bool UsingPad => Gamepad.all.Count > 0;
         static Vector2 Dead(Vector2 v, float d) { float m = v.magnitude; return m < d ? Vector2.zero : v / m * Mathf.Clamp01((m - d) / (.95f - d)); }
@@ -15,6 +15,7 @@ namespace Prehistoric
         public static Vector2 Look { get { if (Scripted) return SLook * Time.deltaTime; Vector2 v = Vector2.zero; if (G != null) { var s = Dead(G.rightStick.ReadValue(), .13f); v += s * (s.magnitude * 175f * Time.deltaTime); } if (Mouse.current != null && Cursor.lockState == CursorLockMode.Locked) v += Mouse.current.delta.ReadValue() * .08f; return v; } }
         static bool Tap(ref bool s) { bool r = s; s = false; return r; }
         public static bool Jump => Scripted ? Tap(ref SJump) : (G != null && G.buttonSouth.wasPressedThisFrame) || (K != null && K.spaceKey.wasPressedThisFrame);
+        public static bool JumpHeld => Scripted ? SJumpHold : (G != null && G.buttonSouth.isPressed) || (K != null && K.spaceKey.isPressed);
         /// <summary>Chapters where the two triggers are the two hands: then a click on the left stick runs until you let go of it, and B alone keeps still.</summary>
         public static bool Hands; static bool runs; public static bool SLeft, SRight; public static bool Left => Scripted ? SLeft : (G != null && G.leftTrigger.ReadValue() > .3f) || (Mouse.current != null && Mouse.current.leftButton.isPressed); public static bool Right => Scripted ? SRight : (G != null && G.rightTrigger.ReadValue() > .3f) || (Mouse.current != null && Mouse.current.rightButton.isPressed);
         static bool Clicked() { if (G == null) return false; if (G.leftStickButton.wasPressedThisFrame) runs = true; if (G.leftStick.ReadValue().magnitude < .3f) runs = false; return runs; }

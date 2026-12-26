@@ -14,7 +14,7 @@ namespace Prehistoric
         public void GoTo(Vector3 p) { site = p; Moving = true; foreach (var f in all) f.LookAt(null); }
         /// <summary>Somebody has called: they come together and face the danger.</summary>
         public void Rally(Vector3 at, float secs = 9) { bool was = Rallied; foreach (var f in all) f.Seated = false; Danger = at; rally = Mathf.Max(rally, secs); if (!was) { Mobs++; Sfx.At(voice + "mob", Centre + Vector3.up * 10, 1, 420); shout = 2.2f; Spotted?.Invoke(); } }
-        public float hearthTurn; public void Calm() { rally = 0; Alarm = 0; }
+        public void LookAll(Vector3 p) { foreach (var f in all) f.LookAt(p); } public float hearthTurn, hearthArc = 224; public void Calm() { rally = 0; Alarm = 0; }
         /// <summary>Into the trees for the night.</summary>
         public void ToBed(int notThis) { Asleep = true; var P = ValleyLand.I.perches; var free = Enumerable.Range(0, P.Length).Where(i => i != notThis && P[i].home).ToList(); foreach (var f in all) if (f.InTree) { free.Remove(f.perch); bed[f] = f.perch; } foreach (var f in all) { if (f.InTree || f == child && childOff || free.Count == 0) continue; int k = free.OrderBy(i => (P[i].foot - f.At).sqrMagnitude).First(); free.Remove(k); f.perch = -1; bed[f] = k; f.Go(P[k].foot, 13); } } readonly Dictionary<Folk, int> bed = new Dictionary<Folk, int>();
         public void InBed() { foreach (var kv in bed) if (!kv.Key.InTree) kv.Key.Sit(kv.Value); } public void Wake() { Asleep = false; bed.Clear(); foreach (var f in all) if (f.InTree) f.ClimbDown(); }
@@ -36,7 +36,7 @@ namespace Prehistoric
             }
             if (hearth.HasValue)
             {   // each has a place of their own round the fire
-                Vector3 h = hearth.Value; int i = 0; foreach (var f in all) { if (f == child && (childOff || child.Carried)) continue; float a = -62 + 224f * i / Mathf.Max(1, all.Length - 1); i++; Vector3 p = L.Keep(h + Quaternion.Euler(0, a + hearthTurn, 0) * Vector3.forward * (f.role == 9 ? 11.5f : 14.5f), 1); bool there = Flat(p - f.At).magnitude < 4; if (!there) { f.Seated = false; if (f.pace <= 0) f.Go(p, 13); } else { f.Seated = true; f.pace = 0; f.LookAt(h + Vector3.up * (5 + 4 * Mathf.Sin(Time.time * .13f + i * 2))); } } return;
+                Vector3 h = hearth.Value; int i = 0; foreach (var f in all) { if (f == child && (childOff || child.Carried)) continue; float a = -62 + hearthArc * i / Mathf.Max(1, all.Length - 1); i++; Vector3 p = L.Keep(h + Quaternion.Euler(0, a + hearthTurn, 0) * Vector3.forward * (f.role == 9 ? 11.5f : 14.5f), 1); bool there = Flat(p - f.At).magnitude < 4; if (!there) { f.Seated = false; if (f.pace <= 0) f.Go(p, 13); } else { f.Seated = true; f.pace = 0; f.LookAt(h + Vector3.up * (5 + 4 * Mathf.Sin(Time.time * .13f + i * 2))); } } return;
             }
             if ((tick -= dt) > 0) return; tick = .8f; int w = Mathf.FloorToInt(Time.time / 16) % grown.Length; foreach (var f in all) { if (f == child && (childOff || child.Carried) || f.InTree || Random.value > .22f || f.pace > 0) continue; bool guard = f == grown[w]; if (guard) { f.Idle(Upright.Act.None, 6, f.Eye + Quaternion.Euler(0, Random.Range(0, 360), 0) * Vector3.forward * 60); continue; } if ((f.At - site).magnitude > spread + 8 || Random.value < .35f) f.Go(L.Keep(site + Quaternion.Euler(0, Random.Range(0, 360), 0) * Vector3.forward * (spread * Mathf.Sqrt(Random.value)), 3), 9 * Random.Range(.8f, 1.1f)); else f.Idle(f.role == 9 ? Upright.Act.None : Random.value < .5f ? Upright.Act.Eat : Upright.Act.Dig, Random.Range(3f, 7)); }
         }

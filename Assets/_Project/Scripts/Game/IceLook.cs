@@ -1,0 +1,22 @@
+using System.Collections;
+using System.IO;
+using UnityEngine;
+
+namespace Prehistoric
+{
+    // -psCheck <dir> -chapter ice -part look: flies round the land of the Ice Age chapter and takes pictures. Does nothing otherwise.
+    public sealed class IceLook : MonoBehaviour
+    {
+        IEnumerator Start()
+        {
+            var dir = GameArgs.Value("-psCheck"); if (dir == null || GameArgs.Value("-part") != "look") yield break; Directory.CreateDirectory(dir); var c = Camera.main; var N = IceLand.I; var D = Daylight.I; D.running = false; foreach (var m in FindObjectsByType<MonoBehaviour>()) if (m is Strider or IceRules or IceHud or IceAir) m.enabled = false; D.blizzard = 0; Shader.SetGlobalVector("_PsSnow", new Vector4(1, 1, 0, 0)); Shader.SetGlobalVector("_PsSeason", new Vector4(0, 1, 0, 0)); yield return null; int k = 0; var mt = N.mouth; float g(Vector3 p) => River.I.Bed(p.x, p.z); Vector3 At(float x, float z, float up) => new Vector3(x, River.I.Bed(x, z) + up, z); var torch = new GameObject("t").AddComponent<Light>(); torch.type = LightType.Point; torch.range = 130; torch.intensity = 1500; torch.color = new Color(1, .6f, .3f); torch.shadows = LightShadows.Soft; torch.enabled = false;
+            foreach (var s in new (string n, Vector3 a, Vector3 b, float h, float storm)[] { ("camp", At(-205, -30, 17), N.hearth + Vector3.up * 14, 8.5f, 0), ("camp_out", N.hearth + new Vector3(-8, 16, 0), new Vector3(100, 40, 60), 9, 0), ("river", At(-86, 40, 17), new Vector3(-20, 60, 400), 9.5f, 0), ("arch", At(-40, 330, 17), new Vector3(20, 170, 520), 10.5f, 0), ("ford", At(-190, -170, 17), N.bridge, 11, 0), ("steppe", At(110, -230, 17), new Vector3(480, 60, -120), 12, 0), ("back", At(300, 40, 17), new Vector3(-300, 130, 120), 13, 0), ("cave_mouth", mt + new Vector3(70, 0, -40), mt + Vector3.up * 22, 10, 0), ("above", new Vector3(260, 330, -420), new Vector3(-120, 20, 160), 11, 0), ("dusk", At(140, -110, 17), new Vector3(-300, 90, 40), 18.3f, 0), ("night", At(-205, -30, 17), N.hearth + Vector3.up * 14, 22, 0), ("storm", At(60, -240, 17), new Vector3(-200, 40, -150), 14, 1) })
+            { D.hour = s.h; D.blizzard = s.storm; var p = s.a; p.y = Mathf.Max(p.y, s.n == "cave_mouth" ? g(p) + 17 : p.y); c.transform.position = p; c.transform.LookAt(s.b); yield return new WaitForSeconds(1.2f); yield return Pic(s.n); }
+            D.blizzard = 0; D.hour = 11; for (int i = 1; i < N.passage.Length; i += Mathf.Max(1, N.passage.Length / 9)) { var p = N.passage[i] + Vector3.up * 16.5f; var q = i + 3 < N.passage.Length ? N.passage[i + 3] + Vector3.up * 17 : p + (p - N.passage[i - 2]); D.deep = N.Dark(p); torch.enabled = true; torch.transform.position = p + Vector3.down * 2 + c.transform.right * 3; c.transform.position = p; c.transform.LookAt(q); yield return new WaitForSeconds(1); yield return Pic("cave" + i); }
+            D.deep = 1; foreach (var d in new[] { N.draw[0], N.draw[1], N.draw[2], N.hand, N.old[1], N.old[6], N.old[7] }) { d.view.material.SetFloat("_Show", 1.1f); var p = d.stand + Vector3.up * 16.5f; c.transform.position = p; c.transform.LookAt(d.at); torch.transform.position = p + Vector3.up * 1 + c.transform.right * 5 + c.transform.forward * 3; yield return new WaitForSeconds(.7f); yield return Pic("drawing_" + d.name); }
+            foreach (var d in N.old) d.view.material.SetFloat("_Show", 1.1f); { var p = N.gallery + Vector3.up * 17; c.transform.position = p; c.transform.LookAt(N.draw[1].at); torch.range = 260; torch.intensity = 5000; torch.transform.position = p + Vector3.up * 8; yield return new WaitForSeconds(.7f); yield return Pic("gallery_a"); c.transform.LookAt(N.old[2].at + Vector3.up * 4); yield return new WaitForSeconds(.7f); yield return Pic("gallery_b"); }
+            torch.enabled = false; D.deep = 0; D.hour = 10; foreach (var n in new[] { "homo_sapiens", "mammoth", "cave_lion", "The dead" }) { var o = GameObject.Find("Look " + n); if (!o) continue; var p = o.transform.position; float s = n == "mammoth" ? 55 : 26; c.transform.position = p + new Vector3(s, s * .45f, -s * .8f); c.transform.LookAt(p + Vector3.up * s * .32f); yield return new WaitForSeconds(1); yield return Pic("model_" + n); }
+            File.WriteAllText(Path.Combine(dir, "report.txt"), "looked\n"); Application.Quit(); IEnumerator Pic(string n) { yield return new WaitForEndOfFrame(); var t = ScreenCapture.CaptureScreenshotAsTexture(); File.WriteAllBytes(Path.Combine(dir, $"{++k:00}_{n}.jpg"), t.EncodeToJPG(90)); Destroy(t); yield return null; }
+        }
+    }
+}
