@@ -52,7 +52,16 @@ Next: Ambulocetus, then Dorudon; the path to people later.
 - First morning with the mother (no way to lose), 24 to be full grown, three waters, then another of your kind; a year later the calf's first breath and out through the gap to the open sea.
 - Liberties: mother's lessons, the bull's water, birth under water, the crocodile (an older reptile's model).
 For Dan to check: is lying in wait fun or slow, is holding on clear with the stick, crocodile and bull fair, length, sounds (never listened to), Steam Deck (never tried).
-Next: Dorudon in the open sea, hunted by Basilosaurus.
+
+## Round 11 (2026-12-25): path back to the sea, chapter 3, Dorudon (0.11.0), the end of this path
+- You are a true whale in the warm sea of Egypt, 37 million years ago: lagoon with sea grass, a sand ridge with one channel, an outer bank with rocks, and the edge where the bottom falls away. You swim where you look, all ways; fast and straight up: leap.
+- Food: swim round a shoal, close by and from below: it draws into a ball (ring on the screen); through the middle, snap: many in one go. The family helps.
+- Basilosaurus hunts you outside the lagoon: groans from afar, is announced, takes a run-up of ten metres or more, rushes. Answers: aside at the last moment, into the shallows, behind a rock and quiet, and from 16 on call the family, who drive him off.
+- First morning with the mother (no way to lose). Growing up (30) stops at 5, 13, 18 and 24 until something has been lived through: the lost little one, three leaps with the family, the hunter after the little one (ram him, then call), the dive into the dark.
+- Then another of your kind; a year later your calf out past the hunter (ram him three times), and its first leap. Closing page names what is known and what is read from whales of today.
+- Liberties: herding fish, the family's defence, leaping, the lost little one. The fish are a plain silver fish made in code.
+For Dan to check: is steering by looking pleasant with the controller, is the hunter fair, are the four happenings fun, length, sounds (never listened to), Steam Deck (never tried).
+Next: the path to people: an early ape (Ekembo) with Hyainailouros. Pictures are there.
 
 ## Round 1: first playable (built 2026-12-24, not yet played by the owner)
 - done: hollow with nest, family and a store you can see; home limb; laurel, ginkgo and plane trees to climb; forest floor; fallen log to hide in; far forest; mist, light shafts, day, dusk, night, rain.

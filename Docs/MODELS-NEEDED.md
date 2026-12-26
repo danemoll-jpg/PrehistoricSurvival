@@ -52,8 +52,8 @@ Photorealistic full-body picture of a single adult Sifrhippus sandrae, the earli
 |---|---|---|
 | `c_indohyus.png` | back to the sea 1, you | done |
 | `c_ambulocetus.png` | back to the sea 1, the hunter; 2, you | done |
-| `c_dorudon.png` | back to the sea 3, you | later: remove the extra small fin under the tail |
-| `c_basilosaurus.png` | back to the sea 3, the hunter | later: hind legs as a left and right pair |
+| `c_dorudon.png` | back to the sea 3, you | made |
+| `c_basilosaurus.png` | back to the sea 3, the hunter | made |
 | `c_ekembo.png`, `c_hyainailouros.png` | path to people, the early ape and its hunter | later |
 | `c_australopithecus.png`, `c_dinofelis.png` | path to people | later |
 | `c_homo_erectus.png` | path to people | later |

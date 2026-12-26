@@ -54,7 +54,7 @@ Shader "PS/Water"
                 }
                 // from below: past about 49 degrees everything is mirrored
                 n = -n; half c = saturate(dot(-d, n)); half k = 1 - 1.777 * (1 - c * c); half F = k <= 0 ? 1 : saturate(0.03 + pow(1 - sqrt(k), 4)); 
-                half fade = exp(-dist * _PsMurk.w * 0.9); half3 deep = _PsMurk.rgb * (_PsAmbTop.rgb * 0.42 + _MistSun.rgb * 0.12); float2 rp = (i.wp.xz + n.xz * 5) * lerp(1, 0.22, _PsSea.x); half rip = PsNoise2(mul(float2x2(0.80, 0.60, -0.60, 0.80), rp) * 0.95 + _Time.y * 0.7) * PsNoise2(mul(float2x2(0.45, -0.89, 0.89, 0.45), rp) * 0.37 - _Time.y * 0.3);
+                half fade = exp(-dist * _PsMurk.w * 0.9); half3 deep = _PsMurk.rgb * (_PsAmbTop.rgb * 0.42 + _MistSun.rgb * 0.12); float2 rp = (i.wp.xz + n.xz * 5) * lerp(1, 0.22, _PsSea.x); half rip = Wv(mul(float2x2(0.80, 0.60, -0.60, 0.80), rp) * 0.95 + _Time.y * 0.7) * Wv(mul(float2x2(0.45, -0.89, 0.89, 0.45), rp) * 0.37 - _Time.y * 0.3);
                 half3 roof = deep * (0.75 + 2.1 * rip); half3 rim = _MainLightColor.rgb * _PsMurk.rgb * smoothstep(-0.12, 0.02, k) * smoothstep(0.3, 0.02, k) * 0.5; return half4(lerp(deep, roof + rim, fade), F * smoothstep(lerp(0.02, 0.004, _PsSea.x), lerp(0.45, 0.10, _PsSea.x), fade)); // far away the murk already drawn behind it takes over
             }
             ENDHLSL
