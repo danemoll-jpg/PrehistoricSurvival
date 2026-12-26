@@ -24,7 +24,7 @@ half3 PsSunk(half3 rgb, float3 wpos, half3 n)
 {
     float dep = _PsWater.x - wpos.y; if (_PsWater.w < 0.5 || dep <= 0) return rgb;
     float3 L = _MainLightPosition.xyz; float2 q = wpos.xz - L.xz / max(L.y, 0.35) * dep; half c = PsCaustic(q * lerp(0.42, 0.15, _PsSea.x), _Time.y * 0.55) * saturate(n.y * 0.8 + 0.35) * exp(-dep * lerp(0.05, 0.014, _PsSea.x));
-    return rgb * exp(-dep * _PsWater.y * half3(1.35, 1.0, 1.7)) * (0.72 + c * _PsWater.z);
+    return rgb * exp(-dep * _PsWater.y * lerp(half3(1.35, 1.0, 1.7), half3(3.4, 1.0, 0.4), _PsSea.x)) /* clear sea: red goes first, blue stays */ * (0.72 + c * _PsWater.z);
 }
 half3 PsAmbient(half3 n) { return n.y > 0 ? lerp(_PsAmbMid.rgb, _PsAmbTop.rgb, n.y) : lerp(_PsAmbMid.rgb, _PsAmbLow.rgb, -n.y); }
 

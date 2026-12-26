@@ -19,7 +19,10 @@ Shader "PS/Water"
             half4 _PsSkyTop, _PsSkyLow, _MistSun, _MistSky; float4 _MistP; float4 _PsRings[10]; // rings: x, z, age, strength
             struct V { float4 cs:SV_POSITION; float3 wp:TEXCOORD0; };
             V vert(float4 v:POSITION) { V o; o.wp = TransformObjectToWorld(v.xyz); o.cs = TransformWorldToHClip(o.wp); return o; }
-            float Hgt(float2 p, float t) { float2 f = float2(0, -t * 0.9); return PsNoise2(p * 0.32 + f * 0.32) * 1.5 + PsNoise2(p * 0.9 + f + float2(t * 0.4, 0)) * 0.55 + PsNoise2(p * 2.6 + f * 1.7 - float2(t * 0.8, 0)) * 0.16 + (_PsSea.x > 0 ? PsNoise2(p * 0.05 + float2(t * 0.10, t * 0.22)) * 24 + PsNoise2(p * 0.13 - float2(t * 0.25, t * 0.1)) * 8 : 0); }
+            // whole-number hash: the old one could jump along a cell's edge far from the middle of the map, which cut bright dashes into the surface
+            float Wh(int2 p) { uint2 q = uint2(p) * uint2(1597334673u, 3812015801u); return float((q.x ^ q.y) * 1597334673u) * (1.0 / 4294967295.0); }
+            float Wv(float2 x) { float2 fl = floor(x), f = x - fl; int2 i = int2(fl); f = f * f * (3 - 2 * f); return lerp(lerp(Wh(i), Wh(i + int2(1, 0)), f.x), lerp(Wh(i + int2(0, 1)), Wh(i + int2(1, 1)), f.x), f.y); }
+            float Hgt(float2 p, float t) { float2 f = float2(0, -t * 0.9); return Wv(p * 0.32 + f * 0.32) * 1.5 + Wv(p * 0.9 + f + float2(t * 0.4, 0)) * 0.55 + Wv(p * 2.6 + f * 1.7 - float2(t * 0.8, 0)) * 0.16 + (_PsSea.x > 0 ? Wv(p * 0.05 + float2(t * 0.10, t * 0.22)) * 24 + Wv(p * 0.13 - float2(t * 0.25, t * 0.1)) * 8 : 0); }
             half3 Normal(float2 p, float dist)
             {
                 float t = _Time.y, e = 0.12 + dist * 0.004; float h = Hgt(p, t); float2 g = float2(Hgt(p + float2(e, 0), t) - h, Hgt(p + float2(0, e), t) - h) / e * 0.055;
@@ -52,7 +55,7 @@ Shader "PS/Water"
                 // from below: past about 49 degrees everything is mirrored
                 n = -n; half c = saturate(dot(-d, n)); half k = 1 - 1.777 * (1 - c * c); half F = k <= 0 ? 1 : saturate(0.03 + pow(1 - sqrt(k), 4)); 
                 half fade = exp(-dist * _PsMurk.w * 0.9); half3 deep = _PsMurk.rgb * (_PsAmbTop.rgb * 0.42 + _MistSun.rgb * 0.12); float2 rp = (i.wp.xz + n.xz * 5) * lerp(1, 0.22, _PsSea.x); half rip = PsNoise2(mul(float2x2(0.80, 0.60, -0.60, 0.80), rp) * 0.95 + _Time.y * 0.7) * PsNoise2(mul(float2x2(0.45, -0.89, 0.89, 0.45), rp) * 0.37 - _Time.y * 0.3);
-                half3 roof = deep * (0.75 + 2.1 * rip); half3 rim = _MainLightColor.rgb * _PsMurk.rgb * smoothstep(-0.12, 0.02, k) * smoothstep(0.3, 0.02, k) * 0.5; return half4(lerp(deep, roof + rim, fade), F * smoothstep(0.02, 0.45, fade)); // far away the murk already drawn behind it takes over
+                half3 roof = deep * (0.75 + 2.1 * rip); half3 rim = _MainLightColor.rgb * _PsMurk.rgb * smoothstep(-0.12, 0.02, k) * smoothstep(0.3, 0.02, k) * 0.5; return half4(lerp(deep, roof + rim, fade), F * smoothstep(lerp(0.02, 0.004, _PsSea.x), lerp(0.45, 0.10, _PsSea.x), fade)); // far away the murk already drawn behind it takes over
             }
             ENDHLSL
         }

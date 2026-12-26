@@ -57,7 +57,7 @@ namespace Prehistoric.EditorTools
         {
             var sc = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single); var c = new GameObject("Eyes").AddComponent<Camera>(); c.clearFlags = CameraClearFlags.SolidColor; c.backgroundColor = Color.black; c.cullingMask = 0; c.gameObject.AddComponent<AudioListener>(); c.gameObject.AddComponent<UniversalAdditionalCameraData>().renderPostProcessing = false; var t = new GameObject("Title").AddComponent<Title>();
             Texture2D P(string n) { var p = "Assets/_Project/Art/Title/" + n + ".jpg"; var ti = AssetImporter.GetAtPath(p) as TextureImporter; if (ti == null) return null; if (ti.mipmapEnabled || ti.maxTextureSize != 2048) { ti.mipmapEnabled = false; ti.maxTextureSize = 2048; ti.npotScale = TextureImporterNPOTScale.None; ti.SaveAndReimport(); } return AssetDatabase.LoadAssetAtPath<Texture2D>(p); }
-            t.poster = P("poster"); t.stream = P("stream"); t.mouth = P("estuary"); EditorSceneManager.SaveScene(sc, TitleScene); EditorBuildSettings.scenes = ProjectSetup.Scenes.Where(File.Exists).Select(s => new EditorBuildSettingsScene(s, true)).ToArray();
+            t.poster = P("poster"); t.stream = P("stream"); t.mouth = P("estuary"); t.sea = P("sea"); EditorSceneManager.SaveScene(sc, TitleScene); EditorBuildSettings.scenes = ProjectSetup.Scenes.Where(File.Exists).Select(s => new EditorBuildSettingsScene(s, true)).ToArray();
         }
 
         static void BedMesh()
