@@ -17,7 +17,7 @@ namespace Prehistoric
         public void Place(Vector3 p, Vector3 f) { perch = -1; climb = -1; transform.position = ValleyLand.On(p); vel = push = Vector3.zero; Fwd = Vector3.ProjectOnPlane(f, Vector3.up).normalized; Pitch = 0; Pose(1); }
         public void Aim(Vector3 at) { var d = at - Eye; Fwd = Vector3.ProjectOnPlane(d, Vector3.up).normalized; Pitch = -Mathf.Asin(Mathf.Clamp(d.normalized.y, -1, 1)) * Mathf.Rad2Deg; } public void Pose2(Vector3 at, Vector3 look) { Place(at, look); Pitch = -Mathf.Asin(look.normalized.y) * Mathf.Rad2Deg; } public void Push(Vector3 v) => push += v;
         public void Do(Upright.Act a, float secs) { doing = a; doT = 0; doFor = secs; Busy = secs; } public bool Doing(Upright.Act a) => doing == a && doT < doFor; public float DoT => doFor > 0 ? doT / doFor : 1;
-        public void Climb(int k) { if (Tree) return; perch = k; climb = 0; upward = true; from = transform.position; var p = ValleyLand.I.perches[k]; climbFor = 1.1f + (p.seat.y - p.foot.y) / 24; Sfx.Play("climb_tree", .7f); }
+        public void Climb(int k) { if (Tree) return; perch = k; climb = 0; upward = true; from = transform.position; var p = ValleyLand.I.perches[k]; climbFor = (1.1f + (p.seat.y - p.foot.y) / 24) * (Chapters.ApeGift == 2 ? .65f : 1); Sfx.Play("climb_tree", .7f); }
         public void Down() { if (!Tree || Climbing) return; climb = 0; upward = false; Sfx.Play("climb_tree", .6f); } public void SitIn(int k) { perch = k; climb = -1; var p = ValleyLand.I.perches[k]; transform.position = p.seat; Fwd = p.look; Pitch = 8; Pose(1); }
         void Update()
         {

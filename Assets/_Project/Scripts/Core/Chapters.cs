@@ -27,7 +27,7 @@ namespace Prehistoric
         /// <summary>From Ambulocetus: 0 a strong tail, 1 a deep breath, 2 ears for the open sea; -1 nothing yet.</summary>
         public static int MouthGift => D.sea2 - 1; public static bool MouthDone => D.mouthDone; public static bool SeaDone => D.seaDone; public static void KeepMouth(int gift) { D.sea2 = gift + 1; D.mouthDone = true; Save(); }
         /// <summary>From Australopithecus: 0 a longer stride, 1 skilled hands, 2 a close group; -1 nothing yet.</summary>
-        public static int ApeGift => D.ape - 1; public static bool ApeDone => D.apeDone; public static void KeepApe(int gift) { D.ape = gift + 1; D.apeDone = true; Save(); } public static int ValleyGift => D.valley - 1; public static bool ValleyDone => D.valleyDone; public static bool CatDone => D.catDone; public static void KeepValley(int gift) { D.valley = gift + 1; D.valleyDone = true; Save(); }
+        public static int ApeGift => GameArgs.Value("-apeGift") is string g ? int.Parse(g) : D.ape - 1; /* the argument is for tests */ public static bool ApeDone => D.apeDone; public static void KeepApe(int gift) { D.ape = gift + 1; D.apeDone = true; Save(); } public static int ValleyGift => D.valley - 1; public static bool ValleyDone => D.valleyDone; public static bool CatDone => D.catDone; public static void KeepValley(int gift) { D.valley = gift + 1; D.valleyDone = true; Save(); }
         /// <summary>The valley is one place with two sides: which of them is played.</summary>
         public static bool AsCat { get; private set; }
         /// <summary>These chapters end without a gift.</summary>
