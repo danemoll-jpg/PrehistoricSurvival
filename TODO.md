@@ -1,5 +1,14 @@
 # Active plan: Primal Legacy
 
+## Round 15 (planned 2026-12-26, version 0.15.0): the painted cave, modern humans in the ice age
+The last chapter of the path to people, and the end of the whole family tree.
+- Place: the Ardeche in France, about 36,000 years ago, below the natural stone arch (Pont d'Arc) and the cave of Chauvet. Cold steppe with thin Scots pine, a river with ice, cliffs of pale limestone, snow.
+- New to play: 1. COLD. A warmth bar; wind, snow and wet feet take it, fire, the camp and the lee of rocks give it back. Always announced. 2. You can MAKE fire now, anywhere there is wood: strike sparks into tinder, then blow (the pay-off for the Homo erectus chapter). 3. THE SPEAR: hold to aim, let go to throw, pick it up again. 4. THE CAVE: a torch, the dark, and painting.
+- Story: morning in the snow, the fire is out, make a new one; learn to throw; hunt a horse with the group; a snowstorm on the way home (follow the cliff, light fires in the lee); a cave lion at the camp by night; the mammoth, together (it warns, charges, turns; dodge, throw at its side, the others throw too); then into the cave with a torch and charcoal: paint the animals. The pictures that appear are the animals of all earlier chapters, and the last one is your own hand.
+- Fair: cold is slow and warns twice; the lion always growls before it leaps and fears fire and the group; the mammoth stamps before it charges; a spear is never lost for good; death costs a little time.
+- Models: Ice Age human, mammoth, cave lion (Dan's pictures). Horses: the three-toed horse, paler, stands in for the wild horse. To ask Dan for later: reindeer, woolly rhinoceros, cave bear, a wild horse.
+- Evidence: archeologie.culture.gouv.fr/chauvet/en/environment, /climate-and-flora and /fauna (steppe, thin pine forest, +15 in summer, -20 in winter; horses, reindeer, bison, mammoths, lions); a flint point in a mammoth rib from Krakow, 25,000 years old (livescience.com/64540-ice-age-hunters-spear-mammoth.html), so the mammoth hunt is later evidence used earlier; a lion killed with a spear 48,000 years ago by Neanderthals (nature.com/articles/s41598-023-42764-0); clothes sewn through holes made with an awl, 39,600 years ago, eyed needles in Europe only from about 26,000 (archaeology.org/issues/september-october-2024/artifacts/paleolithic-eyed-needles). No spear-thrower: too early.
+
 ## Round 14 (released 2026-12-26, version 0.14.0): Homo erectus, the keeper of the fire
 Built and tested by the test player from beginning to end (`-chapter lake -new -part whole`, 10 to 12 minutes, no deaths), never played by hand.
 - Code: `Game/LakeRules.cs` (story, steps 0 to 13), `Game/LakeHud.cs`, `Game/Fang.cs` (the night cat), `World/Blaze.cs` + `Shaders/Flame.shader` (fire), `World/LakeAir.cs`, `World/LakeHand.cs`, `World/LongRunner.cs` (the antelope you follow), tests `Game/LakeCheck.cs`; built by `Editor/LakeBuilder.cs` and `LakeRig.cs` (`WorldBuilder.LakeMake`, `LakeAgain`).
