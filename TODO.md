@@ -1,6 +1,6 @@
 # Active plan: Primal Legacy
 
-## Round 12 (built 2026-12-26, version 0.12.0): one valley, played from both sides
+## Round 12 (released 2026-12-26, version 0.12.0): one valley, played from both sides
 Dan (2026-12-26): play other animals of the same time, from their point of view, for example the sabre-toothed cat whose prey can be Australopithecus. Picked on a card: "Australopithecus and the cat". The early ape comes afterwards. Dan also asked how true the game is to what scientists know: stay close to the evidence where it does not hurt the fun, and say on the closing page what is debated.
 - Place: Hadar, Ethiopia, about 3.2 million years ago: a river with a strip of tall trees, marsh with sedges at a lake, open woodland, grass as tall as you. Known from there: Australopithecus afarensis (Lucy), three-toed horses, antelopes, monkeys, elephants, hippos, cats.
 - **Side 1, Australopithecus:** upright, eyes 1.2 m up, in a group with a child. Day: down from the sleeping tree, forage (figs, roots dug with a stick, sedge roots, eggs, termites), drink, back up before dark. The cat stalks in the grass. Answers, always announced first: stay in the group, stand still and look, call, throw stones together, climb. Ending: across the open plain to a new grove, the child carried.
