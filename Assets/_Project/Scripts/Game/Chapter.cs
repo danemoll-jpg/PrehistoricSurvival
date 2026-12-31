@@ -6,21 +6,27 @@ namespace Prehistoric
     public enum Season { Summer, Autumn, Winter, Spring }
     public enum Trait { Legs, Cheeks, Nose, Fur, Feet, Breath, Belly, Eyes, Grip, Teeth }
 
-    // The Cimolodon chapter: four seasons of three days, young ones that grow up and pass something on, and the last day of the dinosaurs.
+    // The Cimolodon chapter: four seasons of two days, young ones that grow up and pass something on, and the last day of the dinosaurs.
     // Traits live in the save as bits, so that later chapters can take them over.
     public sealed partial class Survival
     {
-        public const int SeasonDays = 3, LastDay = 12, BurrowDay = 10, GrownAt = 8, FeedADay = 4, Litter = 3;
+        public const int SeasonDays = 2, LastDay = 8, BurrowDay = 7, WinterEnd = 6, GrownAt = 8, FeedADay = 4, Litter = 3;
         public static readonly (string name, string what)[] Traits =
         {
             ("Strong legs", "Jumps carry you further"), ("Big cheeks", "Carry two more things"), ("Keen nose", "Smell food from much further away"), ("Thick fur", "Bites hurt less, and the cold does not make you hungry"), ("Quiet feet", "Hunters notice you less"),
             ("Deep breath", "Run for longer"), ("Good stomach", "Every meal fills you more"), ("Night eyes", "See better in the dark"), ("Steady grip", "Climb faster, and fall without harm from higher"), ("Sharp teeth", "A bitten Didelphodon stays away for days"),
         };
-        static readonly int[] Night = { 5, 6, 6, 7, 7, 7, 8, 8, 8, 6, 6, 0 };
+        static readonly int[] Night = { 5, 6, 7, 7, 8, 8, 6, 0 };
         /// <summary>A share of each kind of food (by Food) that is out there, by season.</summary>
         static readonly float[][] Share = { new[] { .62f, .66f, .85f, .75f, .7f }, new[] { .98f, .95f, .55f, .5f, .5f }, new[] { .20f, .34f, .04f, .06f, .45f }, new[] { .30f, .40f, .35f, .95f, .9f } };
         public Light nestLight; public Impact impact; public Kin[] young;
-        public Season Now => (Season)Mathf.Clamp((D.day - 1) / SeasonDays, 0, 3); public int DayIn => (D.day - 1) % SeasonDays + 1; public static int Tonight(int day) => day < 1 ? 5 : day > LastDay ? 0 : Night[day - 1]; public int WinterNeeds => Night[6] + Night[7] + Night[8];
+        public Season Now => (Season)Mathf.Clamp((D.day - 1) / SeasonDays, 0, 3); public int DayIn => (D.day - 1) % SeasonDays + 1; public static int Tonight(int day) => day < 1 ? 5 : day > LastDay ? 0 : Night[day - 1]; public int WinterNeeds => Night[4] + Night[5]; /// <summary>What the family still eats until spring.</summary>
+        public int UntilSpring { get { int n = 0; for (int d = Mathf.Max(D.day, WinterEnd - SeasonDays + 1); d <= WinterEnd; d++) n += Tonight(d); return n; } }
+        /// <summary>Everything for today is done, so there is no need to wait for the evening.</summary>
+        public bool EnoughToday => Now != Season.Spring && D.stored >= Need && (D.young == 0 || D.fed >= GrownAt || D.fedToday >= FeedADay); public bool SleepsToSpring => Now == Season.Winter && D.stored >= UntilSpring;
+        /// <summary>What to do now, and how far it is to the next season, for the screen.</summary>
+        public string Goal => Now switch { Season.Winter => SleepsToSpring ? "The store lasts until spring: go home and sleep" : $"The family needs {UntilSpring} until spring", Season.Spring => "Bury seeds in the burrow under the old log", _ => D.stored < Need ? $"Bring {Need} home for tonight" : EnoughToday ? "Enough for today: go home and sleep" : "Bring the young fruit and insects" };
+        public string Ahead { get { int left = SeasonDays - DayIn + 1; string s = left == 1 ? "tomorrow" : $"in {left} days"; return Now switch { Season.Summer => "Autumn " + s, Season.Autumn => "Winter " + s, Season.Winter => "Spring " + s, _ => D.day == LastDay ? "" : "One more day after this one" }; } }
         public bool Has(Trait t) => ((D.traits | Chapters.Kept) & (1 << (int)t)) != 0; public static int Cheeks => 4 + (I && I.Has(Trait.Cheeks) ? 2 : 0); public int TraitCount { get { int n = 0; for (int i = 0; i < Traits.Length; i++) if (Has((Trait)i)) n++; return n; } }
         public Trait[] Offer { get; private set; } public int OfferAt { get; private set; } public bool Choosing => Offer != null && Card == null && !Dead; public bool Epilogue { get; private set; } public bool Summary { get; private set; } public bool Burrow => D.day >= BurrowDay && !Epilogue;
         public Vector3 Nest => young != null && young.Length > 0 ? young[0].transform.position : W.den; float tookAt = -9; readonly Queue<(string text, float secs)> reel = new Queue<(string, float)>(); float epi; Vector3 epiFrom;
@@ -38,7 +44,7 @@ namespace Prehistoric
             string left = D.stored == 0 ? "Nothing is" : D.stored + (D.stored == 1 ? " is" : " are"), s = k >= 1 ? $"The family ate {eaten} in the night. {left} left in the store." : eaten > 0 ? $"The family ate all {eaten}, and it was not enough. You wake hungry." : "The store was empty. The night was long and cold."; string head = $"DAY {D.day}\n";
             if (D.young > 0 && D.fed >= GrownAt) { D.young = 0; D.fed = 0; D.generation++; s += "\nThe young have grown up. You carry on as one of them."; MakeOffer(); }
             if (D.young == 0 && D.day <= LastDay - 1) { D.young = Litter; D.fed = 0; s += D.generation == 1 ? $"\nThree young were born in the night. Bring them food: fruit and insects are best." : "\nAnd there is a new litter in the nest."; }
-            if (DayIn == 1) { head = $"{Now.ToString().ToUpper()}, DAY {D.day}\n"; s += "\n" + (Now == Season.Autumn ? $"Seeds and cones fall everywhere. Winter is three days off, and it will take {WinterNeeds} from the store." : Now == Season.Winter ? "Almost nothing grows now. Live from the store, and look for grubs. The cold makes you hungry." : "Insects are back. The family is digging a burrow under the old log. Seeds you bury there are safe from thieves."); }
+            if (DayIn == 1) { head = $"{Now.ToString().ToUpper()}, DAY {D.day}\n"; s += "\n" + (Now == Season.Autumn ? $"Seeds and cones fall everywhere. Winter comes in two days, and it will take {WinterNeeds} from the store. If you have that much, you can sleep through to spring." : Now == Season.Winter ? "Almost nothing grows now, and the cold makes you hungry. " + (D.stored >= UntilSpring ? "The store is big enough: you can sleep until spring." : $"The family needs {UntilSpring} to reach spring, and the store has {D.stored}.") + "" : "Insects are back. The family is digging a burrow under the old log. Carry seeds from the store there and bury them. They are safe there from thieves, and from worse."); }
             else if (D.day == LastDay) s += "\nIt is a bright, warm morning.";
             NoteT = 0; Card = head + s; cardT = DayIn == 1 || Offer != null ? 9 : 6.5f; Grow(); Pile(); ShowYoung(); Save(); raptor.Restart(); if (thief.Here) thief.Gone();
         }
@@ -84,7 +90,7 @@ namespace Prehistoric
         }
         void Again()
         {
-            var old = D; D = new Data { traits = old.traits, line = old.line + 1, seen = true, sniffed = true, morning = 1, lives = 1 }; Epilogue = Summary = false; epi = 0; Card = $"A NEW FAMILY\nSummer again, in another tree, some years before the end.\nThey are born with the traits of the family before them: {(TraitCount == 0 ? "nothing yet" : TraitList())}."; cardT = 8; impact.Clear(); Daylight.I.day = 1; Daylight.I.hour = 7.1f; raptor.gameObject.SetActive(true); snake.gameObject.SetActive(true); thief.Gone(); D.raidDay = 2; bird.Hold(90); giantT = 40; P.Locked = false; P.Place(W.den + new Vector3(-1.6f, .3f, -3.6f), new Vector3(.35f, 0, 1)); Grow(); Pile(); Traited(); Save();
+            var old = D; D = new Data { plan = 2, traits = old.traits, line = old.line + 1, seen = true, sniffed = true, morning = 1, lives = 1 }; Epilogue = Summary = false; epi = 0; Card = $"A NEW FAMILY\nSummer again, in another tree, some years before the end.\nThey are born with the traits of the family before them: {(TraitCount == 0 ? "nothing yet" : TraitList())}."; cardT = 8; impact.Clear(); Daylight.I.day = 1; Daylight.I.hour = 7.1f; raptor.gameObject.SetActive(true); snake.gameObject.SetActive(true); thief.Gone(); D.raidDay = 2; bird.Hold(90); giantT = 40; P.Locked = false; P.Place(W.den + new Vector3(-1.6f, .3f, -3.6f), new Vector3(.35f, 0, 1)); Grow(); Pile(); Traited(); Save();
         }
     }
 }

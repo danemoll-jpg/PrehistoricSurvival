@@ -7,6 +7,7 @@ namespace Prehistoric
     {
         public static new Leaper I { get; private set; } public const float Reach = 44; public bool HasTarget { get; private set; } public Vector3 Target { get; private set; } public Vector3 TargetUp { get; private set; } public bool Aimed { get; private set; } public bool Swims { get; private set; } public int Leaps { get; private set; } public float Far { get; private set; } public System.Action<bool> Wet; public System.Action Grabbed;
         public float Range => Reach * leg * (Swims ? .4f : Mathf.Lerp(.72f, 1, Stamina * 2)); Vector3 from, v0; float T, tt; readonly (float s, int i)[] best = new (float, int)[4]; int tick;
+        protected override bool Guides => false;
         protected override void Awake() { base.Awake(); I = this; grip = true; walk = 10; run = 28; }
         protected override void Update() { if (Time.deltaTime > 0 && (tick++ & 1) == 0) Seek(); base.Update(); }
         public new void Place(Vector3 p, Vector3 fwd) { Aimed = Swims = HasTarget = false; base.Place(p, fwd); }

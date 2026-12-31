@@ -1,5 +1,13 @@
 # Active plan: Primal Legacy
 
+## Round 16 (version 0.16.0): polish, Dan's first notes from playing (2026-12-31)
+Dan: the forest is long and repetitive, no visible end of winter, falls from great heights, walks round to the underside at the end of a branch, "losing control" (thought it was the stomping); treetops: "I kept getting twisted around".
+- Cause of the twisting and the loss of control: limbs are round, a little off line and you slid round the side, and view and steering turned with you. Measured with `Check` part `limbs` (forest: view tipped on 23 of 36 limbs, now 1) and `CanopyCheck` part `limbs` (24 of 60, now 2). The giants only shake view and pad; both made weaker.
+- `Player/Climber.cs`: `FeelLimb` (direction of the limb from the bark under the feet), `Balance` (pulls to the top, over the shoulder only when you keep pushing, never underneath), `AtEnd` (stop at a limb's end, 0.6 s of pushing goes round), `Landing`/`Path` (the jump that lands on bark, nearest to the one asked for; the ring in the HUD; in the air it follows exactly that way). `Climber.Steady = false` switches it all off for comparing. The ape has its own ways and does not use this.
+- Forest: 8 days instead of 12 (`SeasonDays` 2), 10 minutes per day instead of 14, `EnoughToday` (sleep early), `SleepsToSpring`, `Goal` and `Ahead` on the screen, old saves mapped by `Survival.Eight`.
+- Fire nights of Homo erectus and the Ice Age hurry on while no cat is there. Early ape: 213 ways through forks, longest stop 0.7 s (`ApeCheck` part `forks`).
+- Next: the known rough spots of the other chapters ("To watch when Dan plays" below), then VR.
+
 ## Round 15 (released 2026-12-26, version 0.15.0): the painted cave, modern humans in the ice age
 Built and tested by the test player from beginning to end (`-chapter ice -new -part whole`, about 13 minutes, no deaths), never played by hand.
 - Code: `Game/IceRules.cs` (story, steps 0 to 9), `Game/IceHud.cs`, `Game/Fang.cs` (now for both night cats, through `INight`), `World/IceLand.cs`, `IceAir.cs`, `IceHand.cs`, `Spears.cs`, `Marked.cs`, `Tusker.cs` (the mammoth), `Shaders/Pigment.shader` (drawings), tests `Game/IceCheck.cs`; built by `Editor/IceBuilder.cs` and `IceRig.cs` (`WorldBuilder.IceMake`, `IceAgain`).

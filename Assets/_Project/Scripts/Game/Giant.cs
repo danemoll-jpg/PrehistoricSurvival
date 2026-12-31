@@ -7,7 +7,7 @@ namespace Prehistoric
     {
         public Animal body; public float pace = 26, weight = 1; public string step = "giant_step", voice; public bool Walking { get; private set; } float s, call; Vector3[] path; int mask = ~(1 << 2);
         public float side, behind; public bool grazes; public bool Grazing { get; private set; } float graze, now, nextGraze; // a herd: each keeps its own place, and stops to eat on the way
-        void Start() { path = WorldInfo.I.giantPath; body.FootDown = p => { float d = Vector3.Distance(p, Climber.I.Eye), k = Mathf.Clamp01(1 - d / 480) * weight; Sfx.At(step, p, 1, 620); Climber.I.Shake = k * .62f; Survival.I.Thump(k); }; Show(false); }
+        void Start() { path = WorldInfo.I.giantPath; body.FootDown = p => { float d = Vector3.Distance(p, Climber.I.Eye), k = Mathf.Clamp01(1 - d / 480) * weight; Sfx.At(step, p, 1, 620); Climber.I.Shake = k * (Climber.I.Speed > 1 ? .22f : .42f); Survival.I.Thump(k * .45f); /* felt, but it must never spoil your steering */ }; Show(false); }
         void Show(bool b) { Walking = b; body.gameObject.SetActive(b); }
         public void Hide() => Show(false);
         public void Go(float from = 0) { if (Walking) return; s = Mathf.Max(0, from - behind); call = 4 + behind * .1f; now = pace; graze = 0; nextGraze = 380 - behind * .55f; Grazing = false; Show(true); Place(); }

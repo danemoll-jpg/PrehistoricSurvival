@@ -85,7 +85,7 @@ namespace Prehistoric
             if (!knap) P.Kneel = Mathf.MoveTowards(P.Kneel, (kneelT -= dt) > 0 ? .8f : 0, dt * 2.5f); Clock(dt); D.food = Mathf.Max(0, D.food - dt * (P.Running ? 1.7f : 1) / 900); D.water = Mathf.Max(0, D.water - dt * (P.Running ? 3.0f : 1) / 640); if (D.food <= 0) Drain(dt / 90, "You starved."); else if (D.water <= 0) Drain(dt / 80, "You died of thirst."); else if (D.food > .25f && D.water > .2f) D.health = Mathf.Min(1, D.health + dt * (Lit(P.Feet) > 0 ? .022f : .012f));
             if (Pad.Sniff && Feeling < 7) { Feeling = 9; D.sensed = true; Sfx.Play("sniff", .5f); } if (knap) Knap(dt); else Hands(dt); if (!Dead) Story(dt); if (Card == null && NoteT < 0 && !knap && (hint -= dt) < 0) { hint = 30; if (D.water < .25f) Say("You are thirsty. There is water in the lake and in the pond."); else if (!D.sensed) Say($"{RB}: look round for water, wood, stones and tracks."); else Say(Aim(), 5); }
         }
-        void Clock(float dt) { float to = Hours[D.step], h = Daylight.I.hour; if (D.step is 7 or 12 && h < 12) h += 24; if (h < to) h = Mathf.MoveTowards(h, to, dt * (D.step == 7 ? .062f : D.step == 11 || D.step == 12 ? .03f : D.step == 4 ? .05f : .03f)); Daylight.I.hour = Mathf.Repeat(h, 24); }
+        void Clock(float dt) { float to = Hours[D.step], h = Daylight.I.hour; if (D.step is 7 or 12 && h < 12) h += 24; if (h < to) h = Mathf.MoveTowards(h, to, dt * (D.step == 7 ? (cat.Here ? .075f : .16f) /* the night hurries on while nothing is there */ : D.step == 11 || D.step == 12 ? .03f : D.step == 4 ? .05f : .03f)); Daylight.I.hour = Mathf.Repeat(h, 24); }
 
         // ---------------------------------------------------------------- fire
         void Fires(float dt)

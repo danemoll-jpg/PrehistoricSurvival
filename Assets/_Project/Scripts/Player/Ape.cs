@@ -13,6 +13,7 @@ namespace Prehistoric
         public bool HasSpot { get; private set; } public Vector3 Spot { get; private set; } public Vector3 SpotN { get; private set; } Transform spotT; Limber spotL; public static readonly System.Collections.Generic.List<Limber> limbers = new System.Collections.Generic.List<Limber>();
         Vector3 bow; float mount, tired; Vector3 mFrom, mTo, mN, seatAt; Transform seat, mOn; static readonly RaycastHit[] hits = new RaycastHit[16];
         protected override float Tall => .42f; protected override float EyeAt => .73f; protected override float EyeFwd => .20f;
+        protected override bool Balances => false; protected override bool Guides => false; /* it has its own ways, see below */
         protected override void Awake() { S = Size; base.Awake(); I = this; if (Chapters.ApeGift == 0) Strength = 1.4f; walk = 15; run = 38; gravity = 62; jumpUp = 21; jumpOut = 21; Pad.Hands = true; limbers.Clear(); limbers.AddRange(FindObjectsByType<Limber>()); }
         void OnDestroy() => Pad.Hands = false;
         public new void Place(Vector3 p, Vector3 fwd) { Release(0); Release(1); mount = 0; seat = null; base.Place(p, fwd); }

@@ -18,6 +18,56 @@ namespace Prehistoric
         // 0..1: how easy to see and hear
         public float Notice => quiet * NoticeRaw; float NoticeRaw => Frozen && Speed < .5f ? .12f : Speed < 1 ? .35f : Running ? 1f : .6f;
 
+        // ---- keeping your feet on a limb: it is round, so walking a little off line used to carry you round its side, and the view and the steering turned with you
+        /// <summary>The help on limbs; off only in a test that compares.</summary>
+        public static bool Steady = true; protected virtual bool Balances => true; public bool OnLimb { get; private set; } Vector3 axis, top; float landT, edgeT, freeT, sideT; readonly Vector3[] around = new Vector3[9];
+        void FeelLimb()
+        {   // the way the bark curves under and beside the feet gives the direction of the limb
+            Vector3 u = Vector3.ProjectOnPlane(Fwd, Up).normalized; if (u.sqrMagnitude < .5f) { OnLimb = false; return; } Vector3 v = Vector3.Cross(Up, u); int n = 0; Vector3 o = transform.position + Up * (1.3f * S); float mu = 0, mv = 0;
+            for (int i = 0; i < 12; i++) { float a = i * 60 * Mathf.Deg2Rad + (i < 6 ? 0 : .5f), r = (i < 6 ? .8f : 2.1f) * S; if (n < 9 && Physics.Raycast(o + (u * Mathf.Cos(a) + v * Mathf.Sin(a)) * r, -Up, out var h, 3.2f * S, mask, QueryTriggerInteraction.Ignore)) { around[n++] = h.normal; mu += Vector3.Dot(h.normal, u); mv += Vector3.Dot(h.normal, v); } }
+            if (n < 4) { if (!OnLimb) return; } else
+            {
+                mu /= n; mv /= n; float uu = 0, vv = 0, uv = 0; for (int i = 0; i < n; i++) { float a = Vector3.Dot(around[i], u) - mu, b = Vector3.Dot(around[i], v) - mv; uu += a * a; vv += b * b; uv += a * b; } uu /= n; vv /= n; uv /= n; float mid = (uu + vv) / 2, d = Mathf.Sqrt((uu - vv) * (uu - vv) / 4 + uv * uv), most = mid + d, least = Mathf.Max(mid - d, 0);
+                if (most < .006f || most < least * 3) { OnLimb = false; return; } float an = .5f * Mathf.Atan2(2 * uv, uu - vv) + Mathf.PI / 2; Vector3 ax = u * Mathf.Cos(an) + v * Mathf.Sin(an); if (OnLimb && Vector3.Dot(ax, axis) < 0) ax = -ax; axis = OnLimb ? Vector3.Slerp(axis, ax, .25f).normalized : ax;
+            }
+            OnLimb = Mathf.Abs(axis.y) < .72f; top = Vector3.ProjectOnPlane(Vector3.up, axis).normalized;
+        }
+        Vector3 Balance(Vector3 want, float dt)
+        {
+            landT -= dt; freeT -= dt; if (!Steady || !Balances) { OnLimb = false; return want; } FeelLimb(); if (!OnLimb) return want; Vector3 side = Vector3.Cross(axis, Up).normalized; if (Vector3.Dot(side, top) < 0) side = -side; float s = Vector3.Dot(want, side), all = want.magnitude, high = Vector3.Dot(Up, top), off = Vector3.Angle(Up, top);
+            if (high < .1f) return want - side * Mathf.Min(s, 0) + side * walk; // hanging on below: up again, whatever the stick says
+            if (all > 1 && Mathf.Abs(s) > .8f * all)
+            {   // across the limb: over its shoulder only when you keep pushing, and never underneath
+                if (s > 0) return want; if (high < .72f) sideT += dt; float stop = sideT > .5f ? .15f : .62f; return want - side * (s * (1 - Mathf.Clamp01((high - stop) / .2f)));
+            }
+            sideT = 0;
+            float pull = all > 1 ? Mathf.Max(walk, all * .5f) : landT > 0 || high < .3f ? walk * .8f : 0; if (s < 0) want -= side * (s * Mathf.Clamp01((off - 5) / 15)); return want + side * (pull * Mathf.Clamp01((off - 5) / 28));
+        }
+        /// <summary>The end of a limb: you stop there, ready to jump. Only when you keep pushing do you climb on round it.</summary>
+        bool AtEnd(Vector3 dir, float dt)
+        {
+            if (!Steady || !Balances || freeT > 0 || Up.y < .5f) return false; Vector3 p = transform.position; if (Physics.SphereCast(p + Up * (.8f * S), .25f * S, dir, out _, 2.2f * S, mask, QueryTriggerInteraction.Ignore)) return false;
+            if (Physics.Raycast(p + dir * (1.1f * S) + Up * (1.2f * S), -Up, out var h, 3 * S, mask, QueryTriggerInteraction.Ignore) && h.normal.y > .25f) return false; if (OnLimb && Mathf.Abs(Vector3.Dot(dir, axis)) < .7f) return false; edgeT += dt; if (edgeT > .6f) { freeT = 1.6f; edgeT = 0; return false; } return true;
+        }
+
+        // ---- where a jump will come down
+        protected virtual bool Guides => true; public bool HasLand { get; private set; } public Vector3 LandAt { get; private set; } bool guided; int beat; readonly Vector3[] wayP = new Vector3[29], wayV = new Vector3[29]; int wayN; Vector3 ringV; float ringT = -9;
+        Vector3 Launch(Vector2 mv, float yaw, float power)
+        {
+            Vector3 l = Quaternion.AngleAxis(yaw, Vector3.up) * cam.transform.forward, up = Vector3.Slerp(Vector3.up, Up, .45f).normalized; float k = Mathf.Lerp(.55f, 1, mv.magnitude) * (Running ? 1.12f : 1) * Mathf.Lerp(.75f, 1, Stamina) * power; Vector3 o = Vector3.Slerp(Vector3.ProjectOnPlane(l, Up), l, .5f).normalized;
+            return o * jumpOut * leg * k + up * jumpUp * (.5f + .5f * leg) * (.7f + .3f * k) + Up * 4;
+        }
+        bool Path(Vector3 v, out RaycastHit h)
+        {
+            Vector3 p = transform.position + Up * (.35f * S + R); h = default; const float d = .02f; float t = 0; wayP[0] = p; wayV[0] = v; wayN = 1; for (int i = 0; i < 28; i++) { Vector3 q = p; for (int k = 0; k < 3; k++) { Vector3 w = v; v += Vector3.down * (gravity * d); v *= 1 - .22f * d; q += (w + v) * (.5f * d); } t += .06f; wayP[i + 1] = q; wayV[i + 1] = v; wayN = i + 2; Vector3 s = q - p; float l = s.magnitude; if (Physics.SphereCast(p, t < .13f ? R * .4f : R * 1.15f, s / l, out h, l, mask, QueryTriggerInteraction.Ignore) && (t > .13f || h.distance > .3f * S)) return true; p = q; } return false;
+        }
+        static readonly (float yaw, float power)[] Tries = { (0, 1), (0, 1.1f), (0, .9f), (5, 1), (-5, 1), (5, 1.1f), (-5, 1.1f), (0, 1.2f), (0, .78f), (10, 1), (-10, 1), (5, .85f), (-5, .85f), (10, 1.15f), (-10, 1.15f), (15, 1.05f), (-15, 1.05f), (10, .85f), (-10, .85f) };
+        /// <summary>The jump that comes down on bark, as near as possible to the one you are asking for.</summary>
+        bool Landing(Vector2 mv, out Vector3 v, out Vector3 at)
+        {
+            v = at = Vector3.zero; if (!Steady || !Guides || Ground == "litter" || Pitch > 55) return false; foreach (var (yaw, power) in Tries) { v = Launch(mv, yaw, power); if (Path(v, out var h) && Name(h) != "litter" && h.point.y > transform.position.y - 42 && h.normal.y > -.35f && (h.point - transform.position).magnitude > 4.5f * S) { at = h.point; return true; } } return false;
+        }
+
         protected virtual void Awake() { I = this; mask = ~(1 << 2); smoothUp = Up; }
         public void Place(Vector3 p, Vector3 fwd) { transform.position = p; vel = Vector3.zero; Up = smoothUp = Vector3.up; Fwd = Vector3.ProjectOnPlane(fwd, Up).normalized; Pitch = 0; Grounded = true; Snap(3); lastSafe = transform.position; Pose(1); }
         public void Aim(Vector3 at) { var d = at - Eye; Fwd = Vector3.ProjectOnPlane(d, smoothUp).normalized; Pitch = -Mathf.Asin(Mathf.Clamp(Vector3.Dot(d.normalized, smoothUp), -1, 1)) * Mathf.Rad2Deg; }
@@ -34,13 +84,13 @@ namespace Prehistoric
             if (Grounded)
             {
                 Vector3 f = Vector3.ProjectOnPlane(Fwd, Up).normalized, r = Vector3.Cross(Up, f); float steep = Mathf.Clamp01(Up.y * .5f + .5f); Vector3 want = (f * mv.y + r * mv.x) * (Running ? run : walk) * Mathf.Lerp(grip ? .92f : .62f, 1, steep);
-                vel = Vector3.MoveTowards(vel, want, (want.sqrMagnitude > vel.sqrMagnitude ? 95 : 130) * dt); vel = Vector3.ProjectOnPlane(vel, Up); Speed = vel.magnitude;
+                want = Balance(want, dt); vel = Vector3.MoveTowards(vel, want, (want.sqrMagnitude > vel.sqrMagnitude ? 95 : 130) * dt); vel = Vector3.ProjectOnPlane(vel, Up); Speed = vel.magnitude;
                 if (!Locked && Pad.Jump && !Frozen) { Leap(mv); }
                 else { float left = Speed * dt; int n = Mathf.Clamp(Mathf.CeilToInt(left / (.22f * S)), 1, 8); for (int i = 0; i < n && Grounded; i++) Crawl(dt / n); }
             }
             else Fly(dt);
             // the camera's up follows the bark slowly, so small bumps never shake the view
-            smoothUp = Vector3.Slerp(smoothUp, Up, 1 - Mathf.Exp(-dt * (Grounded ? 6.5f : 3f))).normalized; Fwd = Vector3.ProjectOnPlane(Fwd, smoothUp); if (Fwd.sqrMagnitude < 1e-3f) Fwd = Vector3.ProjectOnPlane(cam.transform.up, smoothUp); Fwd = Fwd.normalized;
+            if (!Grounded) OnLimb = false; if (Guides && (beat++ & 3) == 0) { Vector3 la = default, rv = default; HasLand = Grounded && !Locked && Landing(mv, out rv, out la); if (HasLand) { LandAt = la; ringV = rv; ringT = Time.time; } } smoothUp = Vector3.Slerp(smoothUp, OnLimb && Vector3.Dot(Up, top) > -.5f ? Vector3.Slerp(Up, top, .6f) : Up, 1 - Mathf.Exp(-dt * (Grounded ? 6.5f : 3f))).normalized; Fwd = Vector3.ProjectOnPlane(Fwd, smoothUp); if (Fwd.sqrMagnitude < 1e-3f) Fwd = Vector3.ProjectOnPlane(cam.transform.up, smoothUp); Fwd = Fwd.normalized;
             Vel = vel; Pose(dt);
             if (transform.position.y < -60) Place(lastSafe, Fwd);
         }
@@ -52,6 +102,7 @@ namespace Prehistoric
             {   // something in front: climb on to it when it is steep, else it is only a bump
                 float turn = Vector3.Angle(Up, w.normal); if (turn > 38) { var q = Quaternion.FromToRotation(Up, w.normal); q = Quaternion.Slerp(Quaternion.identity, q, Mathf.Min(1, 26 * dt * 6 / Mathf.Max(turn, 1) * 9)); Turn(q); step = Vector3.ProjectOnPlane(vel, Up) * dt; }
             }
+            if (len > 1e-5f && AtEnd(dir, dt)) { vel = Vector3.zero; if (Cast(p + Up * (Tall * S), -Up, (Tall + .9f) * S, out var stay)) Settle(stay, dt); return; } if (freeT <= 0 && edgeT > 0) edgeT = Mathf.Max(0, edgeT - dt * .5f);
             Vector3 np = p + step;
             if (Cast(np + Up * (Tall * S), -Up, (Tall + .9f) * S, out var h) && Vector3.Angle(Up, h.normal) < 80) { Settle(h, dt); return; }
             // over an edge: reach round and hold the far side
@@ -70,21 +121,27 @@ namespace Prehistoric
 
         protected virtual void Leap(Vector2 mv)
         {
-            Vector3 look = cam.transform.forward, up = Vector3.Slerp(Vector3.up, Up, .45f).normalized; float k = Mathf.Lerp(.55f, 1, mv.magnitude) * (Running ? 1.12f : 1) * Mathf.Lerp(.75f, 1, Stamina); Vector3 o = Vector3.Slerp(Vector3.ProjectOnPlane(look, Up), look, .5f).normalized;
-            vel = o * jumpOut * leg * k + up * jumpUp * (.5f + .5f * leg) * (.7f + .3f * k) + Up * 4; Grounded = false; air = 0; grabWait = .12f; Stamina = Mathf.Max(0, Stamina - .10f); transform.position += Up * (.35f * S); Jumped?.Invoke();
+            guided = Landing(mv, out var gv, out var ga); if (!guided && Guides && Time.time - ringT < .2f && Path(ringV, out var rh) && Name(rh) != "litter") { guided = true; gv = ringV; ga = rh.point; } if (guided) LandAt = ga;
+            vel = guided ? gv : Launch(mv, 0, 1); HasLand = false; Grounded = false; air = 0; grabWait = .12f; Stamina = Mathf.Max(0, Stamina - .10f); transform.position += Up * (.35f * S); Jumped?.Invoke();
         }
         protected virtual void Fly(float dt)
         {
-            air += dt; grabWait -= dt; vel += Vector3.down * (gravity * dt); vel *= 1 - .22f * dt; if (vel.y < -88) vel.y = -88; // a small animal never falls very fast
-            Up = Vector3.Slerp(Up, Vector3.up, 1 - Mathf.Exp(-dt * 2.2f)); var mv = Locked ? Vector2.zero : Pad.Move; vel += (Fwd * mv.y + Vector3.Cross(smoothUp, Fwd) * mv.x) * (13 * dt);
-            Vector3 p = transform.position + Up * R; float len = vel.magnitude * dt; Speed = vel.magnitude;
-            if (Physics.SphereCast(p - vel.normalized * .1f, grabWait > 0 ? R * .4f : R, vel.normalized, out var h, len + .15f * S, mask, QueryTriggerInteraction.Ignore) && (grabWait <= 0 || h.distance > .3f * S))
+            air += dt; grabWait -= dt; Vector3 v0 = vel; vel += Vector3.down * (gravity * dt); vel *= 1 - .22f * dt; if (vel.y < -88) vel.y = -88; // a small animal never falls very fast
+            if (guided) transform.position += Up * R; Up = Vector3.Slerp(Up, Vector3.up, 1 - Mathf.Exp(-dt * 2.2f)); if (guided) transform.position -= Up * R; var mv = Locked ? Vector2.zero : Pad.Move; if (guided && air > 1.8f) guided = false; if (!guided) vel += (Fwd * mv.y + Vector3.Cross(smoothUp, Fwd) * mv.x) * (13 * dt);
+            Vector3 p = transform.position + Up * R; Vector3 go = (v0 + vel) * .5f;
+            if (guided)
+            {   // exactly the way that was looked at before the jump, so that the ring is a promise
+                int i = (int)(air / .06f); if (i >= wayN - 1) { Vector3 d = LandAt - p; if (d.magnitude < 6 * S && Physics.SphereCast(p, R * .5f, d.normalized, out var end, d.magnitude + 1, mask, QueryTriggerInteraction.Ignore)) { on = end.collider.transform; Catch(end.point, end.normal, Name(end)); return; } guided = false; }
+                else { float s = air - i * .06f, k = s / .06f; Vector3 q = wayP[i] + wayV[i] * s + (wayV[i + 1] - wayV[i]) * (s * k * .5f); go = (q - p) / dt; vel = Vector3.Lerp(wayV[i], wayV[i + 1], k); }
+            }
+            float len = go.magnitude * dt; Speed = vel.magnitude;
+            if (Physics.SphereCast(p - go.normalized * .1f, grabWait > 0 ? R * .4f : R, go.normalized, out var h, len + .15f * S, mask, QueryTriggerInteraction.Ignore) && (grabWait <= 0 || h.distance > .3f * S))
             {
                 on = h.collider.transform; Catch(h.point, h.normal, Name(h)); return;
             }
-            transform.position += vel * dt;
+            transform.position += go * dt;
         }
-        protected void Catch(Vector3 p, Vector3 n, string what) { float hit = Mathf.Max(0, -Vector3.Dot(vel, n)); transform.position = p; Turn(Quaternion.FromToRotation(Up, n)); vel = Vector3.ProjectOnPlane(vel, Up) * .35f; Grounded = true; Ground = what; dip = Mathf.Min(.42f, hit * .008f); Landed?.Invoke(hit); }
+        protected void Catch(Vector3 p, Vector3 n, string what) { float hit = Mathf.Max(0, -Vector3.Dot(vel, n)); transform.position = p; Turn(Quaternion.FromToRotation(Up, n)); vel = Vector3.ProjectOnPlane(vel, Up) * .35f; Grounded = true; guided = false; landT = 1.2f; edgeT = 0; Ground = what; dip = Mathf.Min(.42f, hit * .008f); Landed?.Invoke(hit); }
 
         protected virtual float Tall => 1; /* from how high the feet look for bark */ protected virtual float EyeAt => .72f; protected virtual float EyeFwd => .12f;
         void Pose(float dt)
