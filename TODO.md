@@ -1,5 +1,11 @@
 # Active plan: Primal Legacy
 
+## Round 18 (version 0.18.0): the page for choosing a chapter (2026-12-31)
+Dan: "The ui to select the chapters is cool but seems a little clunky and not very intuitive." He likes the look: the poster stays.
+- `Game/Title.cs` new: one path of round pictures that splits (people above, sea below, the cat from the ape's valley), plain names, tick = finished, yellow dot = begun, a card that never moves, Continue (Y / Q) for the last game or the next chapter after a finished one. Right goes through all in `Line`, left leads back along the path, up and down change the row. Mouse: click chooses, a second click or the button plays.
+- Music volume on this page is LB / RB or - / + (up and down choose now); its bar was hidden behind the poster until now.
+- Test: `-title -saves` (sample progress) and `-title` (new player).
+
 ## Round 17 (version 0.17.0): polish, the rest of the chapters (2026-12-31)
 - `Paint.GoalLine`: every chapter keeps its goal on the screen, on a soft dark shade.
 - Real bug from 0.16.0: `Climber.AtEnd` could hold you for good on rough bark (the end was felt only every other frame, so its 0.6 s never ran out). Now the time counts as long as you push at the same place. `CanopyCheck` part `walks -n 500` and `Check` part `limbs` count walks that stand still: 0. `Climber.Tracing` says why the feet stopped.
