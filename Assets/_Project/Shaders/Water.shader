@@ -50,7 +50,7 @@ Shader "PS/Water"
                 {
                     half c = saturate(dot(-d, n)); half F = 0.022 + 0.978 * pow(1 - c, 5); float3 r = reflect(d, n); r.y = abs(r.y) + 0.004; r = normalize(r); half3 m = Mirror(i.wp, r, i.cs.xy);
                     half sh = MainLightRealtimeShadow(TransformWorldToShadowCoord(i.wp)); half3 h = normalize(_MainLightPosition.xyz - d); m += _MainLightColor.rgb * sh * pow(saturate(dot(n, h)), 900) * 6; m = lerp(m, _MistSky.rgb * 1.1 + _MistSun.rgb * 0.18, 1 - exp(-_MistP.x * 0.8 * dist));
-                    return half4(m, F * saturate(behind * 3 + 0.15));
+                    return half4(m * (1 - _PsSea.y), F * saturate(behind * 3 + 0.15));
                 }
                 // from below: past about 49 degrees everything is mirrored
                 n = -n; half c = saturate(dot(-d, n)); half k = 1 - 1.777 * (1 - c * c); half F = k <= 0 ? 1 : saturate(0.03 + pow(1 - sqrt(k), 4)); 

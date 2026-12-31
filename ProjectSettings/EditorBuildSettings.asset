@@ -39,6 +39,9 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/Ape.unity
     guid: a6d148f57da125d4895e7ed1f0bc6311
   - enabled: 1
+    path: Assets/_Project/Scenes/Swamp.unity
+    guid: cced4cb906edc9f458e6b5d4a357f4d2
+  - enabled: 1
     path: Assets/_Project/Scenes/Lake.unity
     guid: 81d9dca71e051ef438cf82e95ff92f26
   - enabled: 1

@@ -131,6 +131,19 @@ A={
         ('legU','hips',(.10,.40,.15),(.14,.34,-.08)),('legL','legU',(.14,.34,-.08),(.14,.49,-.24)),('foot','legL',(.14,.49,-.24),(.14,.35,-.46))],
   right=[('armU','chest',(-.14,-.48,.12),(-.16,-.46,-.12)),('armL','armU',(-.16,-.46,-.12),(-.16,-.52,-.38)),('hand','armL',(-.16,-.52,-.38),(-.17,-.62,-.46)),
         ('legU','hips',(-.11,.33,.15),(-.15,.22,-.06)),('legL','legU',(-.15,.22,-.06),(-.15,.31,-.24)),('foot','legL',(-.15,.31,-.24),(-.16,.16,-.46))]),
+ # the coal swamps: one of the first reptiles (20 cm), and the hunter in the water, whose picture has the mouth open already
+ 'hylonomus':dict(src='c_hylonomus',length=2.0,
+  mid=[('hips',None,(-.18,.05),(-.33,.045)),('spine','hips',(-.33,.045),(-.48,.045)),('chest','spine',(-.48,.045),(-.66,.055)),('neck','chest',(-.66,.055),(-.76,.12)),('head','neck',(-.76,.12),(-.94,.13)),
+       ('tail1','hips',(-.14,.05),(.08,.015)),('tail2','tail1',(.08,.015),(.32,-.01)),('tail3','tail2',(.32,-.01),(.60,-.015)),('tail4','tail3',(.60,-.015),(.93,-.01))],
+  pair=[('armU','chest',(.06,-.63,.03),(.165,-.60,-.02)),('armL','armU',(.165,-.60,-.02),(.18,-.67,-.15)),('hand','armL',(.18,-.67,-.15),(.25,-.75,-.18)),
+        ('legU','hips',(.06,-.22,.03),(.175,-.25,-.01)),('legL','legU',(.175,-.25,-.01),(.19,-.17,-.14)),('foot','legL',(.19,-.17,-.14),(.29,-.17,-.18))]),
+ 'dendrerpeton':dict(src='c_dendrerpeton',length=10,openjaw=dict(hinge=(-.690,.0862),knee=-.82,front=(-.945,.075)),
+  mid=[('hips',None,(.16,.06),(-.02,.06)),('spine','hips',(-.02,.06),(-.22,.05)),('chest','spine',(-.22,.05),(-.46,.05)),('neck','chest',(-.46,.05),(-.62,.08)),('head','neck',(-.62,.08),(-.94,.13)),
+       ('tail1','hips',(.20,.06),(.38,.04)),('tail2','tail1',(.38,.04),(.56,.02)),('tail3','tail2',(.56,.02),(.75,.0)),('tail4','tail3',(.75,.0),(.94,-.01))],
+  left=[('armU','chest',(.11,-.46,.03),(.22,-.45,-.04)),('armL','armU',(.22,-.45,-.04),(.22,-.53,-.17)),('hand','armL',(.22,-.53,-.17),(.28,-.60,-.195)),
+        ('legU','hips',(.10,.11,.03),(.22,.12,-.03)),('legL','legU',(.22,.12,-.03),(.25,.08,-.16)),('foot','legL',(.25,.08,-.16),(.31,.02,-.195))],
+  right=[('armU','chest',(-.11,-.49,.03),(-.24,-.49,-.04)),('armL','armU',(-.24,-.49,-.04),(-.22,-.58,-.17)),('hand','armL',(-.22,-.58,-.17),(-.25,-.68,-.195)),
+        ('legU','hips',(-.10,.13,.03),(-.20,.15,-.03)),('legL','legU',(-.20,.15,-.03),(-.22,.21,-.16)),('foot','legL',(-.22,.21,-.16),(-.30,.17,-.195))]),
  # a horse walks on its toes: the arm bends at the wrist, the leg at the heel
  # the plains of Africa: antelope, three-toed horse, grass-eating monkey, elephant
  'antelope':dict(src='c_antelope_s',length=12,
@@ -286,6 +299,7 @@ for n in names:
     def bone(name,par,h,t): b=eb.new(name); b.head=h; b.tail=t; b.parent=eb.get(par) if par else None; return b
     for name,par,h,t in a['mid']: bone(name,par,(0,*h),(0,*t))
     P={'hips','chest','spine'}
+    if 'openjaw' in a: bone('jaw','head',(0,*a['openjaw']['hinge']),(0,a['openjaw']['front'][0],a['openjaw']['front'][1]-.03))
     if 'jaw' in a: bone('jaw','head',(0,*a['jaw']['hinge']),(0,a['jaw']['front'][0],a['jaw']['front'][1]-.02))
     for name,par,h,t in a.get('pair',[]):
         for s,k in(('.L',1),('.R',-1)): bone(name+s,par if par in P else par+s,(h[0]*k,h[1],h[2]),(t[0]*k,t[1],t[2]))
@@ -302,6 +316,19 @@ for n in names:
             if a['stiff'](v.co):
                 for g in [x.group for x in v.groups]: ob.vertex_groups[g].remove([v.index])
                 ob.vertex_groups['head'].add([v.index],1,'REPLACE')
+    if 'openjaw' in a: # everything below the gap, in front of the corner of the mouth
+        (hy,hz),(fy,fz)=a['openjaw']['hinge'],a['openjaw']['front']; kn=a['openjaw']['knee']; J=ob.vertex_groups.get('jaw') or ob.vertex_groups.new(name='jaw'); H=ob.vertex_groups['head']
+        for v in ob.data.vertices:
+            y,z=v.co.y,v.co.z; old=sum(g.weight for g in v.groups if g.group==J.index); J.remove([v.index]); t=max(0,min(1,(hy+.03-y)/.09)); w=t*t*(3-2*t) if z<hz+(fz-hz)*max(0,kn-y)/(kn-fy) and y<hy+.03 else 0
+            if y<hy-.03:
+                for g in [x.group for x in v.groups]: ob.vertex_groups[g].remove([v.index])
+                if w<1: H.add([v.index],1-w,'REPLACE')
+                if w>0: J.add([v.index],w,'REPLACE')
+            else:
+                if old>0: H.add([v.index],old,'ADD')
+                if w>0:
+                    for g in v.groups: g.weight*=1-w
+                    J.add([v.index],w,'REPLACE')
     if 'jaw' in a:
         cx=a['jaw'].get('cx',0) # a head that looks a little to one side: its middle is moved to 0 for the cutting
         for v in ob.data.vertices: v.co.x-=cx

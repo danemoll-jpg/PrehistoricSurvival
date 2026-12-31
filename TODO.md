@@ -1,5 +1,14 @@
 # Active plan: Primal Legacy
 
+## Round 20 (version 0.20.0): the coal swamps, one of the first reptiles (2026-12-31)
+Dan: "those sound good" (T. rex first, then the coal swamps) and four pictures. Tested by the test player from beginning to end, never played by hand.
+- You are Hylonomus, 20 cm long. Six parts (`SwampRules.D.step`): eat 7 insects, cross the fallen trunks, flee up a tree from a taken stump, ride an Arthropleura over the lagoon, climb the hill, line the hollow with 3 dry leaves, lay the eggs and bite the hunter's nose 5 times. Caught once costs only the tail (grows back after 3 insects); losing restarts only that part. Ending at the cliff of Joggins.
+- Code: `Player/Scurrier.cs`, `HyloSnout.cs`, `LooseTail.cs`; `World/SwampLand.cs`, `Newt.cs` (the hunter Dendrerpeton, only one at a time comes for you), `Griffin.cs`, `Manylegs.cs` (the giant), `Morsel.cs`, `SwampAir.cs`; `Game/SwampRules/SwampHud/SwampCheck`; `Editor/SwampBuilder.cs` (`WorldBuilder.SwampMake` whole, `SwampAgain` only the living), `SwampRig.cs`.
+- Test: `-chapter swamp` (all parts), `-part photo|views|eat|logs|escape|ride|hill|clumsy|nest|end|whole`. `end` ends the story, so it must stay last.
+- Guesses, said so in the summary: tail dropping (shown only for a reptile about 30 million years younger), eggs in a stump, the ride. Whether the animals lived in the stumps or fell in is still argued about.
+- To watch when Dan plays: whether it is too short (the test player needs under 4 minutes), jumping the gaps with a controller, the ride with hunters from both sides.
+- Next: Dan's notes from playing. Later list: owl, Basilosaurus, mammoth, cave lion, Cambrian, end of the Permian, Jurassic glider, Megalodon seas, VR.
+
 ## Round 19 (version 0.19.0): the T. rex chapter (2026-12-31)
 Dan: "those sound good" to playing as other animals; T. rex first, then the coal swamps. Tested by the test player from beginning to end, never played by hand.
 - One day, five parts (`RexRules.D.step`): bring down a duck-bill, eat, keep the kill from another T. rex, drive the old Triceratops from the water, drink under the new star. Losing restarts only that part.

@@ -7,7 +7,7 @@ namespace Prehistoric
     // the spine, neck and tail follow. Works for four legs, two legs, and the player's own forepaws.
     public sealed class Animal : MonoBehaviour
     {
-        public float speed, stride, crouch; public bool airborne, own; public float strideLength = 3f, lift = .35f; public Vector3? lookAt; public float jawOpen, lunge; public float turn; /* 0..1 a walking whale in the water: the back rolls up and down, the feet paddle */ public float swim;
+        public float speed, stride, crouch; public bool airborne, own; public float strideLength = 3f, lift = .35f; public Vector3? lookAt; public float jawOpen, lunge; public float turn; /* 0..1 a walking whale in the water: the back rolls up and down, the feet paddle */ public float swim; /* how much the back bends from side to side with every step, in degrees: lizards, salamanders */ public float wriggle;
         public System.Action<Vector3> FootDown;
         sealed class Leg { public Transform a, b, c, d; public float l1, l2, phase; public Vector3 rest, plant; public Quaternion cRest; public bool fore, up; }
         readonly List<Leg> legs = new List<Leg>(); readonly Dictionary<string, Transform> t = new Dictionary<string, Transform>(); readonly Dictionary<Transform, (Vector3 p, Quaternion q)> rest = new Dictionary<Transform, (Vector3, Quaternion)>();
@@ -34,6 +34,7 @@ namespace Prehistoric
             hips.position += up * ((Mathf.Sin(stride * Mathf.PI * 4) * .035f * go + Mathf.Sin(Time.time * 1.6f) * .008f - crouch * .22f) * sc); hips.Rotate(right, Mathf.Sin(stride * Mathf.PI * 2) * 5 * gallop, Space.World);
             if (lunge > 0) { hips.position += fwd * lunge * sc * .8f - up * lunge * sc * .45f; hips.Rotate(right, (biped ? 34 : 14) * lunge, Space.World); }
             for (int i = 0; i < tail.Count; i++) { float w = Mathf.Sin(Time.time * .9f - i * .7f) * 3 + Mathf.Sin(stride * Mathf.PI * 2 - i * .6f) * 5 * go - turn * 5; tail[i].Rotate(up, w, Space.World); tail[i].Rotate(right, Mathf.Sin(Time.time * .6f - i * .5f) * 1.5f, Space.World); }
+            if (wriggle > 0 && hips) { float a = wriggle * Mathf.Clamp01(speed / (strideLength * .5f)), w = stride * Mathf.PI * 2; hips.Rotate(up, Mathf.Sin(w) * a, Space.World); var c1 = Bone("spine"); var c2 = Bone("chest"); if (c1) c1.Rotate(up, -Mathf.Sin(w) * a * .9f, Space.World); if (c2) c2.Rotate(up, -Mathf.Sin(w) * a * .9f, Space.World); if (neck.Count > 0) neck[0].Rotate(up, Mathf.Sin(w) * a * .7f, Space.World); for (int i = 0; i < tail.Count; i++) tail[i].Rotate(up, Mathf.Sin(w - .7f - i * .9f) * a * 1.15f, Space.World); }
             if (swim > 0) { float a = 3 + 7 * swim, w = stride * Mathf.PI * 2; foreach (var (n, k) in Back) { var b = Bone(n); if (b) b.Rotate(right, Mathf.Sin(w - k) * a * (k < 0 ? .35f : .75f + k * .22f), Space.World); } }
             if (biped) foreach (var s in new[] { ".L", ".R" }) if (Bone("armU" + s)) Bone("armU" + s).Rotate(right, Mathf.Sin(stride * 6.283f) * 5 * go + 3 * Mathf.Sin(Time.time * 1.3f), Space.World);
             if (biped) foreach (var s in new[] { ".L", ".R" }) if (Bone("hand" + s)) Bone("hand" + s).Rotate(right, Mathf.Lerp(48, 10, lunge) + 4 * Mathf.Sin(stride * 6.283f), Space.World); // wings folded back, opened to strike

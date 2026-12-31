@@ -3,7 +3,7 @@ namespace Prehistoric
     // Raise both for every release (Tools/Launcher/make_release.py reads these two lines); Build only ever goes up.
     public static class GameVersion
     {
-        public const string Version = "0.19.0";
-        public const int Build = 17;
+        public const string Version = "0.20.0";
+        public const int Build = 18;
     }
 }

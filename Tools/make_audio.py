@@ -204,6 +204,14 @@ S = {
  "hyneria_strike": ("a giant fish striking under water: a violent muffled surge and huge jaws clapping shut", 1.0, 0, -12, 2),
  "hyneria_bite": ("a heavy muffled bite under water with a thud, a burst of bubbles", .9, 0, -12, 1),
  "hyneria_far": ("a very low distant groan and slow tail sweep of an enormous fish far away under water", 3.5, 0, -20, 2),
+ "swamp_day": ("ambience of a primeval swamp forest: many insects humming and clicking, slow drops falling into still water, no birds, no frogs", 20, 1, -27, 1),
+ "many_feet": ("many small hard insect legs walking steadily through shallow water and leaves, soft clicking and light splashing, close", 6, 1, -26, 1),
+ "big_wings": ("wings of a giant dragonfly flying close by, deep dry papery fluttering hum, steady", 5, 1, -22, 1),
+ "newt_hiss": ("a large salamander-like animal hisses and gurgles deep in its throat, wet and threatening", 1.8, 0, -17, 2),
+ "newt_hurt": ("a large amphibian gives a short hurt croaking bark and pulls back", 1.0, 0, -16, 2),
+ "tail_drop": ("a small wet snap, then a quick light slapping wriggle on bark", 1.2, 0, -18, 1),
+ "lizard_hurt": ("a tiny high short squeak of a small lizard", .5, 0, -19, 2),
+ "hatch": ("small leathery egg shells tearing and cracking open softly, tiny wet movements, close", 4, 0, -22, 1),
  "wind": ("soft wind through high tree tops, steady", 14, 1, -26, 1),
 }
 def main():

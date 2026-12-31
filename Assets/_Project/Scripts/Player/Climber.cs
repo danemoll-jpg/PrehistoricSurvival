@@ -9,8 +9,8 @@ namespace Prehistoric
         public static Climber I { get; private set; }
         public float walk = 9f, run = 27f, gravity = 72f, jumpUp = 21f, jumpOut = 27f;
         public Camera cam; public Animal body; public Camera Cam => cam; public Vector3 Feet => transform.position; public float Claw => 0;
-        public Vector3 Up { get; protected set; } = Vector3.up; public Vector3 Fwd { get; protected set; } = Vector3.forward; public float Pitch { get; private set; }
-        public Vector3 Vel { get; private set; } public bool Grounded { get; protected set; } = true; public bool Frozen { get; private set; } public bool Running { get; private set; } public float Speed { get; protected set; }
+        public Vector3 Up { get; protected set; } = Vector3.up; public Vector3 Fwd { get; protected set; } = Vector3.forward; public float Pitch { get; protected set; }
+        public Vector3 Vel { get; protected set; } public bool Grounded { get; protected set; } = true; public bool Frozen { get; protected set; } public bool Running { get; protected set; } public float Speed { get; protected set; }
         public float Stamina = 1; public float leg = 1, breath = 1, quiet = 1; public bool grip; /* traits, see Chapter.cs */ public Vector3 Eye => cam.transform.position; public float Stride => stride; public bool Locked; public string Ground { get; protected set; } = "bark";
         public System.Action<float> Landed; public System.Action Jumped; public System.Action<float> Stepped;
         protected float S = 1; /* how big the animal is; the numbers below are for the first one */ protected float R => .30f * S; protected Transform on; /* what it stands on */ protected int mask; protected Vector3 smoothUp = Vector3.up, vel; protected float air, dip, grabWait; float bob, stride, eyeH = 1, roll, shake; protected Vector3 lastSafe;
@@ -144,7 +144,7 @@ namespace Prehistoric
         protected void Catch(Vector3 p, Vector3 n, string what) { float hit = Mathf.Max(0, -Vector3.Dot(vel, n)); transform.position = p; Turn(Quaternion.FromToRotation(Up, n)); vel = Vector3.ProjectOnPlane(vel, Up) * .35f; Grounded = true; guided = false; landT = 1.2f; edgeT = 0; Ground = what; dip = Mathf.Min(.42f, hit * .008f); Landed?.Invoke(hit); }
 
         protected virtual float Tall => 1; /* from how high the feet look for bark */ protected virtual float EyeAt => .72f; protected virtual float EyeFwd => .12f;
-        void Pose(float dt)
+        protected void Pose(float dt)
         {
             float sp = Grounded ? Speed : 0; float before = stride; stride += sp * dt / ((Running ? 3.4f : 1.5f) * S); if (Mathf.Floor(stride * 2) != Mathf.Floor(before * 2)) Stepped?.Invoke(sp);
             bob = Mathf.Lerp(bob, Mathf.Clamp01(sp / 10), 1 - Mathf.Exp(-dt * 8)); dip = Mathf.MoveTowards(dip, 0, dt * 1.3f); float want = Frozen ? .64f : 1; float D(float v) => v * S; eyeH = Mathf.Lerp(eyeH, want, 1 - Mathf.Exp(-dt * 9));
