@@ -1,0 +1,83 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using UnityEngine;
+
+namespace Prehistoric
+{
+    // -psCheck <dir> -chapter rex: plays the T. rex chapter through the real controls, takes pictures, writes report.txt and quits. Does nothing otherwise.
+    public sealed class RexCheck : MonoBehaviour
+    {
+        string dir; readonly StringBuilder rep = new StringBuilder(); int shot, bad, errors; readonly List<float> ft = new List<float>(); Tyrant P; RexRules S; ValleyLand L; RexLand N;
+        void Awake() { dir = GameArgs.Value("-psCheck"); if (dir == null) { enabled = false; return; } Directory.CreateDirectory(dir); Pad.Scripted = true; Application.logMessageReceived += (m, st, t) => { if (t == LogType.Error || t == LogType.Exception || t == LogType.Assert) { if (m.StartsWith("Failed to get first mouse")) return; errors++; if (errors < 9) rep.AppendLine("ERROR " + m + " " + (st.Length > 300 ? st.Substring(0, 300) : st)); } }; StartCoroutine(Go()); }
+        void Update() { if (dir != null) ft.Add(Time.unscaledDeltaTime); } void Write(string f) => File.WriteAllText(Path.Combine(dir, f), rep.ToString()); void Say(string s) { rep.AppendLine($"      {Time.time:0} s  {s}"); Write("so-far.txt"); } void Ok(string n, bool b, string x = "") { if (!b) bad++; rep.AppendLine((b ? "ok    " : "FAIL  ") + n + "  " + x); Write("so-far.txt"); }
+        void Fps(string n) { if (ft.Count < 20) return; ft.Sort(); rep.AppendLine($"fps   {n}: {ft.Count / ft.Sum():0} average, {1 / ft[(int)(ft.Count * .99f)]:0} in the slowest 1%"); ft.Clear(); }
+        IEnumerator Pic(string n) { yield return new WaitForEndOfFrame(); var t = ScreenCapture.CaptureScreenshotAsTexture(); File.WriteAllBytes(Path.Combine(dir, $"{++shot:00}_{n}.jpg"), t.EncodeToJPG(90)); Destroy(t); yield return null; ft.Clear(); }
+        static void Stop() { Pad.SMove = Pad.SLook = Vector2.zero; Pad.SRun = Pad.SFreeze = false; } static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0, v.z); static float Far(Vector3 a, Vector3 b) => Flat(a - b).magnitude; IEnumerator Till(System.Func<bool> f, float s) { for (float t = 0; t < s && !f(); t += Time.deltaTime) yield return null; }
+        float Steer(Vector3 to, float? pitch = null) { Vector3 d = to - P.Eye; float a = Vector3.SignedAngle(P.Fwd, Flat(to - P.Feet), Vector3.up), want = pitch ?? -Mathf.Asin(Mathf.Clamp(d.normalized.y, -1, 1)) * Mathf.Rad2Deg; Pad.SLook = new Vector2(Mathf.Clamp(a * 6, -150, 150), Mathf.Clamp((P.Pitch - want) * 6, -110, 110)); return Mathf.Abs(a); }
+        IEnumerator Look(Vector3 at, float s = 1) { for (float t = 0; t < s; t += Time.deltaTime) { Steer(at); yield return null; } Pad.SLook = Vector2.zero; }
+        IEnumerator To(Vector3 to, float near, float time, bool low = false, bool run = false, System.Func<bool> until = null)
+        { float t = 0, stuck = 0, side = 1, dodge = 0; Vector3 was = P.Feet; while (t < time) { Vector3 p = P.Feet, d = Flat(to - p); if (d.magnitude < near || S.Dead || S.Ending || until != null && until()) break; Vector3 g = d.magnitude < 14 ? d.normalized : L.Round(p, d.normalized, 7); float a = Steer(P.Feet + g * 40, 3); Pad.SMove = a > 70 ? Vector2.zero : dodge > 0 ? new Vector2(side, -.4f) : Vector2.up; Pad.SFreeze = low; Pad.SRun = run && P.Stamina > .3f; dodge -= Time.deltaTime; stuck += Time.deltaTime; if (stuck > 2.5f) { if (Far(p, was) < 5 && a < 60) { dodge = 1.6f; side = -side; } was = p; stuck = 0; } t += Time.deltaTime; yield return null; } Stop(); }
+        IEnumerator Go()
+        {
+            yield return null; P = Tyrant.I; S = RexRules.I; L = ValleyLand.I; N = RexLand.I; rep.AppendLine($"{Screen.width}x{Screen.height} {SystemInfo.graphicsDeviceName} low={Quality.Low}"); yield return new WaitForSeconds(3);
+            foreach (var x in new (string n, System.Func<IEnumerator> f)[] { ("views", Views), ("hunt", Hunts), ("eat", EatT), ("rival", RivalT), ("bull", BullT), ("end", TheEnd), ("clumsy", Clumsy), ("whole", Whole) }) if (GameArgs.Value("-part") == null ? x.n != "whole" && x.n != "views" : GameArgs.Value("-part").Split(',').Contains(x.n)) { Stop(); yield return Till(() => !S.Dead, 15); Say("part " + x.n); yield return x.f(); }
+            foreach (var kv in Sfx.Played) rep.Append(kv.Key + " " + kv.Value + ", "); rep.AppendLine(); Ok("no errors", errors == 0, errors + ""); rep.AppendLine(bad == 0 ? "ALL OK" : bad + " FAILED"); Write("report.txt"); Application.Quit();
+        }
+        void Set(int step) { S.Card = null; S.D.health = 1; S.Enter(step, true); }
+        IEnumerator Views()
+        {
+            yield return Pic("start"); Set(0); yield return new WaitForSeconds(2); yield return Pic("nest"); yield return Look(S.young.At + Vector3.up * 7, 1.4f); yield return Pic("young"); P.Place(N.ambush + new Vector3(-20, 0, -30), new Vector3(1, 0, .6f)); yield return new WaitForSeconds(1.5f); P.Aim(S.herd.Centre + Vector3.up * 5); yield return new WaitForSeconds(.4f); yield return Pic("herd");
+            var h = S.herd.all[0]; P.Place(h.At - h.Fwd * 4 + Vector3.Cross(Vector3.up, h.Fwd) * 62, -Vector3.Cross(Vector3.up, h.Fwd)); yield return new WaitForSeconds(.5f); P.Aim(h.At + Vector3.up * 7); yield return new WaitForSeconds(.2f); yield return Pic("duckbill"); yield return Look(P.Feet + P.Fwd * 14, 1.2f); yield return Pic("down"); yield return Look(P.Feet - Vector3.up * 3 + P.Fwd * 2, 1.2f); yield return Pic("own_feet");
+            P.Place(N.rivalFrom, new Vector3(-1, 0, -.2f)); yield return new WaitForSeconds(1.2f); yield return Pic("wood"); P.Place(N.bull + new Vector3(60, 0, -20), new Vector3(-1, 0, .1f)); yield return new WaitForSeconds(1.2f); yield return Pic("river"); Set(2); S.rival.Come(P.Feet + P.Fwd * 74 + new Vector3(0, 0, 10), P.Feet); yield return new WaitForSeconds(1); P.Aim(S.rival.Head); yield return new WaitForSeconds(.2f); yield return Pic("rival"); yield return Till(() => S.rival.State == Rival.S.Warn, 9); yield return Look(S.rival.Head, .5f); yield return Pic("warn"); yield return Till(() => S.rival.State == Rival.S.Lunge, 3); yield return new WaitForSeconds(.25f); yield return Pic("lunge"); Set(3); P.Place(N.bull + new Vector3(66, 0, 10), Vector3.left); yield return new WaitForSeconds(1.4f); yield return Pic("bull"); Fps("views");
+        }
+        // ---------------------------------------------------------------- the hunt, as the game tells you to do it
+        IEnumerator Hunt(float time, bool pics = false)
+        {
+            float t0 = Time.time, tl = 0; bool pa = false, pb = false; while (Time.time - t0 < time && S.D.step == 0 && !S.Dead)
+            {
+                yield return null; var h = S.herd; var q = h.Hurt ? h.Hurt : h.Nearest(P.Feet); float m = Far(q.At, P.Feet); if (Time.time > tl) { tl = Time.time + 8; Say($"  {Time.time - t0:0}: {h.State} fear {h.Fear:0.00} at {m:0}, hidden {S.Hidden:0.00}, young {S.young.State}, breath {P.Stamina:0.00}, bites {S.D.bites}, drives {S.D.drives}, hit {S.D.hits}, me {P.Feet.x:0} {P.Feet.z:0}"); }
+                if (h.State == Duckbills.S.Bolt && m < 130 || h.Hurt && m < 150) { Vector3 rump = q.At + q.Fwd * (q.Speed * Mathf.Clamp01(m / 60)), side = Vector3.Cross(Vector3.up, q.Fwd); if (Vector3.Dot(side, P.Feet - q.At) < 0) side = -side; float a = Steer(P.Feet + L.Round(P.Feet, Flat(rump + side * (m > 34 ? 10 : 2) - P.Feet).normalized, 5) * 40, 6); Pad.SFreeze = false; Pad.SMove = Vector2.up; Pad.SRun = P.Stamina > .08f; if (Far(P.Jaws, q.At) < 14 && a < 40) { Pad.SJump = true; if (pics && !pb) { pb = true; yield return new WaitForSeconds(.2f); yield return Pic("bite"); } } if (pics && !pa && m < 90) { pa = true; yield return Pic("drive"); } continue; }
+                if (h.State == Duckbills.S.Bolt || S.young.Busy) { Stop(); Pad.SFreeze = true; Steer(h.Centre + Vector3.up * 6); continue; } if (m > 170 || S.Hidden < .6f) { Vector3 best = Cover(h.Centre); if (Far(best, P.Feet) > 8) { yield return To(best, 7, 5, m < 200, false, () => h.State == Duckbills.S.Bolt); continue; } }
+                Stop(); Pad.SFreeze = true; if (S.young.State == Youngster.S.Follow && P.Stamina > .8f) { Steer(h.Centre); Pad.SUse = true; yield return new WaitForSeconds(.3f); }
+            }
+            Stop(); Say($"hunt: step {S.D.step} after {Time.time - t0:0} s, {S.D.bites} bites, {S.D.misses} missed, {S.D.drives} drives, {S.D.hits} hits taken, life {S.D.health:0.00}");
+        }
+        /// <summary>A place among trees about a hundred units from the herd, not upwind of it.</summary>
+        Vector3 Cover(Vector3 c) { Vector3 b = N.ambush; float bs = -1e9f; for (int i = 0; i < 240; i++) { Vector3 d = Quaternion.Euler(0, i * 47, 0) * Vector3.forward, p = c + d * (80 + i % 9 * 11); if (!L.Free(p, 7) || N.Wood(p) < .5f) continue; float s = N.Hidden(p, c) * 60 - Far(p, P.Feet) * .35f - Mathf.Max(0, Vector3.Dot(-d, Duckbills.Wind)) * 50; if (s > bs) { bs = s; b = p; } } return ValleyLand.On(b); }
+        IEnumerator Hunts() { Set(0); yield return Hunt(420, true); Ok("the hunt brings one down", S.D.step == 1 && S.Prey, $"{S.D.bites} bites, {S.D.drives} drives, life {S.D.health:0.00}"); yield return new WaitForSeconds(2.6f); if (S.Prey) yield return Look(S.Prey.At + Vector3.up * 3, 1); yield return Pic("kill"); Fps("hunting"); }
+        IEnumerator Meal() { for (int i = 0; i < 24 && S.D.step == 1 && S.Eaten < RexRules.Mouthfuls && !S.Dead; i++) { Vector3 d = Flat(P.Feet - S.Prey.At).normalized; if (Far(P.Jaws, S.Prey.At) > 15) yield return To(S.Prey.At + d * 20, 5, 9); yield return Look(S.Prey.At + Vector3.up * 3, .5f); Pad.SEat = true; yield return new WaitForSeconds(1.2f); } }
+        IEnumerator EatT() { if (S.D.step != 1) Set(1); S.D.health = .5f; yield return Meal(); Ok("eats", S.Eaten == RexRules.Mouthfuls && S.D.health > .9f, $"{S.Eaten} mouthfuls, life {S.D.health:0.00}"); yield return Look(S.young.At + Vector3.up * 5, 1); yield return Pic("young_eats"); yield return Till(() => S.D.step == 2, 14); Ok("then the other one comes", S.D.step == 2 && !S.rival.Done); }
+        // ---------------------------------------------------------------- the two fights: step aside, then bite
+        IEnumerator FightRival(float time, bool pics = false)
+        {
+            float t0 = Time.time, side = 1, tl = 0; bool pa = false, pb = false; var r = S.rival; while (Time.time - t0 < time && S.D.step == 2 && !r.Done && !S.Dead)
+            {
+                yield return null; if (Time.time > tl) { tl = Time.time + 10; Say($"  {Time.time - t0:0}: {r.State} at {Far(r.At, P.Feet):0}, nerve {r.nerve:0.0}, lunges {r.Lunges}, missed {r.Missed}, life {S.D.health:0.00}"); } float a = Steer(r.At + Vector3.up * 10); Pad.SFreeze = false; float m = Far(r.At, P.Feet);
+                if (r.State == Rival.S.Lunge) { Pad.SRun = true; Pad.SMove = new Vector2(side, 0); if (pics && !pa) { pa = true; yield return Pic("aside"); } } else if (r.State == Rival.S.Warn) { Pad.SRun = r.nerve < 4.9f || Random.value < .5f; Pad.SMove = new Vector2(side, 0); } else if (r.State == Rival.S.Reel) { Pad.SRun = m > 40; Pad.SMove = a < 60 ? Vector2.up : Vector2.zero; if (a < 25 && Far(P.Jaws, r.At) < 22) { Pad.SJump = true; if (pics && !pb) { pb = true; yield return new WaitForSeconds(.22f); yield return Pic("bite_rival"); } } } else { side = Random.value < .01f ? -side : side; Pad.SRun = false; Pad.SMove = m < 34 ? Vector2.down : Vector2.zero; }
+            }
+            Stop(); Say($"rival: nerve {r.nerve:0.0}, {r.Lunges} lunges, {r.Missed} missed, life {S.D.health:0.00}, {Time.time - t0:0} s");
+        }
+        IEnumerator RivalT() { if (S.D.step != 2) Set(2); yield return Till(() => S.rival.State == Rival.S.Circle, 25); yield return Look(S.rival.Head, .8f); yield return Pic("rival_comes"); yield return FightRival(200, true); Ok("the rival can be driven off", S.rival.State is Rival.S.Flee or Rival.S.Away && !S.Dead, $"life {S.D.health:0.00}, hits {S.D.hits}"); yield return Till(() => S.D.step == 3, 12); yield return new WaitForSeconds(6); Ok("evening comes", S.D.step == 3); yield return Pic("evening"); Fps("rival"); }
+        IEnumerator FightBull(float time, bool pics = false)
+        {
+            float t0 = Time.time, side = 1, tl = 0; bool pa = false, pb = false; var b = S.bull; while (Time.time - t0 < time && S.D.step == 3 && !b.Gone && !S.Dead)
+            {
+                yield return null; float m = Far(b.At, P.Feet); if (Time.time > tl) { tl = Time.time + 10; Say($"  {Time.time - t0:0}: {b.State} at {m:0}, heart {b.heart:0.0}, charges {b.Charges}, missed {b.Missed}, life {S.D.health:0.00}"); } if (m > 120) { yield return To(b.At, 90, 5); continue; } Pad.SFreeze = false;
+                if (b.State == Threehorn.S.Charge) { Steer(b.At); Pad.SRun = m < 62; Pad.SMove = m < 62 ? new Vector2(side, 0) : Vector2.zero; if (pics && !pa && m < 45) { pa = true; yield return Pic("charge"); } } else if (b.State == Threehorn.S.Rest) { Vector3 s = Vector3.Cross(Vector3.up, b.Fwd); if (Vector3.Dot(s, P.Feet - b.At) < 0) s = -s; bool open = Vector3.Dot(Flat(P.Feet - b.At).normalized, b.Fwd) < .35f; Vector3 g = open ? b.At - b.Fwd * 3 : b.At + s * 30; float a = Steer(g + Vector3.up * 5); Pad.SRun = m > 46; Pad.SMove = a < 60 ? Vector2.up : Vector2.zero; if (open && a < 25 && Far(P.Jaws, b.At) < 15) { Pad.SJump = true; if (pics && !pb) { pb = true; yield return new WaitForSeconds(.22f); yield return Pic("bite_bull"); } } } else { Steer(b.At + Vector3.up * 4); Pad.SRun = false; Pad.SMove = m < 48 ? Vector2.down : m > 84 ? Vector2.up : Vector2.zero; }
+            }
+            Stop(); Say($"bull: heart {b.heart:0.0}, {b.Charges} charges, {b.Missed} missed, life {S.D.health:0.00}, {Time.time - t0:0} s");
+        }
+        IEnumerator BullT() { Set(3); yield return To(N.bull, 100, 70); yield return Look(S.bull.Head, 1); yield return Pic("the_bull"); yield return FightBull(200, true); Ok("the old bull gives way", S.bull.Gone && !S.Dead, $"life {S.D.health:0.00}, hits {S.D.hits}"); yield return Look(S.bull.At + Vector3.up * 8, 1); yield return Pic("he_goes"); Fps("bull"); }
+        IEnumerator TheEnd() { if (!S.bull.Gone || S.D.step < 3) Set(4); yield return To(N.drink, 20, 60); yield return Pic("water"); Pad.SEat = true; for (int i = 0; i < 4; i++) { yield return new WaitForSeconds(i == 0 ? 2.8f : i == 1 ? 5.4f : 4.4f); yield return Pic("end"); } yield return new WaitForSeconds(4); yield return Pic("star"); yield return Till(() => S.Summary, 60); yield return new WaitForSeconds(1); yield return Pic("summary"); Ok("ends", S.Summary && Chapters.RexDone); }
+        /// <summary>Somebody who does everything wrong: stands in front of both and only bites.</summary>
+        IEnumerator Clumsy() { S.Ending = S.Summary = false; S.Black = 0; P.Locked = false; S.star.gameObject.SetActive(false); Set(2); int l = S.D.lives; float t0 = Time.time; while (!S.Dead && !S.rival.Done && Time.time - t0 < 150) { Steer(S.rival.At + Vector3.up * 8); Pad.SMove = Vector2.up; if (Random.value < .05f) Pad.SJump = true; yield return null; } Stop(); Say($"clumsy: {(S.Dead ? "dead" : S.rival.Done ? "won" : "still at it")} after {Time.time - t0:0} s, life {S.D.health:0.00}, nerve {S.rival.nerve:0.0}"); if (!S.Dead) { S.rival.Come(P.Feet + P.Fwd * 60, P.Feet); S.D.health = .05f; yield return Till(() => S.Dead, 60); } Ok("one can lose", S.Dead); yield return new WaitForSeconds(1); yield return Pic("lost"); yield return Till(() => !S.Dead, 12); yield return new WaitForSeconds(1); Ok("and only this part starts again", !S.Dead && S.D.step == 2 && S.D.lives == l + 1 && S.D.health > .9f); }
+        IEnumerator Whole()
+        {
+            Time.timeScale = GameArgs.Has("-quick") ? 2 : 1; Set(0); float t0 = Time.time; var at = new float[6]; int was = 0; while (!S.Ending && Time.time - t0 < 2400) { while (S.Dead) yield return null; if (S.D.step != was) { Say($"part {was} took {Time.time - at[was] - (was == 0 ? t0 : 0):0} s"); was = S.D.step; at[was] = Time.time; } switch (S.D.step) { case 0: yield return Hunt(300); break; case 1: yield return Meal(); break; case 2: if (!S.rival.Done) yield return FightRival(200); break; case 3: if (!S.bull.Gone) yield return FightBull(200); else yield return To(N.drink, 20, 30); Pad.SEat = true; break; default: yield return To(N.drink, 20, 60); Pad.SEat = true; yield return new WaitForSeconds(.4f); break; } yield return null; }
+            Stop(); Ok("the chapter can be played from beginning to end", S.Ending, $"{(Time.time - t0) / 60:0.0} min, {S.D.bites} bites, {S.D.misses} missed, {S.D.drives} drives, {S.D.hits} hits, {S.D.lives} lives"); Fps("whole"); Time.timeScale = 1;
+        }
+    }
+}

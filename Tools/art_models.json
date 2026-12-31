@@ -148,5 +148,25 @@
   "image": "c_cave_lion",
   "tris": 45000,
   "tex": "4k"
+ },
+ "c_hylonomus": {
+  "image": "c_hylonomus",
+  "tris": 40000,
+  "tex": "4k"
+ },
+ "c_arthropleura": {
+  "image": "c_arthropleura",
+  "tris": 60000,
+  "tex": "4k"
+ },
+ "c_griffinfly": {
+  "image": "c_griffinfly_clean",
+  "tris": 30000,
+  "tex": "4k"
+ },
+ "c_dendrerpeton": {
+  "image": "c_dendrerpeton",
+  "tris": 45000,
+  "tex": "4k"
  }
 }

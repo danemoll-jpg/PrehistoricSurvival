@@ -11,7 +11,7 @@ namespace Prehistoric
         protected static readonly Color Cream = new Color(.96f, .92f, .82f);
         protected virtual void Awake()
         {
-            w = Texture2D.whiteTexture; vig = new Texture2D(128, 128, TextureFormat.RGBA32, false); disc = new Texture2D(64, 64, TextureFormat.RGBA32, false); for (int y = 0; y < 128; y++) for (int x = 0; x < 128; x++) { float d = new Vector2(x - 63.5f, y - 63.5f).magnitude / 64f; vig.SetPixel(x, y, new Color(1, 1, 1, Mathf.SmoothStep(0, 1, (d - .45f) / .8f))); } vig.Apply(); for (int y = 0; y < 64; y++) for (int x = 0; x < 64; x++) disc.SetPixel(x, y, new Color(1, 1, 1, Mathf.Clamp01(31 - new Vector2(x - 31.5f, y - 31.5f).magnitude))); disc.Apply();
+            PerMetre = 10; w = Texture2D.whiteTexture; vig = new Texture2D(128, 128, TextureFormat.RGBA32, false); disc = new Texture2D(64, 64, TextureFormat.RGBA32, false); for (int y = 0; y < 128; y++) for (int x = 0; x < 128; x++) { float d = new Vector2(x - 63.5f, y - 63.5f).magnitude / 64f; vig.SetPixel(x, y, new Color(1, 1, 1, Mathf.SmoothStep(0, 1, (d - .45f) / .8f))); } vig.Apply(); for (int y = 0; y < 64; y++) for (int x = 0; x < 64; x++) disc.SetPixel(x, y, new Color(1, 1, 1, Mathf.Clamp01(31 - new Vector2(x - 31.5f, y - 31.5f).magnitude))); disc.Apply();
             soft = Draw((x, y) => { float d = x * x + y * y; return d > 1 ? 0 : (1 - d) * (1 - d); }); arrow = Draw((x, y) => x > -.7f && Mathf.Abs(y) < (.8f - x) * .55f ? 1 : 0);
         }
         protected static Texture2D Draw(System.Func<float, float, float> f) { var t = new Texture2D(96, 96, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp }; for (int y = 0; y < 96; y++) for (int x = 0; x < 96; x++) { float a = 0; for (int q = 0; q < 4; q++) a += Mathf.Clamp01(f((x + .25f + q % 2 * .5f) / 48 - 1, (y + .25f + q / 2 * .5f) / 48 - 1)); t.SetPixel(x, y, new Color(1, 1, 1, a / 4)); } t.Apply(); return t; }
@@ -27,7 +27,8 @@ namespace Prehistoric
         {
             hc.a = al; Box(new Rect(p.x - r, p.y - r, r * 2, r * 2), new Color(0, 0, 0, .62f * al), disc); Box(new Rect(p.x - r * .68f, p.y - r * .68f, r * 1.36f, r * 1.36f), hc, icon); if (!vis) Point(p, an, r + 3, 30, hc); small.alignment = TextAnchor.MiddleCenter; bool below = !vis && an > 25 && an < 155; Text(new Rect(p.x - 60, below ? p.y - r - 28 : p.y + r - 1, 120, 28), Metres(dh), small, hc); small.alignment = TextAnchor.MiddleLeft;
         }
-        protected static string Metres(float units) => units < 100 ? $"{units / 10:0.0} m" : $"{units / 10:0} m";
+        /// <summary>How many units are one metre: 10, except where big animals live in a smaller measure.</summary>
+        protected static float PerMetre = 10; protected static string Metres(float units) => units < 100 && PerMetre == 10 ? $"{units / 10:0.0} m" : $"{units / PerMetre:0} m";
         protected void Box(Rect r, Color c, Texture2D t = null) { GUI.color = c; GUI.DrawTexture(r, t ? t : w); GUI.color = Color.white; }
         protected void Text(Rect r, string s, GUIStyle g, Color c) { g.normal.textColor = new Color(0, 0, 0, c.a * .3f); for (int i = 0; i < 8; i++) { var o = r; float a = i * .7854f, w = i % 2 == 0 ? 1.6f : 2.6f; o.x += Mathf.Cos(a) * w; o.y += Mathf.Sin(a) * w + .6f; GUI.Label(o, s, g); } g.normal.textColor = c; GUI.Label(r, s, g); }
         protected void Bar(float x, float y, float wd, float v, Color c, string n) { Box(new Rect(x, y, wd, 16), new Color(0, 0, 0, .45f)); Box(new Rect(x + 2, y + 2, (wd - 4) * Mathf.Clamp01(v), 12), c); Text(new Rect(x, y - 27, 200, 26), n, small, new Color(.96f, .92f, .82f, .9f)); }

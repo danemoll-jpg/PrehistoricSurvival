@@ -1,5 +1,13 @@
 # Active plan: Primal Legacy
 
+## Round 19 (version 0.19.0): the T. rex chapter (2026-12-31)
+Dan: "those sound good" to playing as other animals; T. rex first, then the coal swamps. Tested by the test player from beginning to end, never played by hand.
+- One day, five parts (`RexRules.D.step`): bring down a duck-bill, eat, keep the kill from another T. rex, drive the old Triceratops from the water, drink under the new star. Losing restarts only that part.
+- Code: `Player/Tyrant.cs`, `RexSnout.cs`; `World/Heavy.cs` (shared by all big animals), `Duckbill(s)`, `Youngster`, `Rival`, `Threehorn`, `RexLand`; `Game/RexRules/RexHud/RexCheck`; `Editor/RexBuilder.cs` (`WorldBuilder.RexMake` whole, `RexAgain` only the living), `RexRig.cs`. 1 unit = 30 cm here (`Paint.PerMetre`).
+- Test: `-chapter rex` (all parts), `-part views|whole|hunt|rival|bull|end|clumsy`.
+- To watch when Dan plays: step aside timing with a real controller, whether the hunt without the young one is too easy, whether the chapter is too short (the test player needs 4 minutes).
+- Next: the coal swamps. Dan's four pictures arrived 2026-12-31 and are modelled (`SourceArt/Meshy/c_hylonomus, c_arthropleura, c_griffinfly, c_dendrerpeton`); the griffinfly was modelled without wings (`c_griffinfly_clean.png`), the wings are to be cut from `c_griffinfly.png` as see-through cards.
+
 ## Round 18 (version 0.18.0): the page for choosing a chapter (2026-12-31)
 Dan: "The ui to select the chapters is cool but seems a little clunky and not very intuitive." He likes the look: the poster stays.
 - `Game/Title.cs` new: one path of round pictures that splits (people above, sea below, the cat from the ape's valley), plain names, tick = finished, yellow dot = begun, a card that never moves, Continue (Y / Q) for the last game or the next chapter after a finished one. Right goes through all in `Line`, left leads back along the path, up and down change the row. Mouse: click chooses, a second click or the button plays.
