@@ -31,6 +31,11 @@ namespace Prehistoric
         protected void Box(Rect r, Color c, Texture2D t = null) { GUI.color = c; GUI.DrawTexture(r, t ? t : w); GUI.color = Color.white; }
         protected void Text(Rect r, string s, GUIStyle g, Color c) { g.normal.textColor = new Color(0, 0, 0, c.a * .3f); for (int i = 0; i < 8; i++) { var o = r; float a = i * .7854f, w = i % 2 == 0 ? 1.6f : 2.6f; o.x += Mathf.Cos(a) * w; o.y += Mathf.Sin(a) * w + .6f; GUI.Label(o, s, g); } g.normal.textColor = c; GUI.Label(r, s, g); }
         protected void Bar(float x, float y, float wd, float v, Color c, string n) { Box(new Rect(x, y, wd, 16), new Color(0, 0, 0, .45f)); Box(new Rect(x + 2, y + 2, (wd - 4) * Mathf.Clamp01(v), 12), c); Text(new Rect(x, y - 27, 200, 26), n, small, new Color(.96f, .92f, .82f, .9f)); }
+        /// <summary>What to do now, bottom right, readable on bright ground too.</summary>
+        protected void GoalLine(string s, float right, float y, Color? c = null)
+        {
+            if (string.IsNullOrEmpty(s)) return; float n = small.CalcSize(new GUIContent(s)).x; Box(new Rect(right - n - 60, y - 22, n + 120, 78), new Color(0, 0, 0, .62f), soft); Box(new Rect(right - n - 40, y - 8, n + 80, 50), new Color(0, 0, 0, .5f), soft); var was = small.alignment; small.alignment = TextAnchor.MiddleRight; Text(new Rect(right - n - 40, y, n + 40, 34), s, small, c ?? new Color(1, .90f, .66f)); small.alignment = was;
+        }
         /// <summary>Cards side by side, one of them chosen.</summary>
         protected void Cards(string head, (string name, string what)[] t, int at, float W, float H)
         {

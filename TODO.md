@@ -1,5 +1,13 @@
 # Active plan: Primal Legacy
 
+## Round 17 (version 0.17.0): polish, the rest of the chapters (2026-12-31)
+- `Paint.GoalLine`: every chapter keeps its goal on the screen, on a soft dark shade.
+- Real bug from 0.16.0: `Climber.AtEnd` could hold you for good on rough bark (the end was felt only every other frame, so its 0.6 s never ran out). Now the time counts as long as you push at the same place. `CanopyCheck` part `walks -n 500` and `Check` part `limbs` count walks that stand still: 0. `Climber.Tracing` says why the feet stopped.
+- Ambulocetus: full grown at 18 (was 24), the crocodile gives way at 8, the bull at 14; `Lurker.Notice` ignored lying still at the edge of the bank (`EstuaryCheck` part `still`).
+- Valley: the evening comes quickly at the sleeping tree. Early ape: `ApeCheck` part `climbs`, 47 of 48 climbs through whole trees arrive.
+- Ice Age: a mammoth warns on screen on any day, not only during the hunt. In `IceCheck` the part `paint` ends the story, so it must stay last.
+- Next: Dan's notes from playing, then VR.
+
 ## Round 16 (version 0.16.0): polish, Dan's first notes from playing (2026-12-31)
 Dan: the forest is long and repetitive, no visible end of winter, falls from great heights, walks round to the underside at the end of a branch, "losing control" (thought it was the stomping); treetops: "I kept getting twisted around".
 - Cause of the twisting and the loss of control: limbs are round, a little off line and you slid round the side, and view and steering turned with you. Measured with `Check` part `limbs` (forest: view tipped on 23 of 36 limbs, now 1) and `CanopyCheck` part `limbs` (24 of 60, now 2). The giants only shake view and pad; both made weaker.

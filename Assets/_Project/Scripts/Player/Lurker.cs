@@ -13,7 +13,7 @@ namespace Prehistoric
         public bool Holding; public float Tug, Load; public System.Action Stepped, Lunged, Snapped; public System.Action<bool> Dipped, Surfaced; Vector3 vel; float wait, roll, shake, floor; int mask; bool wasUnder; const float R = 1.5f;
         public float Shake { set => shake = Mathf.Max(shake, value); } public Vector3 Look => Quaternion.LookRotation(Fwd) * Quaternion.Euler(Pitch, 0, 0) * Vector3.forward; public Vector3 Mouth => Eye + Look * 5.2f - Vector3.up * 1.5f; public float Depth => River.I.level - River.I.Bed(transform.position.x, transform.position.z); public Vector3 Body => transform.position - Fwd * 10 - Vector3.up * 3;
         /// <summary>0..1: how much of your movement the water carries to another hunter.</summary>
-        public float Notice => !Wet ? .15f : Strike > 0 ? 1 : Frozen ? .03f : Speed < 2 ? .12f : Running ? 1 : Speed < 7 ? .16f : .36f;
+        public float Notice => Strike > 0 ? 1 : Frozen ? .03f /* at the edge of the bank too */ : !Wet ? .15f : Speed < 2 ? .12f : Running ? 1 : Speed < 7 ? .16f : .36f;
         /// <summary>0..1: how much an animal on the bank sees of you.</summary>
         public float Seen => Strike > 0 ? 1 : !Wet ? Speed < 1 ? .6f : 1 : Under ? Running ? .35f : Speed < 16 ? .05f : .2f : Frozen || Speed < 1.5f ? .045f : Speed < 6 ? .16f : Running ? 1 : .42f;
         void Awake() { I = this; mask = ~(1 << 2); }

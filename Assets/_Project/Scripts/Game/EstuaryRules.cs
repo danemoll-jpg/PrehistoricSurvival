@@ -9,7 +9,7 @@ namespace Prehistoric
     // Lie still, lunge, hold on until it stops kicking, eat. Blood carries in the water. Hunt until you are full grown, down to the river mouth; a year later you bring your calf up to its first breath and out to the open sea.
     public sealed class EstuaryRules : MonoBehaviour
     {
-        public static EstuaryRules I { get; private set; } public const int Grown = 24;
+        public static EstuaryRules I { get; private set; } public const int Grown = 18;
         [System.Serializable] public sealed class Data { public int day = 1, strength, eaten, lives = 1, at, hits, step, kills, fish, lost, stood; public float hour = 7.4f, food = .55f, health = 1, under; public bool seen, done, bullSeen, crocSeen, felt; }
         public static readonly (string name, string what)[] Gifts = { ("A strong tail", "Your children swim faster, and tire later"), ("A deep breath", "Your children can hold their breath for longer"), ("Ears for the open sea", "Your children hear danger from further away under water") };
         public Data D = new Data(); public Cetus mother, mate, calf; public Hunter croc, bull; public Quarry Held { get; private set; } public float Grip { get; private set; } public float Tired { get; private set; } public int Tear { get; private set; } public float Blood { get; private set; } public readonly List<Quarry> loose = new List<Quarry>();
@@ -92,7 +92,7 @@ namespace Prehistoric
             if (!Pad.Use || gape > .4f) return; gape = 1.3f; Sfx.Play("bull_roar", .55f, .1f); bool gone = false, saw = false; if (Carry) { var q = Held; Held = null; P.Load = 0; loose.Add(q); dropT = 25; }
             foreach (var h in new[] { croc, bull }) { if (!h.Here || (h.HeadAt - P.Eye).magnitude > 60 || Vector3.Angle(P.Look, h.HeadAt - P.Eye) > 70) continue; if (!h.Hot && h.State != Hunter.S.Creep) continue; saw = true; if (h.Dare()) { gone = true; D.stood++; Say($"{Who(h)} sees your teeth, and gives way."); } } if (saw && !gone) Say($"It hesitates. You are not big enough yet to send it away. Bite first ({A}), or go.");
         }
-        void Grow(int n) { if (D.strength >= Grown) return; int was = D.strength; D.strength = Mathf.Min(Grown, was + n); if (D.strength == Grown) { Say(Aim(), 9); Sfx.Play("grown", .8f); } else if (was < 10 && D.strength >= 10) { Say("You are bigger now. A crocodile gives way when you show your teeth."); Sfx.Play("grown", .6f); } else if (was < 18 && D.strength >= 18) { Say("Now even the old bull gives way to your teeth."); Sfx.Play("grown", .6f); } }
+        void Grow(int n) { if (D.strength >= Grown) return; int was = D.strength; D.strength = Mathf.Min(Grown, was + n); if (D.strength == Grown) { Say(Aim(), 9); Sfx.Play("grown", .8f); } else if (was < 8 && D.strength >= 8) { Say("You are bigger now. A crocodile gives way when you show your teeth."); Sfx.Play("grown", .6f); } else if (was < 14 && D.strength >= 14) { Say("Now even the old bull gives way to your teeth."); Sfx.Play("grown", .6f); } }
         // ---------------------------------------------------------------- the first morning
         /// <summary>Where to lie in wait before a drinking place.</summary>
         public Vector3 Lie(int k, float side = 0) { var d = L.drinks[k]; Vector3 s = Vector3.Cross(Vector3.up, d.inland), p = d.at; for (float r = 2; r < 60; r += 1) { p = d.at - d.inland * r + s * side; if (V.Depth(p) > 6.4f) break; } p -= d.inland * 5; p.y = V.level; return p; }
