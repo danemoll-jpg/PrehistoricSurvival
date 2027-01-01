@@ -35,6 +35,25 @@ namespace Prehistoric
             yield return Roll("05_the_one_behind", 9.5f, t => { float u = Mathf.Max(0, t); if (t < 0) { K.Place(Over(a - d * 84, 11), d); gone = 0; } Vector3 me = K.Eye; gone = Mathf.Lerp(back, 50, S(2.5f, 9.3f, u)); Daylight.I.bright = Mathf.Lerp(1, .62f, S(3, 6.5f, u)); Vector3 bp = me - d * gone + r * Mathf.Lerp(26, 9, S(3, 9, u)) + Vector3.up * Mathf.Lerp(26, 22, S(3, 9, u)); Drive(big, bp, (me + Vector3.up * 8 - bp).normalized, 24, .12f); See(me + d * Mathf.Lerp(36, 22, S(0, 7, u)) - r * 8 - Vector3.up * 4.5f + Hand(u, .5f), me - d * 12 + Vector3.up * Mathf.Lerp(1.5f, 6, S(3, 8, u)), 50); });
             Pad.SMove = Vector2.zero; Daylight.I.bright = 1; big.enabled = true;
         }
+        /// <summary>From the side, in one take: the young one creeps up on the ray, and the big one comes up behind her.</summary>
+        IEnumerator S_stalked()
+        {
+            Mega(0); Grade(1.1f, 16, 6, .05f); K.enabled = false; Hide(K.body); var pup = M.pups[0]; pup.gameObject.SetActive(true); var big = M.big; var q = M.rays[0]; float bs = -1e9f; Vector3 d = Vector3.forward; Vector3 sun = Daylight.I.sun.transform.forward;
+            // an even, open bottom, and the sun behind the camera
+            foreach (var w in M.rays) for (int i = 0; i < 24; i++)
+            {
+                Vector3 e = Quaternion.Euler(0, i * 15, 0) * Vector3.forward, v = Vector3.Cross(Vector3.up, e), o = w.transform.position; float b0 = Bed(o), s = Vector3.Dot(-v, Flat(sun).normalized) * 8; for (int k = -2; k <= 24; k++) { Vector3 p = o - e * (k * 10); s -= Mathf.Abs(Bed(p) - b0) * (k < 9 ? 1.2f : .5f); for (int j = 1; j < 6; j++) { float b = Bed(p + v * (j * 28)); if (b > b0 + 6) s -= (b - b0 - 6) * .5f; } } Vector3 cam = o - e * 90 + v * 150; cam.y = b0 + 34; for (int k = -2; k <= 24; k += 2) { Vector3 p = o - e * (k * 10); p.y = b0 + 10; if (Physics.Linecast(cam, p, ~(1 << 2), QueryTriggerInteraction.Ignore)) s -= 40; p.y += 26; if (Physics.Linecast(cam, p, ~(1 << 2), QueryTriggerInteraction.Ignore)) s -= 40; } if (s > bs) { bs = s; q = w; d = e; }
+            }
+            foreach (var w in M.rays) { w.enabled = false; if (w != q) Hide(w); } Vector3 r = Vector3.Cross(Vector3.up, d), a = Over(q.transform.position, 0), n = River.I.Normal(a); Debug.Log($"[Film] stalked: ray {a:0} way {d:0.00} score {bs:0}"); K.Place(Over(a + d * 260, 30), d); q.transform.localScale *= 1.7f; var mr = q.body.GetComponent<Renderer>().material; mr.SetColor("_Tint", new Color(1.0f, .86f, .68f));  pup.size = .24f; pup.transform.localScale = Vector3.one * .24f; big.size = .74f; big.transform.localScale = Vector3.one * .74f; float murk = Shader.GetGlobalVector("_PsMurk").w; Debug.Log($"[Film] murk {murk}");
+            yield return Roll("05b_stalked", 12, t =>
+            {
+                float u = Mathf.Max(0, t); Daylight.I.sun.transform.rotation = Quaternion.LookRotation(d * .84f - Vector3.up * .54f - r * .10f); /* low behind them, so that the big shadow runs ahead and over her */ var mk = Shader.GetGlobalVector("_PsMurk"); mk.w = murk * Mathf.Lerp(.55f, .3f, S(5.3f, 9, u)); Shader.SetGlobalVector("_PsMurk", mk); mr.SetVector("_Swim", new Vector4(.05f + .03f * Mathf.Sin(u * 1.3f), 4, 10, 0)); q.transform.position = a + n * (2.2f + .25f * Mathf.Sin(u * 1.9f)) + d * (1.2f * Mathf.Sin(u * .5f)); q.transform.rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(-d + r * .9f, n), n) * Quaternion.Euler(0, 6 * Mathf.Sin(u * .8f), 0); q.transform.rotation = Quaternion.AngleAxis(-16, d) * q.transform.rotation; /* its back a little towards us */
+                float x = u < 9 ? Mathf.Lerp(-96, -48, u / 9) : -48 + (u - 9) * 2.2f; Vector3 me = a + d * x; me.y = Mathf.Lerp(a.y, Bed(me), .7f) + Mathf.Lerp(15, 10, u / 12); Drive(pup, me, d + Vector3.down * .07f, 7);
+                float y = Mathf.Lerp(-330, x - 128, S(4.6f, 9.6f, u)); if (u > 9.6f) y = Mathf.Lerp(x - 128, x - 104, S(9.6f, 12, u)); Vector3 him = a + d * y; him.y = a.y + Mathf.Lerp(41, 37, S(6, 11, u)); Drive(big, him, d + Vector3.down * .04f, 30, .15f);
+                float back = S(5.3f, 9, u); Vector3 at = a + d * Mathf.Lerp(-39, -102, back) + Vector3.up * Mathf.Lerp(7, 22, back); See(at + r * Mathf.Lerp(74, 122, back) + Vector3.up * Mathf.Lerp(20, 23, back) + Hand(u, .8f), at, Mathf.Lerp(46, 58, back));
+            });
+            K.enabled = true; big.enabled = true; q.enabled = true;
+        }
         IEnumerator S_jaws()
         {
             Mega(0); Grade(.7f, 14, 4, .05f); K.Place(Over(ML.bay + new Vector3(0, 0, -200), 12), Vector3.forward); var big = M.big; Vector3 a = Over(ML.bay, 24), d = new Vector3(-.3f, .05f, -1).normalized; Hide(K.body);

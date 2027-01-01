@@ -39,6 +39,6 @@ namespace Prehistoric
         public static bool SBack; public static bool Back => Scripted ? Tap(ref SBack) : (G != null && G.buttonEast.wasPressedThisFrame) || (K != null && K.escapeKey.wasPressedThisFrame); public static bool SPause; public static bool Pause => Scripted ? SPause : ((G != null && G.startButton.wasPressedThisFrame) || (K != null && K.escapeKey.wasPressedThisFrame));
         public static bool Quit => !Scripted && ((G != null && G.selectButton.wasPressedThisFrame) || (K != null && K.f10Key.wasPressedThisFrame));
         public static void Rumble(float low, float high) { if (Scripted || G == null) return; G.SetMotorSpeeds(low, high); Vr.Buzz(low, high); }
-        public static string N(string pad, string key) => UsingPad ? pad : key;
+        public static string N(string pad, string key) => UsingPad ? Vr.Hands ? Vr.Name(pad) : pad : key;
     }
 }

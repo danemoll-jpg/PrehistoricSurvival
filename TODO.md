@@ -1,11 +1,20 @@
 # Active plan: Primal Legacy
 
+## Round 32 (version 0.32.0): VR, first version (2027-01-01)
+Dan has a Quest 3 and streams from the PC (Virtual Desktop). Tested ONLY with Unity's pretend headset, never in a real one.
+- On the title page Start (key V) goes into the headset and back; it never starts by itself. Everything is in `Core/Vr.cs` (`VrPageStart`, `VrPageEnd`, `Resources/Vr/`). The chapters know nothing of it: their camera is where the head is, and looking with the head turns the animal. The text and bars that `Paint` draws go onto a sheet in front of the eyes.
+- Pause page in VR: press the left stick (turn in steps or smoothly), left grip (dark ring while moving), right grip (this direction is straight ahead). Kept in PlayerPrefs.
+- Speed: 78 pictures a second or more in every chapter on a GTX 1660 Ti (shorter shadows, no contact shade, about 1.75 million pixels for each eye).
+- Builds: `VrSetup.Mock` = with the pretend headset, only into `Builds/Mock`, NEVER release it; afterwards `VrSetup.Real` switches it off again. Tests: `-vrMock`, `-vrTurn <dir> [-vrIn Title,Cell,...]`, `-vrTwice <dir>`. Never connect a test to a real headset (`XR_RUNTIME_JSON` to a file that does not exist).
+- Known: one `renderPassIndex` line in the log when a chapter loads in the pretend headset; the picture is right.
+- To ask Dan: comfort, size of the text, speed, whether Touch buttons and gamepad both work.
+- Promo: two shots again (`S_stalked` in `FilmSea.cs`, `S_lunge` in `FilmHost.cs`, forelegs `FilmClaws.cs`).
+
 ## Round 31 (version 0.31.0): nine new songs (2027-01-01)
 Dan made them so that the music varies. `SourceArt/Music` (not in git) -> `Tools/make_music.py <names>` -> `Resources/Music`; the table is in `Core/Music.cs`.
 - T. rex, owl, glider, coal swamp, last river and first fish have their own; mammoth and lion: Ice Age; megalodon and Basilosaurus: Deep Hunters; fire keeper and cave painter: Humans ("Early Humans" stays with the upright ape and the cat).
 - `SourceArt/Music/promo_documentary.mp3` is only for the promo film.
 - Promo film: 17 shots filmed (1920x1080, effects, no music) and given to the project files as `promo_NN_name.mp4`. Film code: `Scripts/Film/`, built only by `GameRig.Film` (never in the normal game build).
-- Next: VR for the Quest 3 (first state on the local branch `vr-wip`).
 
 ## Round 30 (version 0.30.0): the glider chapter (2027-01-01)
 Dan: "I really want all three of these things. The glider, Megaladon and VR." He made the pictures: Maiopatagium, Anchiornis, Yi qi, Darwinopterus. Tested by the test player from beginning to end, never played by hand.
