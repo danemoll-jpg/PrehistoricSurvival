@@ -264,6 +264,30 @@ A.update({
        ('tail1','hips',(.24,.03),(.38,.02)),('tail2','tail1',(.38,.02),(.52,.01)),('tail3','tail2',(.52,.01),(.66,.01)),('tail4','tail3',(.66,.01),(.94,.01))],
   pair=[('armU','chest',(.19,-.49,-.04),(.30,-.49,-.10)),('armL','armU',(.30,-.49,-.10),(.42,-.49,-.17)),('hand','armL',(.42,-.49,-.17),(.57,-.49,-.25))]),
 })
+# China, 160 million years ago: the glider lies flat with its skin spread out ('web' carries the skin between arm and leg); the two with tails to one side are straightened
+A.update({
+ 'maiopatagium':dict(src='c_maiopatagium',length=2.4,
+  mid=[('hips',None,(.10,-.06),(-.08,-.05)),('spine','hips',(-.08,-.05),(-.30,-.04)),('chest','spine',(-.30,-.04),(-.52,-.03)),('neck','chest',(-.52,-.03),(-.68,.06)),('head','neck',(-.68,.06),(-.93,.14)),
+       ('tail1','hips',(.16,-.12),(.38,-.155)),('tail2','tail1',(.38,-.155),(.58,-.17)),('tail3','tail2',(.58,-.17),(.77,-.18)),('tail4','tail3',(.77,-.18),(.94,-.19))],
+  pair=[('armU','chest',(.17,-.58,-.10),(.42,-.64,-.14)),('armL','armU',(.42,-.64,-.14),(.70,-.69,-.17)),('hand','armL',(.70,-.69,-.17),(.90,-.72,-.18)),
+        ('legU','hips',(.10,.12,-.08),(.34,.21,-.14)),('legL','legU',(.34,.21,-.14),(.58,.30,-.17)),('foot','legL',(.58,.30,-.17),(.76,.36,-.18)),
+        ('web','spine',(.26,-.20,-.17),(.58,-.20,-.18))]),
+ 'anchiornis':dict(src='c_anchiornis',length=4.6,warp=lambda c:c.x-.42*max(0,c.y+.05),
+  mid=[('hips',None,(-.06,.12),(-.24,.13)),('spine','hips',(-.24,.13),(-.40,.16)),('chest','spine',(-.40,.16),(-.55,.20)),('neck','chest',(-.55,.20),(-.64,.38)),('head','neck',(-.64,.38),(-.93,.47)),
+       ('tail1','hips',(.02,.14),(.24,.14)),('tail2','tail1',(.24,.14),(.48,.17)),('tail3','tail2',(.48,.17),(.72,.19)),('tail4','tail3',(.72,.19),(.94,.20))],
+  pair=[('legU','hips',(.12,-.22,.02),(.17,-.38,-.15)),('legL','legU',(.17,-.38,-.15),(.21,-.26,-.38)),('meta','legL',(.21,-.26,-.38),(.27,-.32,-.58)),('foot','meta',(.27,-.32,-.58),(.32,-.46,-.625)),
+        ('wing1','chest',(.14,-.50,.20),(.25,-.46,.12)),('wing2','wing1',(.25,-.46,.12),(.34,-.58,.04)),('wing3','wing2',(.34,-.58,.04),(.46,-.42,-.10))]),
+ 'yi_qi':dict(src='c_yi_qi',length=5.4,warp=lambda c:c.x-(0 if c.y<.2 or c.z>0 else 1.2*(c.y-.2)+2.4*(c.y-.2)**2),
+  mid=[('hips',None,(.03,-.08),(-.06,.02)),('spine','hips',(-.06,.02),(-.14,.13)),('chest','spine',(-.14,.13),(-.22,.25)),('neck','chest',(-.22,.25),(-.30,.38)),('head','neck',(-.30,.38),(-.56,.42)),
+       ('tail1','hips',(.09,-.12),(.24,-.18)),('tail2','tail1',(.24,-.18),(.40,-.25)),('tail3','tail2',(.40,-.25),(.57,-.33))],
+  pair=[('legU','hips',(.13,-.06,-.14),(.19,-.22,-.28)),('legL','legU',(.19,-.22,-.28),(.20,-.10,-.43)),('meta','legL',(.20,-.10,-.43),(.25,-.18,-.56)),('foot','meta',(.25,-.18,-.56),(.30,-.30,-.60)),
+        ('wing1','chest',(.14,-.12,.26),(.42,-.09,.30)),('wing2','wing1',(.42,-.09,.30),(.68,-.07,.40)),('wing3','wing2',(.68,-.07,.40),(.92,-.05,.58))]),
+ 'darwinopterus':dict(src='c_darwinopterus',length=8.6,jaw=dict(hinge=(-.415,-.015),front=(-.78,-.045),have=True),
+  mid=[('hips',None,(.14,.0),(.0,.01)),('chest','hips',(.0,.01),(-.16,.02)),('neck','chest',(-.16,.02),(-.34,.03)),('head','neck',(-.34,.03),(-.72,.03)),
+       ('tail1','hips',(.20,.0),(.40,-.02)),('tail2','tail1',(.40,-.02),(.60,-.03)),('tail3','tail2',(.60,-.03),(.81,-.04))],
+  pair=[('wing1','chest',(.10,-.03,.01),(.28,.0,.0)),('wing2','wing1',(.28,.0,.0),(.52,.02,-.01)),('wing3','wing2',(.52,.02,-.01),(.74,.01,-.025)),('wing4','wing3',(.74,.01,-.025),(.94,-.01,-.045)),
+        ('legU','hips',(.08,.13,-.02),(.13,.22,-.02)),('foot','legU',(.13,.22,-.02),(.18,.36,-.01))]),
+})
 def mouth(ob,j):
     """Cuts the lower jaw free along the line of the lips, closes both halves with gum and sets teeth. Material slots: 0 skin, 1 gum, 2 teeth. Returns {vertex: weight of the jaw}."""
     import bmesh; hy,hz=j['hinge']; fy,fz=j['front']; b=bmesh.new(); b.from_mesh(ob.data); d=Vector((0,fy-hy,fz-hz)).normalized(); up=Vector((0,-d.z,d.y)); up=up if up.z>0 else -up; at=Vector((0,hy,hz)); above=lambda c:(c-at).dot(up)

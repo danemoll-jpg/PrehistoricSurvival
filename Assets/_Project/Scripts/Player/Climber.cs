@@ -13,7 +13,7 @@ namespace Prehistoric
         public Vector3 Vel { get; protected set; } public bool Grounded { get; protected set; } = true; public bool Frozen { get; protected set; } public bool Running { get; protected set; } public float Speed { get; protected set; }
         public float Stamina = 1; public float leg = 1, breath = 1, quiet = 1; public bool grip; /* traits, see Chapter.cs */ public Vector3 Eye => cam.transform.position; public float Stride => stride; public bool Locked; public string Ground { get; protected set; } = "bark";
         public System.Action<float> Landed; public System.Action Jumped; public System.Action<float> Stepped;
-        protected float S = 1; /* how big the animal is; the numbers below are for the first one */ protected float R => .30f * S; protected Transform on; /* what it stands on */ protected int mask; protected Vector3 smoothUp = Vector3.up, vel; protected float air, dip, grabWait; float bob, stride, eyeH = 1, roll, shake; protected Vector3 lastSafe;
+        protected float S = 1; /* how big the animal is; the numbers below are for the first one */ protected float R => .30f * S; protected Transform on; /* what it stands on */ protected int mask; protected Vector3 smoothUp = Vector3.up, vel; protected float air, dip, grabWait, stride; float bob, eyeH = 1, roll, shake; protected Vector3 lastSafe;
         public float Shake { set => shake = Mathf.Max(shake, value); }
         // 0..1: how easy to see and hear
         public float Notice => quiet * NoticeRaw; float NoticeRaw => Frozen && Speed < .5f ? .12f : Speed < 1 ? .35f : Running ? 1f : .6f;
@@ -32,7 +32,7 @@ namespace Prehistoric
             }
             OnLimb = Mathf.Abs(axis.y) < .72f; top = Vector3.ProjectOnPlane(Vector3.up, axis).normalized;
         }
-        Vector3 Balance(Vector3 want, float dt)
+        protected Vector3 Balance(Vector3 want, float dt)
         {
             landT -= dt; freeT -= dt; if (!Steady || !Balances) { OnLimb = false; return want; } FeelLimb(); if (!OnLimb) return want; Vector3 side = Vector3.Cross(axis, Up).normalized; if (Vector3.Dot(side, top) < 0) side = -side; float s = Vector3.Dot(want, side), all = want.magnitude, high = Vector3.Dot(Up, top), off = Vector3.Angle(Up, top);
             if (high < .1f) return want - side * Mathf.Min(s, 0) + side * walk; // hanging on below: up again, whatever the stick says

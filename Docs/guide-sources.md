@@ -411,6 +411,102 @@ Lines marked *(the game)* describe what the game itself adds or leaves open, so 
 1. [How Proterosuchus lived (University of Birmingham, 2020)](https://research.birmingham.ac.uk/files/71803006/Brown_et_al._in_press.pdf)
 2. [How its skull changed as it grew (Journal of Anatomy, 2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4450940)
 
+## Maiopatagium
+
+**What we know**
+
+- It was described in 2017 from a skeleton with the traces of its fur and its gliding skin around it. [1]
+- The skin was spread between its arms and legs, as in flying squirrels today. [1]
+- It lived long before there were bats or flying squirrels. Gliding was invented more than once. [1]
+
+**Best guesses**
+
+- Its simple teeth were probably made for soft plants or fruits. [2]
+- It may have hung from branches to rest, much as bats do. [3]
+- Nobody has measured how far it could glide. The glides in the game follow those of gliding animals of today. *(our reading, no source states it)*
+
+**Made up for the game**
+
+- A mother who shows her young the way from tree to tree is our story. *(the game)*
+- Nobody knows if it carried its young on its back. *(the game)*
+- The ash cloud and the long glide into the valley are invented. But there were volcanoes, and their ash buried many of these animals. [4]
+- Its colour is a guess. *(the game)*
+
+1. [First winged mammals from the Jurassic period (University of Chicago, 2017)](https://news.uchicago.edu/story/first-winged-mammals-jurassic-period-discovered)
+2. [Earliest known winged mammal relatives found in China (NPR, 2017)](https://www.npr.org/sections/thetwo-way/2017/08/09/542078677/earliest-known-winged-mammal-relatives-discovered-in-china)
+3. [Maiopatagium (Wikipedia, with its sources)](https://en.wikipedia.org/wiki/Maiopatagium)
+4. [The animals of the Yanliao forest (Wikipedia, with its sources)](https://www.wikipedia.org/wiki/Yanliao_Biota)
+
+## Anchiornis
+
+**What we know**
+
+- It had long feathers on its arms and on its legs. [1]
+- Its feathers were black and grey, with a red-brown crest. Scientists read that from tiny grains of colour in the fossil. [1]
+- It ate small lizards and fish. [2]
+
+**Best guesses**
+
+- How well it could glide or flap its wings is not settled. [1]
+- A laser showed folds of skin in front of its elbow and behind its wrist, as in birds today. What it used them for is open. [3]
+
+**Made up for the game**
+
+- That it hunted Maiopatagium is our story. No fossil shows it. *(the game)*
+- It climbs and flutters much better in the game than it probably did. *(the game)*
+- Our model has bare feet. The real animal had feathers down to its feet. *(the game)*
+
+1. [Anchiornis (Wikipedia, with its sources)](https://en.wikipedia.org/wiki/Anchiornis)
+2. [Anchiornis (Natural History Museum, London)](https://www.nhm.ac.uk/discover/dino-directory/anchiornis.html)
+3. [The soft parts of Anchiornis seen with a laser (Nature Communications, 2017)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5339877)
+
+## Yi qi
+
+**What we know**
+
+- Only one skeleton has been found. It was described in 2015. [1]
+- A long rod of bone or gristle sat at each wrist, and skin was found beside it. [1]
+- Its name means strange wing in Chinese. Yi means wing, and qi means strange. [2]
+
+**Best guesses**
+
+- It was probably a poor glider, and it could hardly fly by beating its wings. [3]
+- It probably lived in trees. [3]
+- The shape of the wing is not certain, because only parts of the skin are left. [1]
+
+**Made up for the game**
+
+- That it guards a tree and pushes others off is our idea. *(the game)*
+- In our model the rod begins on the forearm. In the fossil it begins at the wrist. *(the game)*
+- The long ribbons on its tail are borrowed from a close relative. *(the game)*
+- Its colours in the game are partly a guess. *(the game)*
+
+1. [The description of Yi qi (Nature, 2015)](https://www.nature.com/articles/doi:10.1038/nature14423)
+2. [Yi qi (Wikipedia, with its sources)](https://en.wikipedia.org/wiki/Yi_(dinosaur))
+3. [Membrane-winged dinosaurs were poor gliders (iScience, 2020)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7756141/)
+
+## Darwinopterus
+
+**What we know**
+
+- It had the long head of the later pterosaurs, but still the long tail of the early ones. [1]
+- One of these pterosaurs was found together with its egg. Some scientists now give that animal another name. [1]
+- The egg had a soft shell, more like the egg of a lizard than that of a bird. [2]
+
+**Best guesses**
+
+- Perhaps only the males had a crest on the head. Not everybody agrees. [2]
+- What it ate is not settled. It does not seem to have been made for catching fish. [1]
+
+**Made up for the game**
+
+- That it dives at small animals over the lake is our story. *(the game)*
+- Its call is invented. *(the game)*
+- Its colours are a guess. *(the game)*
+
+1. [Darwinopterus (Wikipedia, with its sources)](https://en.wikipedia.org/wiki/Darwinopterus)
+2. [Rare fossil of a pterosaur mother and her egg (Scientific American, 2011)](https://www.scientificamerican.com/article/rare-fossil-preserves-pterosaur-mom-and-egg/)
+
 ## Cimolodon
 
 **What we know**

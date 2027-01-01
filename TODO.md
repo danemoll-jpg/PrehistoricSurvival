@@ -1,5 +1,13 @@
 # Active plan: Primal Legacy
 
+## Round 30 (version 0.30.0): the glider chapter (2027-01-01)
+Dan: "I really want all three of these things. The glider, Megaladon and VR." He made the pictures: Maiopatagium, Anchiornis, Yi qi, Darwinopterus. Tested by the test player from beginning to end, never played by hand.
+- China, 160 million years ago, above the burrow digger on the chapter page. Five parts (`GlideRules.D.step` 0-4): three glides behind your mother; six soft cones in trees that Yi qi guards (it pushes you off, nobody is hurt); away from Anchiornis, which climbs well but glides badly; across a lake over dead trees under Darwinopterus; a year later, with your young on your back, ahead of the hot ash to the cliff and one long glide into the green valley. Ending: the slab with the skeleton and the dark film of skin. Losing restarts only that part.
+- 1 unit = 10 cm. You are `Player/Glider.cs` (a `Climber`): on bark the head turns freely, in the air you fly where you look, a trunk near the line of flight draws you a little, and the ring shows where the flight ends. Code: `World/GlideLand, GlideBody, Flutter, Soar` (mother, young), `Percher` (Anchiornis, Yi qi), `Ptero, GlideAir`, `Game/GlideRules, GlideHud, GlideCheck`, `Editor/GlideBuilder.cs` (`WorldBuilder.GlideMake` everything, `GlideAgain` without forest and ground). Leaves: `Tools/make_jurassic_leaves.py`.
+- Test: `-chapter glide`, `-part views|photo|fly|mother|cones|hunt|lake|ash|end|clumsy|whole`. `whole` must run alone. About three to four minutes.
+- To watch when Dan plays: whether aiming with the ring feels good on a controller, whether Yi qi is a nuisance, whether the ash gives enough time.
+- Next: VR for the Quest 3, streamed from the PC.
+
 ## Round 29 (version 0.29.0): the megalodon chapter (2027-01-01)
 Dan: "I really want all three of these things. The glider, Megaladon and VR. Do the two new levels first". He made four pictures: megalodon, Piscobalaena, Livyatan, Piscophoca. Tested by the test player from beginning to end, never played by hand.
 - Peru, 9 million years ago, on the way back to the sea after the Basilosaurus. Seven parts (`MegaRules.D.step` 0-6): newborn in a bay, feel two rays under the sand; three more while a big shark hunts you, with clefts to hide in; grown, take two seals when they have to breathe; follow a smell; strike a small whale from far below and leap; eat while Livyatan rams and has to breathe; back to the bay, where your own young are born. Ending: a tooth sinks, and lies in the desert. Losing restarts only that part.
