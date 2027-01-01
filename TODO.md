@@ -1,5 +1,14 @@
 # Active plan: Primal Legacy
 
+## Round 25 (version 0.25.0): the cave lion chapter (2027-01-01)
+Dan: "after this update lets keep adding". Tested by the test player from beginning to end, never played by hand.
+- The painted valley once more, as a lioness with two cubs and a sister. Five parts (`LionRules.D.step`): your sister drives the horses to you and you leap from hiding; four people with spears come for the meat (drive each away from behind while he looks at your sister; two come back once); snow has buried the den (call, listen, dig both cubs out, carry one to a new den); the ring of mammoths at dusk, the same as in the mammoth chapter (go in and roar when the old one looks at your sister); the trail of the young one in the storm, until its mother comes. Ending: the cubs in the morning, and the lions on the cave wall. Losing restarts only that part.
+- Code: `World/Huntmate.cs` (the sister), `Bulwark.cs` (mammoths seen by lions), `Takers.cs` (the people), `Snowslide.cs`, `Game/LionRules/LionHud/LionCheck`; you are `Player/Prowler.cs` with another size (`stand`, `ahead`, `step`); `Horses.pale/shy/Drive`; `Editor/LionBuilder.cs` (`WorldBuilder.LionMake`: opens the Ice scene, saves `Lion.unity`). After a change to the Ice scene run `LionMake` again.
+- Prides: not settled. The guide gives both views; the sister is our choice, and the last page says so.
+- Test: `-chapter lion`, `-part views|photo|hunt|people|den|ring|trail|end|clumsy|whole`. `whole` must run alone.
+- To watch when Dan plays: whether lying low as the signal for the sister is clear, whether green and red marks are understood, whether the old mother is too quick.
+- Next: Dan's notes first. Later list: gorgonopsian, Cambrian, Jurassic glider, Megalodon seas, VR.
+
 ## Round 24 (version 0.24.0): the mammoth chapter (2027-01-01)
 Dan: "after this update lets keep adding". Tested by the test player from beginning to end, never played by hand.
 - The painted cave's valley from the mammoth's side. Six parts (`TuskRules.D.step`): clear the snow at two places and eat, pull the calf out of the river (4 pulls, each when it kicks), keep two cave lions from the calf at dusk, find the lost young one in a snowstorm by calling and go behind the rocks, drive five hunters away, through the stone arch. Ending: somebody without a spear watches, and draws you on the cave wall. Losing restarts only that part.

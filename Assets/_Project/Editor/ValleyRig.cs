@@ -12,11 +12,11 @@ namespace Prehistoric.EditorTools
     public static partial class GameRig
     {
         /// <summary>Of your own cat's body only what you can see of it: the front legs from the elbow down, closed at the top. (From the eyes, the rest is the inside of a neck.)</summary>
-        static void Forelegs(SkinnedMeshRenderer r)
+        static void Forelegs(SkinnedMeshRenderer r, string name = "Own legs")
         {
             var m = Object.Instantiate(r.sharedMesh); var w = m.boneWeights; var leg = r.bones.Select(b => ForeBones.Any(n => b.name.StartsWith(n))).ToArray(); float On(int v) { var q = w[v]; return (leg[q.boneIndex0] ? q.weight0 : 0) + (leg[q.boneIndex1] ? q.weight1 : 0) + (leg[q.boneIndex2] ? q.weight2 : 0) + (leg[q.boneIndex3] ? q.weight3 : 0); } int all = 0, kept = 0;
             for (int s = 0; s < m.subMeshCount; s++) { var t = m.GetTriangles(s); var k = new List<int>(); all += t.Length / 3; for (int i = 0; i < t.Length; i += 3) if (On(t[i]) > .5f && On(t[i + 1]) > .5f && On(t[i + 2]) > .5f) { k.Add(t[i]); k.Add(t[i + 1]); k.Add(t[i + 2]); } kept += k.Count / 3; m.SetTriangles(k, s); }
-            Debug.Log($"[Animals] your own legs: {kept} of {all} triangles, bones {string.Join(" ", r.bones.Select(b => b.name))}"); if (kept < 500) throw new System.Exception("no front legs found"); r.sharedMesh = Keepmesh(m, "Own legs");
+            Debug.Log($"[Animals] your own legs: {kept} of {all} triangles, bones {string.Join(" ", r.bones.Select(b => b.name))}"); if (kept < 500) throw new System.Exception("no front legs found"); if (name != "Own legs") AssetDatabase.DeleteAsset(Gen + "V_" + name + ".asset"); r.sharedMesh = Keepmesh(m, name);
         }
         static readonly string[] ForeBones = { "armL", "hand" };
         static Mesh Keepmesh(Mesh m, string name) { var p = Gen + "V_" + name + ".asset"; var old = AssetDatabase.LoadAssetAtPath<Mesh>(p); if (old) { old.Clear(); EditorUtility.CopySerialized(m, old); old.name = name; return old; } m.name = name; AssetDatabase.CreateAsset(m, p); return m; }

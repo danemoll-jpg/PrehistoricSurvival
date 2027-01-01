@@ -59,7 +59,7 @@ namespace Prehistoric
             float dusk = .045f * (1 - Mathf.Clamp01(inten / 1.6f)); Shader.SetGlobalVector("_PsBounce", new Vector4(sc.r * inten * .046f + amb.r * .13f + dusk * .8f, sc.g * inten * .034f + amb.g * .12f + dusk * .8f, sc.b * inten * .023f + amb.b * .11f + dusk, 1) * (1 - .965f * deep));
             if (door) { door.color = Color.Lerp(amb, sc, .45f); door.intensity = 46f * (amb.g + inten * .07f); }
             Shader.SetGlobalVector("_PsWind", new Vector4(.8f, .6f, 0, Mathf.Lerp(.35f, 1f, Mathf.Max(rain, blizzard * 1.6f)))); Shader.SetGlobalVector("_PsWet", new Vector4(rain, 0, 0, 0));
-            Shader.SetGlobalVector("_MistSun", sc * inten * 0.42f); Shader.SetGlobalVector("_MistSky", mist * dim);
+            Shader.SetGlobalVector("_MistSun", sc * inten * (0.42f * (1 - .9f * blizzard)) /* no beams of light in driving snow */); Shader.SetGlobalVector("_MistSky", mist * dim);
             float dens = Mathf.Lerp(a.dens, b.dens, t) * (1 + rain * .8f) * thick * haze; if (desert > 0) dens = (dens * (1 + rain * 2) + dust * .11f) * (1 - .93f * cover); if (blizzard > 0) dens = Mathf.Lerp(dens, .0125f, blizzard); dens *= 1 - .9f * deep;
             Shader.SetGlobalVector("_MistP", new Vector4(dens, 0.0035f, 0, 0.62f)); Shader.SetGlobalVector("_MistQ", new Vector4(300f, dens * 0.8f, Application.isPlaying ? Time.frameCount % 32 : 0, 0));
             Shader.SetGlobalVector("_PsSkyTop", skT * dim); Shader.SetGlobalVector("_PsSkyLow", skL * dim); if (sky) { sky.SetVector("_SkyTop", skT * dim); sky.SetVector("_SkyLow", skL * dim); sky.SetVector("_SkySun", sc * inten * .3f * (1 - rain)); }

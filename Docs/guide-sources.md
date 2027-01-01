@@ -896,26 +896,33 @@ The weight comes from [4].
 
 **What we know**
 
-- It was a separate line of cats. It split from living lions about 1.5 million years ago or even earlier. [1]
-- Ice Age people painted it in Chauvet Cave. [4]
-- Frozen cubs have been found in Siberia. One, called Sparta, is about 32,000 years old. [1]
-- A skeleton from Germany, about 50,000 years old, has a spear wound. Neanderthals probably killed that lion. [3]
+- It split from living lions about 1.5 million years ago or even earlier. [1]
+- A picture in Chauvet Cave shows a group of lions chasing bison. [2]
+- Its bones show that many ate mostly reindeer, and some ate young cave bears. [3]
+- Two frozen cubs from Siberia, called Boris and Sparta, were only one to two months old. [4]
+- A 50,000-year-old skeleton from Germany has a spear wound, probably made by Neanderthals. [5]
 
 **Best guesses**
 
-- Males probably had no mane. Cave pictures show them without. [2]
-- It probably hunted mostly reindeer in Europe, and bison and horses farther north and east. [2]
-- It may have lived in groups, as lions do, but this is not certain. [2]
+- It is not settled if it lived in groups. Cave pictures hint at groups, a bone study from 2025 at a life alone. [6]
+- Males probably had no mane, or a very small one. [4]
+- The two cubs were probably buried when earth slid over their dens. [7]
+- Healed scratches on the frozen young mammoth Yuka were probably made by a lion. [8]
 
 **Made up for the game**
 
-- Circling a camp at night to steal meat is invented. *(the game)*
-- Its fear of fire is a guess taken from living big cats. *(the game)*
+- Hunting as two sisters is taken from living lions. *(the game)*
+- The fight over the meat and the night with the mammoths are invented. *(the game)*
+- Its voice, and circling a camp at night, are invented. *(the game)*
 
 1. [The DNA of the cave lion (Cardiff University, 2026)](https://www.cardiff.ac.uk/news/view/3050298-ancient-dna-reveals-unique-history-of-extinct-cave-lion)
-2. [The history of the cave lion in its DNA (Scientific Reports, 2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7387438)
-3. [Neanderthals hunted cave lions (University of Tuebingen, 2023)](https://uni-tuebingen.de/en/university/news-and-publications/attempto-online/newsfullview-attempto-en/article/neanderthals-hunted-dangerous-cave-lions-and-used-their-pelts/)
-4. [The art of Chauvet Cave (French Ministry of Culture)](https://archeologie.culture.gouv.fr/chauvet/en/aurignacian-cave-art)
+2. [The large lion panel in Chauvet Cave (French Ministry of Culture)](https://archeologie.culture.gouv.fr/chauvet/en/large-lion-panel)
+3. [What cave lions ate (Quaternary International, 2011)](https://digitalcommons.usf.edu/kip_articles/2883)
+4. [The frozen cubs Boris and Sparta (Quaternary, 2021)](https://www.mdpi.com/2571-550X/4/3/24)
+5. [Neanderthals hunted cave lions (University of Tuebingen, 2023)](https://uni-tuebingen.de/en/university/news-and-publications/attempto-online/newsfullview-attempto-en/article/neanderthals-hunted-dangerous-cave-lions-and-used-their-pelts/)
+6. [Cave lion: isotopes and diet (Earth History and Biodiversity, 2025)](https://doi.org/10.1016/j.hisbio.2024.100015)
+7. [The frozen cubs in the news (CBS News, 2021)](https://www.cbsnews.com/news/ice-age-cave-lion-cubs-discovered-russia)
+8. [Yuka, a mammoth hunted by lions (Phys.org, 2012)](https://phys.org/news/2012-04-mammoth-siberia-early-lions.html)
 
 ## Ice Age wild horse
 

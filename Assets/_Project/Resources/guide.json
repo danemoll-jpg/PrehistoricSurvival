@@ -1348,47 +1348,6 @@
    ]
   },
   {
-   "id": "cave-lion",
-   "name": "Cave lion",
-   "kind": "A large Ice Age cat, closely related to living lions",
-   "when": "Until about 14,000 years ago",
-   "where": "Europe, northern Asia and Alaska",
-   "size": "Larger than a living lion",
-   "known": [
-    "It was a separate line of cats. It split from living lions about 1.5 million years ago or even earlier.",
-    "Ice Age people painted it in Chauvet Cave.",
-    "Frozen cubs have been found in Siberia. One, called Sparta, is about 32,000 years old.",
-    "A skeleton from Germany, about 50,000 years old, has a spear wound. Neanderthals probably killed that lion."
-   ],
-   "guessed": [
-    "Males probably had no mane. Cave pictures show them without.",
-    "It probably hunted mostly reindeer in Europe, and bison and horses farther north and east.",
-    "It may have lived in groups, as lions do, but this is not certain."
-   ],
-   "madeUp": [
-    "Circling a camp at night to steal meat is invented.",
-    "Its fear of fire is a guess taken from living big cats."
-   ],
-   "sources": [
-    {
-     "title": "The DNA of the cave lion (Cardiff University, 2026)",
-     "url": "https://www.cardiff.ac.uk/news/view/3050298-ancient-dna-reveals-unique-history-of-extinct-cave-lion"
-    },
-    {
-     "title": "The history of the cave lion in its DNA (Scientific Reports, 2020)",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7387438"
-    },
-    {
-     "title": "Neanderthals hunted cave lions (University of Tuebingen, 2023)",
-     "url": "https://uni-tuebingen.de/en/university/news-and-publications/attempto-online/newsfullview-attempto-en/article/neanderthals-hunted-dangerous-cave-lions-and-used-their-pelts/"
-    },
-    {
-     "title": "The art of Chauvet Cave (French Ministry of Culture)",
-     "url": "https://archeologie.culture.gouv.fr/chauvet/en/aurignacian-cave-art"
-    }
-   ]
-  },
-  {
    "id": "wild-horse",
    "name": "Ice Age wild horse",
    "kind": "The wild relative of the horses of today",
@@ -1476,6 +1435,66 @@
     {
      "title": "Woolly mammoth (Yukon Beringia Centre)",
      "url": "https://beringia.com/exhibit/ice-age-animals/woolly-mammoth"
+    }
+   ]
+  },
+  {
+   "id": "cave-lion",
+   "name": "Cave lion",
+   "kind": "A large Ice Age cat, closely related to living lions",
+   "when": "Until about 14,000 years ago",
+   "where": "Europe, northern Asia and Alaska",
+   "size": "Larger than a living lion",
+   "known": [
+    "It split from living lions about 1.5 million years ago or even earlier.",
+    "A picture in Chauvet Cave shows a group of lions chasing bison.",
+    "Its bones show that many ate mostly reindeer, and some ate young cave bears.",
+    "Two frozen cubs from Siberia, called Boris and Sparta, were only one to two months old.",
+    "A 50,000-year-old skeleton from Germany has a spear wound, probably made by Neanderthals."
+   ],
+   "guessed": [
+    "It is not settled if it lived in groups. Cave pictures hint at groups, a bone study from 2025 at a life alone.",
+    "Males probably had no mane, or a very small one.",
+    "The two cubs were probably buried when earth slid over their dens.",
+    "Healed scratches on the frozen young mammoth Yuka were probably made by a lion."
+   ],
+   "madeUp": [
+    "Hunting as two sisters is taken from living lions.",
+    "The fight over the meat and the night with the mammoths are invented.",
+    "Its voice, and circling a camp at night, are invented."
+   ],
+   "sources": [
+    {
+     "title": "The DNA of the cave lion (Cardiff University, 2026)",
+     "url": "https://www.cardiff.ac.uk/news/view/3050298-ancient-dna-reveals-unique-history-of-extinct-cave-lion"
+    },
+    {
+     "title": "The large lion panel in Chauvet Cave (French Ministry of Culture)",
+     "url": "https://archeologie.culture.gouv.fr/chauvet/en/large-lion-panel"
+    },
+    {
+     "title": "What cave lions ate (Quaternary International, 2011)",
+     "url": "https://digitalcommons.usf.edu/kip_articles/2883"
+    },
+    {
+     "title": "The frozen cubs Boris and Sparta (Quaternary, 2021)",
+     "url": "https://www.mdpi.com/2571-550X/4/3/24"
+    },
+    {
+     "title": "Neanderthals hunted cave lions (University of Tuebingen, 2023)",
+     "url": "https://uni-tuebingen.de/en/university/news-and-publications/attempto-online/newsfullview-attempto-en/article/neanderthals-hunted-dangerous-cave-lions-and-used-their-pelts/"
+    },
+    {
+     "title": "Cave lion: isotopes and diet (Earth History and Biodiversity, 2025)",
+     "url": "https://doi.org/10.1016/j.hisbio.2024.100015"
+    },
+    {
+     "title": "The frozen cubs in the news (CBS News, 2021)",
+     "url": "https://www.cbsnews.com/news/ice-age-cave-lion-cubs-discovered-russia"
+    },
+    {
+     "title": "Yuka, a mammoth hunted by lions (Phys.org, 2012)",
+     "url": "https://phys.org/news/2012-04-mammoth-siberia-early-lions.html"
     }
    ]
   }
