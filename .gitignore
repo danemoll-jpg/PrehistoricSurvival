@@ -21,3 +21,4 @@ SourceArt/Meshy/
 
 # the songs as they came (their tags may name the maker); the game uses Resources/Music
 SourceArt/Music/
+/Assets/_Project/FilmOnly*

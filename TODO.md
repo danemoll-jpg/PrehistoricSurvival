@@ -4,7 +4,8 @@
 Dan made them so that the music varies. `SourceArt/Music` (not in git) -> `Tools/make_music.py <names>` -> `Resources/Music`; the table is in `Core/Music.cs`.
 - T. rex, owl, glider, coal swamp, last river and first fish have their own; mammoth and lion: Ice Age; megalodon and Basilosaurus: Deep Hunters; fire keeper and cave painter: Humans ("Early Humans" stays with the upright ape and the cat).
 - `SourceArt/Music/promo_documentary.mp3` is only for the promo film.
-- Next: the shots of the promo film (script OK'd by Dan), then VR (first state on the local branch `vr-wip`).
+- Promo film: 17 shots filmed (1920x1080, effects, no music) and given to the project files as `promo_NN_name.mp4`. Film code: `Scripts/Film/`, built only by `GameRig.Film` (never in the normal game build).
+- Next: VR for the Quest 3 (first state on the local branch `vr-wip`).
 
 ## Round 30 (version 0.30.0): the glider chapter (2027-01-01)
 Dan: "I really want all three of these things. The glider, Megaladon and VR." He made the pictures: Maiopatagium, Anchiornis, Yi qi, Darwinopterus. Tested by the test player from beginning to end, never played by hand.
