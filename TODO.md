@@ -1,5 +1,11 @@
 # Active plan: Primal Legacy
 
+## Round 31 (version 0.31.0): nine new songs (2027-01-01)
+Dan made them so that the music varies. `SourceArt/Music` (not in git) -> `Tools/make_music.py <names>` -> `Resources/Music`; the table is in `Core/Music.cs`.
+- T. rex, owl, glider, coal swamp, last river and first fish have their own; mammoth and lion: Ice Age; megalodon and Basilosaurus: Deep Hunters; fire keeper and cave painter: Humans ("Early Humans" stays with the upright ape and the cat).
+- `SourceArt/Music/promo_documentary.mp3` is only for the promo film.
+- Next: the shots of the promo film (script OK'd by Dan), then VR (first state on the local branch `vr-wip`).
+
 ## Round 30 (version 0.30.0): the glider chapter (2027-01-01)
 Dan: "I really want all three of these things. The glider, Megaladon and VR." He made the pictures: Maiopatagium, Anchiornis, Yi qi, Darwinopterus. Tested by the test player from beginning to end, never played by hand.
 - China, 160 million years ago, above the burrow digger on the chapter page. Five parts (`GlideRules.D.step` 0-4): three glides behind your mother; six soft cones in trees that Yi qi guards (it pushes you off, nobody is hurt); away from Anchiornis, which climbs well but glides badly; across a lake over dead trees under Darwinopterus; a year later, with your young on your back, ahead of the hot ash to the cliff and one long glide into the green valley. Ending: the slab with the skeleton and the dark film of skin. Losing restarts only that part.
