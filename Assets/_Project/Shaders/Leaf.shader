@@ -14,6 +14,7 @@ Shader "PS/Leaf"
         CBUFFER_START(UnityPerMaterial)
         float4 _MainTex_TexelSize; half4 _Tint; half _Cut, _Trans, _Part;
         CBUFFER_END
+        float _PsClear; // the owl looks through the leaves around it: how far out they thin (0 = not at all)
         struct A { float4 v:POSITION; float3 n:NORMAL; half4 c:COLOR; float2 uv:TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
         struct V { float4 cs:SV_POSITION; float3 wp:TEXCOORD0; half3 n:TEXCOORD1; float2 uv:TEXCOORD2; half4 c:COLOR; };
         // tall grass bows to whoever stands in it: close to the eye it stays under the line of sight, further off it stands at full height
@@ -25,7 +26,7 @@ Shader "PS/Leaf"
         }
         V vert(A i) { UNITY_SETUP_INSTANCE_ID(i); V o; o.wp = Pos(i); o.cs = TransformWorldToHClip(o.wp); o.n = TransformObjectToWorldNormal(i.n); o.uv = i.uv; o.c = i.c; return o; }
         // a leaf right in front of the eye melts away instead of filling the picture
-        void Near(V i) { float d = distance(i.wp, _WorldSpaceCameraPos); if (d < 1.0) clip((d - 0.45) / 0.55 - InterleavedGradientNoise(i.cs.xy, _Time.y * 60 % 8)); }
+        void Near(V i) { float d = distance(i.wp, _WorldSpaceCameraPos); if (_PsClear > 1 && d < _PsClear && !(i.uv.x >= 0.75 && i.uv.y >= 0.5 && i.uv.y <= 0.75)) clip(max(0.07, (d / _PsClear - 0.35) / 0.65) - InterleavedGradientNoise(i.cs.xy, _Time.y * 60 % 8)); if (d < 1.0) clip((d - 0.45) / 0.55 - InterleavedGradientNoise(i.cs.xy, _Time.y * 60 % 8)); }
         half4 Tex(float2 uv)
         {   // keeps far leaves from thinning out as the mip level rises
             half4 t = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv); float2 d = fwidth(uv * _MainTex_TexelSize.zw); float mip = max(0, log2(max(d.x, d.y)));

@@ -680,6 +680,37 @@
    ]
   },
   {
+   "id": "sifrhippus",
+   "name": "Sifrhippus",
+   "kind": "The earliest known horse",
+   "when": "About 56 million years ago",
+   "where": "Wyoming",
+   "size": "As small as a house cat: about 4 to 7 kilograms (8.5 to 15 pounds)",
+   "known": [
+    "It is the earliest known member of the horse family.",
+    "It shrank by about 30 percent as the climate warmed, and grew again when it cooled.",
+    "The change took more than 100,000 years."
+   ],
+   "guessed": [
+    "Heat was the most likely reason that it shrank.",
+    "It probably ate leaves and other soft plants, as an early horse much like it did."
+   ],
+   "madeUp": [
+    "The small groups and the way they flee are invented.",
+    "Its coat is invented."
+   ],
+   "sources": [
+    {
+     "title": "The earliest horses and a warming climate (University of Florida, 2012)",
+     "url": "https://archive.news.ufl.edu/articles/2012/02/earliest-horses-show-past-global-warming-affected-body-size-of-mammals.html"
+    },
+    {
+     "title": "Hyracotherium, an early horse (Florida Museum)",
+     "url": "https://www.floridamuseum.ufl.edu/fossil-horses/gallery/hyracotherium/"
+    }
+   ]
+  },
+  {
    "id": "primoptynx",
    "name": "Primoptynx",
    "kind": "An early owl",
@@ -699,8 +730,9 @@
     "Nobody knows why later owls changed the way they hunt."
    ],
    "madeUp": [
-    "Chasing Teilhardina is invented. The owl is known only from about a million years later.",
-    "Hunting at night, silent flight, hunting by sound, the colours and the calls are taken from living owls."
+    "In the treetops chapter, chasing Teilhardina is invented. The owl is known only from about a million years later.",
+    "Hunting at night, silent flight, hunting by sound, the colours and the calls are taken from living owls.",
+    "Its nest and young, the fight with another owl, and Vulpavus climbing to the nest are our own story."
    ],
    "sources": [
     {
@@ -741,37 +773,6 @@
     {
      "title": "Early miacids of Wyoming (University of Michigan, 1983)",
      "url": "https://backend.production.deepblue-documents.lib.umich.edu/server/api/core/bitstreams/1a044fb6-0113-43e3-9e43-6e992fb390dd/content"
-    }
-   ]
-  },
-  {
-   "id": "sifrhippus",
-   "name": "Sifrhippus",
-   "kind": "The earliest known horse",
-   "when": "About 56 million years ago",
-   "where": "Wyoming",
-   "size": "As small as a house cat: about 4 to 7 kilograms (8.5 to 15 pounds)",
-   "known": [
-    "It is the earliest known member of the horse family.",
-    "It shrank by about 30 percent as the climate warmed, and grew again when it cooled.",
-    "The change took more than 100,000 years."
-   ],
-   "guessed": [
-    "Heat was the most likely reason that it shrank.",
-    "It probably ate leaves and other soft plants, as an early horse much like it did."
-   ],
-   "madeUp": [
-    "The small groups and the way they flee are invented.",
-    "Its coat is invented."
-   ],
-   "sources": [
-    {
-     "title": "The earliest horses and a warming climate (University of Florida, 2012)",
-     "url": "https://archive.news.ufl.edu/articles/2012/02/earliest-horses-show-past-global-warming-affected-body-size-of-mammals.html"
-    },
-    {
-     "title": "Hyracotherium, an early horse (Florida Museum)",
-     "url": "https://www.floridamuseum.ufl.edu/fossil-horses/gallery/hyracotherium/"
     }
    ]
   },

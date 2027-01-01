@@ -1,5 +1,15 @@
 # Active plan: Primal Legacy
 
+## Round 22 (version 0.22.0): the owl chapter (2026-12-31)
+Dan: "after this update lets keep adding". Tested by the test player from beginning to end (under 3 minutes), never played by hand.
+- You are Primoptynx, 55 million years ago. Three nights (`OwlRules.D.step`): fly to the glade, listen, feed the young 3 times; in the rain drive a Vulpavus from the nest tree; drive another owl away, lead a young one over three branches, show it a catch, watch its first one.
+- Code: `Flier.cs` (you), `OwlBody` (every owl), `OwlPrey`, `OwlRaider`, `OwlRival`, `OwlYoung`, `OwlAir`, `OwlLand`, `OwlRules/OwlHud/OwlCheck` in `Scripts/Game`; `Editor/OwlBuilder.cs` (`WorldBuilder.OwlMake` whole, `OwlAgain` only the living), `OwlRig.cs`. Leaves near the eye thin out: global `_PsClear` in `Leaf.shader`, back to 0 in `Chapters.Open`.
+- Noise: beating wings is heard 13 m away, gliding hardly, faster than 100 units a second the air rushes and is heard.
+- Test: `-chapter owl`, `-part photo|views|feet|fly|hunt|raid|rival|young|end|whole`. `end` must stay last; `whole` must run alone.
+- Frame rate was 60 on an idle graphics card; the last runs shared the card with another program (19 to 34), so measure again.
+- To watch when Dan plays: steering with the stick, whether listening is clear, whether the chapter is too short.
+- Next: Dan's notes first. Later list: Basilosaurus, mammoth, cave lion, Cambrian, end of the Permian, Jurassic glider, Megalodon seas, VR.
+
 ## Round 21 (version 0.21.0): animals out of the trees, who you are, and the animal guide (2026-12-31)
 Dan: "The mother is clipped through the tree", "some sort of indication on the pause screen telling me the animal", and a reference about the animals that keeps what is known apart from what is guessed.
 - `World/Bark.cs`: walking animals keep their whole body (head, chest, hips) out of trunks. `Game/ClipWatch.cs` (`-clip`) measures it in any chapter; `-nobark` shows the old behaviour. Stream: 28 walks, 2 through a tree before, 0 now.
@@ -8,7 +18,6 @@ Dan: "The mother is clipped through the tree", "some sort of indication on the p
 - Thirteen statements in the closing pages corrected after the research.
 - Found by the run through all chapters and fixed: horses, elephants, little horses (`Horse`, `Herd`) and the swamp hunters kept out of trees; `Scurrier` lifts you out if you ever sink into the ground (counted in `Dug`); the long hunt marks the animal, not the herd; `GUI.depth` must be set on every event, or the pause screen covers the guide.
 - Test: `-title -guide` (a picture of every page), `-pausepic` in any chapter.
-- Next: the owl chapter.
 
 ## Round 20 (version 0.20.0): the coal swamps, one of the first reptiles (2026-12-31)
 Dan: "those sound good" (T. rex first, then the coal swamps) and four pictures. Tested by the test player from beginning to end, never played by hand.
