@@ -248,5 +248,10 @@
   "image": "c_yi_qi",
   "tris": 45000,
   "tex": "4k"
+ },
+ "c_narrator": {
+  "image": "c_narrator",
+  "tris": 60000,
+  "tex": "4k"
  }
 }
