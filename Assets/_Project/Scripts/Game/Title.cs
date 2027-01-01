@@ -22,7 +22,7 @@ namespace Prehistoric
             C("Forest", "save.json", 3, 0, 2, "Forest mammal", "UNDER THE GIANTS", "Cimolodon", "66 million years ago", "You are small enough to fit in a hand. Fill the store, raise your young, last the winter."),
             C("Canopy", "canopy.json", 4, -1, 3, "Tree leaper", "THROUGH THE TREETOPS", "Teilhardina", "56 million years ago", "You are a primate no bigger than a mouse. Leap through the night to where it is still green."),
             C("Stream", "stream.json", 4, 1, 3, "Stream diver", "BACK TO THE WATER", "Indohyus", "48 million years ago", "The size of a cat, and the first step to a whale. When the eagle comes, go under water."),
-            C("Estuary", "estuary.json", 5, 1, 5, "Walking whale", "THE WALKING WHALE", "Ambulocetus", "48 million years ago", "Three metres long, only the eyes above the water.\nLie still, lunge, and hold on."),
+            C("Estuary", "estuary.json", 5, 1, 5, "Walking whale", "THE WALKING WHALE", "Ambulocetus", "48 million years ago", "Three to four metres long, only its eyes show.\nLie still, lunge, and hold on."),
             C("Sea", "sea.json", 6, 1, 6, "Whale", "NO WAY BACK TO THE LAND", "Dorudon", "37 million years ago", "A true whale in the open sea, with your family.\nDrive the fish, leap, and beware of the giant."),
             C("Valley", "valley.json", 6, -1, 10, "Upright ape", "ON TWO FEET", "Australopithecus", "3.2 million years ago", "An ape that walks upright, slow and small.\nStay with the group. Something is in the grass."),
             C("Cat", "cat.json", 7.35f, 1, 8, "Sabre-tooth cat", "THE CAT IN THE GRASS", "Dinofelis", "3.2 million years ago", "The same valley, seen by the cat.\nYour cubs are hungry, and the apes throw stones."),

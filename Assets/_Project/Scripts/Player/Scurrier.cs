@@ -41,6 +41,11 @@ namespace Prehistoric
             Up = Vector3.Slerp(Up, Vector3.up, 1 - Mathf.Exp(-dt * 6)); var mv = Locked ? Vector2.zero : Pad.Move; Vector3 f = Vector3.ProjectOnPlane(Fwd, Vector3.up).normalized, want = (f * mv.y + Vector3.Cross(Vector3.up, f) * mv.x) * (Pad.Run ? 9 : 7); vel = Vector3.MoveTowards(vel, want, 30 * dt); Speed = vel.magnitude; Vector3 p = transform.position; p.y = Mathf.MoveTowards(p.y, level - .18f + Mathf.Sin(Time.time * 2.2f) * .03f, dt * 3); float l = Speed * dt;
             if (l > 1e-4f && Physics.SphereCast(p + Vector3.up * .3f, .2f, vel / Speed, out var h, l + .35f, mask, QueryTriggerInteraction.Ignore)) { Swims = false; Wet?.Invoke(false); on = h.collider.transform; Catch(h.point, h.normal, Name(h)); return; } p += vel * dt; transform.position = p; if (Physics.Raycast(p + Vector3.up * 1.2f, Vector3.down, out h, 1.38f, mask, QueryTriggerInteraction.Ignore)) { Swims = false; Wet?.Invoke(false); on = h.collider.transform; Catch(h.point, h.normal, Name(h)); }
         }
-        void LateUpdate() { if (Grounded && !Rides && River.I && transform.position.y < River.I.level - .42f) Dive(River.I.level); }
+        public static int Dug; /* how often it had to be lifted out of the ground */
+        void LateUpdate()
+        {
+            if (!Rides && River.I) { var q = transform.position; float g = River.I.Bed(q.x, q.z); if (g > River.I.level && q.y < g - 1.3f) { Dug++; Debug.Log($"[Scurrier] under the ground at {q:0.0}, lifted to {g:0.0}"); if (Swims) Wet?.Invoke(false); Swims = Grounded = false; vel = Vector3.zero; Up = Vector3.up; transform.position = new Vector3(q.x, g + .5f, q.z); } }
+            if (Grounded && !Rides && River.I && transform.position.y < River.I.level - .42f) Dive(River.I.level);
+        }
     }
 }

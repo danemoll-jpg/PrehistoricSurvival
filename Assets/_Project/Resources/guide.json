@@ -55,10 +55,10 @@
     "Its fossils were found in 2004 on Ellesmere Island in Canada."
    ],
    "guessed": [
-    "It may have propped itself up in shallow water, and may have pulled itself onto land for a short time.",
+    "It could probably prop itself up on its fins in shallow water, and may have left the water for short times.",
     "It probably had simple lungs as well as gills.",
-    "Its sharp teeth suggest that it hunted other animals.",
-    "It was a relative of the first four-legged animals, not necessarily their direct ancestor."
+    "Its sharp teeth and flat, crocodile-like head suggest that it hunted other animals.",
+    "It was a close relative of the first four-legged animals. Whether it was their ancestor is not known."
    ],
    "madeUp": [
     "The long walks between drying pools are invented.",
@@ -71,8 +71,8 @@
      "url": "https://drexel.edu/coas/news-events/news/2014/January/Tiktaalik-Evolution-of-Walking/"
     },
     {
-     "title": "Tiktaalik (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Tiktaalik"
+     "title": "A fish with limb-like fins (University of Chicago, 2006)",
+     "url": "https://chronicle.uchicago.edu/060413/fossils.shtml"
     }
    ]
   },
@@ -112,19 +112,18 @@
    "id": "hylonomus",
    "name": "Hylonomus",
    "kind": "One of the oldest known reptiles, or a close relative of reptiles",
-   "when": "About 318 million years ago",
+   "when": "About 318 to 315 million years ago",
    "where": "Joggins, Nova Scotia, Canada",
-   "size": "About 20 to 25 centimetres (8 to 10 inches) with the tail",
+   "size": "About 20 centimetres (8 inches) with the tail",
    "known": [
     "It was found at Joggins in Canada in the 1800s, in the remains of a hollow tree stump.",
-    "It had small, sharp teeth.",
-    "It was about as big as a small lizard.",
+    "It had small, sharp teeth and a very slender body.",
     "Claw marks from Australia, about 355 million years old, show that animals like reptiles are even older."
    ],
    "guessed": [
-    "It probably ate insects, millipedes and other small creatures.",
-    "It may have lived in the stumps, or it may have fallen in and been trapped.",
-    "A study from 2025 places it just outside the group of true reptiles. The question is still open.",
+    "It probably ate insects and millipedes.",
+    "It may have fallen into the hollow stump and been trapped there.",
+    "A study from 2025 places it just before reptiles and the ancestors of mammals split apart. The question is still open.",
     "Nobody has found its eggs. Some researchers think the earliest relatives of reptiles may have had live young."
    ],
    "madeUp": [
@@ -134,12 +133,16 @@
    ],
    "sources": [
     {
-     "title": "Hylonomus (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Hylonomus"
+     "title": "The fossil of Nova Scotia (Nova Scotia Legislature)",
+     "url": "https://nslegislature.ca/about/photo-galleries/symbols/fossil"
     },
     {
-     "title": "Joggins Fossil Cliffs (The Canadian Encyclopedia)",
-     "url": "https://thecanadianencyclopedia.ca/en/article/joggins-fossil-cliffs"
+     "title": "Fossils around the Bay of Fundy (Bay of Fundy Ecosystem Partnership, 2010)",
+     "url": "https://www.bofep.org/wpbofep/wp-content/uploads/2013/05/FI-31-Fundy-fossils.pdf"
+    },
+    {
+     "title": "A new family tree of early reptiles (bioRxiv, 2025)",
+     "url": "https://www.biorxiv.org/content/10.1101/2024.11.25.625221v8"
     },
     {
      "title": "355-million-year-old footprints (Uppsala University)",
@@ -159,31 +162,35 @@
    "id": "dendrerpeton",
    "name": "Dendrerpeton",
    "kind": "An early four-legged animal related to amphibians",
-   "when": "About 309 to 316 million years ago",
-   "where": "Joggins, Nova Scotia; also Ireland",
-   "size": "One nearly complete skeleton is 35 centimetres (14 inches); it may have reached 1 metre",
+   "when": "About 315 million years ago",
+   "where": "Joggins, Nova Scotia, Canada",
+   "size": "Up to about 1 metre (3 feet)",
    "known": [
     "It is the four-legged animal found most often at Joggins.",
     "Most of its remains come from inside fossil tree trunks.",
-    "It had about 40 to 50 teeth along each side of the upper jaw."
+    "It had a rather large skull and a short body."
    ],
    "guessed": [
-    "Its ear bones suggest that it heard sounds in the air, a little like a frog.",
-    "It may have sheltered in the stumps, or it may have fallen in and died there.",
-    "It probably ate insects and other small animals."
+    "Scientists do not agree on its hearing. It may have had an eardrum like a frog, or it may only have felt shaking in the ground.",
+    "It may have fallen into the hollow stumps and died there.",
+    "It probably lived mostly on land."
    ],
    "madeUp": [
-    "Hunting Hylonomus, and following it up to its nest, are invented.",
-    "The animal in the game is 1 metre long. That is the largest size anyone has suggested."
+    "Hunting Hylonomus, and following it up to its nest, are invented. What it ate is not known for certain.",
+    "The animal in the game is 1 metre long. That is about the largest size given for it."
    ],
    "sources": [
     {
-     "title": "Dendrerpeton (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Dendrerpeton"
-    },
-    {
      "title": "Joggins (University of California Museum of Paleontology)",
      "url": "https://ucmp.berkeley.edu/carboniferous/joggins.html"
+    },
+    {
+     "title": "Early relatives of amphibians (Tetrapod Zoology, 2007)",
+     "url": "https://scienceblogs.com/tetrapodzoology/2007/07/09/temnospondyls-the-early-years-1"
+    },
+    {
+     "title": "Fossils around the Bay of Fundy (Bay of Fundy Ecosystem Partnership, 2010)",
+     "url": "https://www.bofep.org/wpbofep/wp-content/uploads/2013/05/FI-31-Fundy-fossils.pdf"
     }
    ]
   },
@@ -202,7 +209,7 @@
    "guessed": [
     "What it ate is not settled. It had no fangs or grasping legs, so it probably ate dead plants and was not a hunter.",
     "The young ones had eyes on stalks. Nobody knows if the adults had them too.",
-    "Large tracks at Joggins have been linked to it, but what made them is not certain."
+    "Wide, winding tracks at Joggins are thought to be its footprints."
    ],
    "madeUp": [
     "Riding on its back is invented.",
@@ -218,8 +225,8 @@
      "url": "https://thecanadianencyclopedia.ca/en/article/joggins-fossil-cliffs"
     },
     {
-     "title": "Joggins Formation (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Joggins_Formation"
+     "title": "Fossils around the Bay of Fundy (Bay of Fundy Ecosystem Partnership, 2010)",
+     "url": "https://www.bofep.org/wpbofep/wp-content/uploads/2013/05/FI-31-Fundy-fossils.pdf"
     }
    ]
   },
@@ -229,16 +236,17 @@
    "kind": "A giant flying insect related to dragonflies",
    "when": "The giant kind, Meganeura, lived about 300 million years ago",
    "where": "Meganeura was found in Commentry, France",
-   "size": "Wings about 65 to 75 centimetres (26 to 30 inches) across",
+   "size": "Wings about 70 centimetres (28 inches) across",
    "known": [
     "Meganeura had one of the widest wingspans of any known insect.",
-    "It was related to dragonflies but belonged to a separate group that died out.",
-    "It had large spines on its legs."
+    "The largest dragonfly alive today is less than 20 centimetres (8 inches) across the wings.",
+    "A smaller relative from the same place in France had huge eyes, strong toothed jaws and spines on its legs."
    ],
    "guessed": [
-    "The spines probably helped it catch other insects in the air.",
-    "It probably hunted over water and around open forest.",
-    "Some scientists think extra oxygen in the air let insects grow this big. Others disagree."
+    "The spines probably helped these insects grab prey in front of them while flying.",
+    "They probably hunted over rivers, lakes and open forest, because long wings are a problem among dense trees.",
+    "They probably could not turn as sharply as living dragonflies.",
+    "Extra oxygen in the air was long thought to explain their size. A study from 2026 casts doubt on that."
    ],
    "madeUp": [
     "The game borrows it from France, where it lived about 18 million years after the time of this chapter.",
@@ -246,12 +254,16 @@
    ],
    "sources": [
     {
-     "title": "Meganeura (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Meganeura"
+     "title": "How giant griffinflies hunted (Scientific Reports, 2018)",
+     "url": "https://www.nature.com/articles/s41598-018-30629-w"
     },
     {
-     "title": "Meganisoptera, the griffinflies (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Meganisoptera"
+     "title": "Giant dragonflies of the coal forests (The Conversation, 2018)",
+     "url": "https://theconversation.com/are-the-paleozoic-eras-giant-dragonflies-still-among-us-102384"
+    },
+    {
+     "title": "Oxygen and giant insects (EurekAlert, 2026)",
+     "url": "https://www.eurekalert.org/news-releases/1121268"
     }
    ]
   },
@@ -261,7 +273,7 @@
    "kind": "A burrowing relative of the ancestors of mammals",
    "when": "About 251 million years ago",
    "where": "South Africa and Antarctica",
-   "size": "An adult skull was about 8 centimetres (3 inches) long",
+   "size": "An adult skull was about 7 to 10 centimetres (3 to 4 inches) long",
    "known": [
     "It lived soon after the largest mass extinction known, about 252 million years ago.",
     "It dug burrows. Skeletons have been found inside them, many of them curled up.",
@@ -271,7 +283,7 @@
    "guessed": [
     "It may have slept in its burrow through dry seasons. The researchers think that is the best explanation.",
     "An adult was found with two young ones, so parents may have cared for their young.",
-    "Nobody knows if it had fur.",
+    "It may have had some kind of fur, but nobody is sure.",
     "It probably had no whiskers. Its skull lacks the single nerve opening seen in animals with whiskers."
    ],
    "madeUp": [
@@ -289,8 +301,8 @@
      "url": "https://peerj.com/articles/2875"
     },
     {
-     "title": "Thrinaxodon (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Thrinaxodon"
+     "title": "Thrinaxodon (University of Maryland)",
+     "url": "https://www.geol.umd.edu/~jmerck/EFMB/animals/thrinaxodon.html"
     },
     {
      "title": "The origin of whiskers and fur (Scientific Reports, 2016)",
@@ -308,26 +320,26 @@
    "kind": "An early relative of crocodiles and dinosaurs",
    "when": "About 251 million years ago",
    "where": "South Africa",
-   "size": "Up to about 3.5 metres (11 feet)",
+   "size": "The largest skull measured is 48 centimetres (19 inches) long",
    "known": [
     "Its upper snout hooked down over the lower jaw.",
     "Skulls of eleven animals, young and old, show how its head changed as it grew.",
-    "It belongs to the wider group that includes crocodiles, pterosaurs, dinosaurs and birds."
+    "It is an early branch of the wider group that includes crocodiles, dinosaurs and birds.",
+    "It lived just after the largest mass extinction known."
    ],
    "guessed": [
-    "It was long pictured as a crocodile-like hunter in water. Its bones and dry surroundings point more to life on land.",
-    "The hooked snout may have been for showing off to others of its kind.",
-    "It may have eaten fish or Lystrosaurus, a pig-like plant eater.",
-    "It probably had a good sense of smell."
+    "Where it lived is debated. A study of its skull suggests both water and land. Its bones and dry surroundings point more to land.",
+    "Nobody knows what the hooked snout was for. It may have been for showing off to others of its kind.",
+    "It may have eaten many kinds of prey, as crocodiles do. Lystrosaurus, a plant eater, lived beside it."
    ],
    "madeUp": [
-    "Digging its snout into burrows to reach a Thrinaxodon is invented.",
+    "Digging its snout into burrows to reach a Thrinaxodon is invented. Researchers have ruled out that the snout was for digging.",
     "Its voice and colours are invented."
    ],
    "sources": [
     {
-     "title": "Proterosuchus (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Proterosuchus"
+     "title": "How Proterosuchus lived (University of Birmingham, 2020)",
+     "url": "https://research.birmingham.ac.uk/files/71803006/Brown_et_al._in_press.pdf"
     },
     {
      "title": "How its skull changed as it grew (Journal of Anatomy, 2015)",
@@ -390,7 +402,7 @@
     "It lived beside T. rex and Triceratops."
    ],
    "guessed": [
-    "Its size is an estimate from the jaws and from relatives.",
+    "Its size is an estimate, because little more than the jaws is known.",
     "It probably had feathers, because close relatives did.",
     "Its relatives seem to have come from Asia."
    ],
@@ -404,8 +416,8 @@
      "url": "https://www.rom.on.ca/news-releases/scientists-reveal-new-raptor-dinosaur-north-america"
     },
     {
-     "title": "Acheroraptor (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Acheroraptor"
+     "title": "Acheroraptor described (Sci.News, 2013)",
+     "url": "https://www.sci.news/paleontology/science-acheroraptor-temertyorum-dinosaur-montana-01630.html"
     }
    ]
   },
@@ -707,10 +719,10 @@
    "kind": "An early relative of cats, dogs and bears",
    "when": "In the Eocene, roughly 50 million years ago",
    "where": "North America",
-   "size": "No firm size estimate found",
+   "size": "About 3.5 to 7.5 kilograms (8 to 17 pounds), worked out from its leg bones",
    "known": [
     "Its leg and foot bones show that it was a good climber.",
-    "It belonged to an early branch of the wider group that includes cats, dogs and bears.",
+    "It belonged to the miacids, an early family in the wider group that includes cats, dogs and bears.",
     "Its fossils are found in North America."
    ],
    "guessed": [
@@ -727,8 +739,8 @@
      "url": "https://palass.org/publications/palaeontology-journal/archive/40/2/article_pp279-305"
     },
     {
-     "title": "Vulpavus (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Vulpavus"
+     "title": "Early miacids of Wyoming (University of Michigan, 1983)",
+     "url": "https://backend.production.deepblue-documents.lib.umich.edu/server/api/core/bitstreams/1a044fb6-0113-43e3-9e43-6e992fb390dd/content"
     }
    ]
   },
@@ -746,7 +758,7 @@
    ],
    "guessed": [
     "Heat was the most likely reason that it shrank.",
-    "Its body seems to have been built for leaping through the undergrowth of the forest."
+    "It probably ate leaves and other soft plants, as an early horse much like it did."
    ],
    "madeUp": [
     "The small groups and the way they flee are invented.",
@@ -758,8 +770,8 @@
      "url": "https://archive.news.ufl.edu/articles/2012/02/earliest-horses-show-past-global-warming-affected-body-size-of-mammals.html"
     },
     {
-     "title": "Sifrhippus (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Sifrhippus"
+     "title": "Hyracotherium, an early horse (Florida Museum)",
+     "url": "https://www.floridamuseum.ufl.edu/fossil-horses/gallery/hyracotherium/"
     }
    ]
   },
@@ -767,9 +779,9 @@
    "id": "indohyus",
    "name": "Indohyus",
    "kind": "A small hoofed animal, closely related to whales",
-   "when": "About 48 million years ago",
+   "when": "About 47 million years ago",
    "where": "Kashmir, in the north of India and Pakistan",
-   "size": "About as big as a fox or a large cat",
+   "size": "About as big as a raccoon or a cat",
    "known": [
     "A thick bone in its ear is shaped like that of a whale. Almost no other animals have this.",
     "Its leg bones were thick and heavy, as in hippos and other animals that wade.",
@@ -777,13 +789,14 @@
    ],
    "guessed": [
     "It may have fled into water when in danger. A small African deer-like animal, the water chevrotain, does this.",
-    "It probably ate mostly plants, and perhaps small water animals too.",
-    "It was a close relative of the first whales, not necessarily their ancestor."
+    "What it ate is not settled. It may have been plants on land or in water, or small water animals.",
+    "It was a close relative of the first whales, not necessarily their ancestor.",
+    "It probably waded and was not a good swimmer."
    ],
    "madeUp": [
     "The mother's lessons are invented.",
     "The eagle is not a real species. Its body is borrowed from the toothed bird of an earlier chapter.",
-    "Meeting Ambulocetus is invented. The two may not have lived at exactly the same time."
+    "Meeting Ambulocetus is invented. The two lived at about the same time, but no fossils show that they met."
    ],
    "sources": [
     {
@@ -795,8 +808,12 @@
      "url": "https://www.sciencedaily.com/releases/2007/12/071220220241.htm"
     },
     {
-     "title": "Indohyus (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Indohyus"
+     "title": "Whales came from water-loving hoofed animals (Nature, 2007)",
+     "url": "https://doc.rero.ch/record/14637/files/PAL_E2786.pdf"
+    },
+    {
+     "title": "From land to water, the origin of whales (2009)",
+     "url": "https://link.springer.com/article/10.1007/s12052-009-0135-2"
     }
    ]
   },
@@ -804,19 +821,20 @@
    "id": "ambulocetus",
    "name": "Ambulocetus",
    "kind": "An early whale with four legs",
-   "when": "About 48 to 47 million years ago",
-   "where": "Pakistan, near a river mouth or coast",
-   "size": "About 3 metres (10 feet); weight estimates run from about 140 to 720 kilograms (310 to 1,590 pounds)",
+   "when": "About 49 to 47 million years ago",
+   "where": "Pakistan and northwest India, on a shallow coast",
+   "size": "About as big as a large male sea lion; the Smithsonian gives a length of 4.15 metres (14 feet)",
    "known": [
-    "It is an early member of the whale family, although it had four working legs.",
-    "The chemistry of its teeth shows that it lived where fresh and salt water mix.",
-    "It lived beside crocodiles, sharks, turtles and other early whales."
+    "It is an early member of the whale family, although it had four legs.",
+    "The chemistry of its teeth shows that it also used fresh water, perhaps near a river mouth.",
+    "Its leg bones were dense and heavy, as in animals that spend much time in water.",
+    "Its eyes sat high on its head and faced sideways, as in hippos."
    ],
    "guessed": [
     "It probably lay in wait for prey in shallow water, as a crocodile does.",
-    "Some researchers think its ribs were too weak to carry it on land. Others think it could walk a little.",
-    "It probably swam with its back feet and had no tail fin.",
-    "How well it heard under water is not clear."
+    "Some researchers think its ribs were too weak to carry it on land. Others think it could walk.",
+    "It probably swam by moving its back legs and tail up and down, like an otter.",
+    "It probably had no tail fin like that of a living whale. Only a few of its tail bones have been found."
    ],
    "madeUp": [
     "The mother's lessons and the fight with the old bull are invented.",
@@ -825,8 +843,12 @@
    ],
    "sources": [
     {
-     "title": "Ambulocetus (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Ambulocetus"
+     "title": "From land to water, the origin of whales (2009)",
+     "url": "https://link.springer.com/article/10.1007/s12052-009-0135-2"
+    },
+    {
+     "title": "The evolution of whales (Smithsonian)",
+     "url": "https://naturalhistory.si.edu/education/teaching-resources/life-science/evolution-whales-animation"
     },
     {
      "title": "Ribs and life on land (Nagoya University, 2016)",
@@ -962,18 +984,18 @@
    "id": "hyainailouros",
    "name": "Hyainailouros",
    "kind": "A giant meat eater from a group with no living members",
-   "when": "About 22 to 15 million years ago",
+   "when": "In the Miocene, from about 20 million years ago",
    "where": "Africa, Europe and Asia",
-   "size": "The smaller species, found on Rusinga Island, weighed about 200 to 270 kilograms (440 to 600 pounds)",
+   "size": "The smaller African species weighed about 250 kilograms (550 pounds); the largest was far heavier",
    "known": [
-    "It was the largest known hunter of its family on Rusinga Island, where Ekembo lived.",
+    "It was the largest animal of its family on Rusinga Island, where Ekembo lived.",
     "It belonged to the hyaenodonts. They were neither hyenas nor cats, and all of them died out.",
     "Its relatives lived in Europe and Asia as well."
    ],
    "guessed": [
-    "It probably hunted large plant eaters and could crack bones.",
-    "Its weight is uncertain. Estimates for the largest species lie very far apart.",
-    "It could probably make long bounds but was not a fast runner."
+    "It probably ate both meat and bone.",
+    "Its weight is uncertain. Estimates for the largest species run from about 270 to more than 1,700 kilograms.",
+    "It probably lived on the ground, not in trees."
    ],
    "madeUp": [
     "Hunting Ekembo is invented. Meat eaters left marks on the apes' bones, but we do not know which ones.",
@@ -981,12 +1003,12 @@
    ],
    "sources": [
     {
-     "title": "Hyainailouros (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Hyainailouros"
+     "title": "Simbakubwa and its giant relatives (Journal of Vertebrate Paleontology, 2019)",
+     "url": "https://par.nsf.gov/servlets/purl/10094649"
     },
     {
-     "title": "The animals of the Hiwegi rocks (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Hiwegi_Formation"
+     "title": "Meat eaters from Buluk, Kenya (Acta Palaeontologica Polonica, 2021)",
+     "url": "https://www.app.pan.pl/archive/published/app66/app007942020.html"
     }
    ]
   },
@@ -1037,33 +1059,42 @@
    "id": "dinofelis",
    "name": "Dinofelis",
    "kind": "A strong cat, related to the sabre-toothed cats",
-   "when": "About 7 to 1.4 million years ago",
+   "when": "In Africa from about 4 million to 1.4 million years ago, perhaps until 1 million",
    "where": "Africa, Europe, Asia and North America",
-   "size": "Different species: about 70 to 150 kilograms (155 to 330 pounds)",
+   "size": "Different species: about 70 to 140 kilograms (160 to 310 pounds)",
    "known": [
     "Its upper fangs were longer and flatter than those of living cats, but shorter than those of true sabre-toothed cats.",
-    "It lived on four continents.",
-    "The chemistry of teeth from South Africa shows that it ate mostly animals that ate grass."
+    "It lived in Africa and on all the northern continents.",
+    "The chemistry of one animal's teeth from South Africa shows that its prey ate mostly grass."
    ],
    "guessed": [
     "It probably hunted from hiding, in places with both trees and grass.",
-    "Whether it hunted human relatives is debated. If it did, it was probably rare.",
-    "Its weight is uncertain, because its build was unlike that of living cats."
+    "It was once suspected of hunting human relatives. Later evidence points more to leopards.",
+    "Its weight is uncertain, because its build was unlike that of living cats.",
+    "When it died out is not certain."
    ],
    "madeUp": [
     "How it raises its cubs is taken from living leopards and lions.",
     "Hunting Australopithecus is invented.",
-    "In the Homo erectus chapter it appears about 400,000 years after its last known fossils.",
+    "The Homo erectus chapter may be too late for it. Its last fossils are 1.4 million years old, or perhaps about 1 million.",
     "Its coat is invented."
    ],
    "sources": [
     {
-     "title": "Dinofelis (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Dinofelis"
+     "title": "A review of Dinofelis (Zoological Journal, 2001)",
+     "url": "https://www.sciencedirect.com/science/article/abs/pii/S0024408200902607"
     },
     {
      "title": "Fossil meat eaters of the Turkana Basin (2022)",
      "url": "https://par.nsf.gov/servlets/purl/10412767"
+    },
+    {
+     "title": "The hunters and the hunted revisited (Journal of Human Evolution, 2000)",
+     "url": "https://www.sciencedirect.com/science/article/abs/pii/S0047248400904366"
+    },
+    {
+     "title": "What beast preyed on our ancestors? (IOL news, South Africa)",
+     "url": "https://iol.co.za/news/south-africa/what-beast-preyed-on-our-ancestors-412962"
     }
    ]
   },
@@ -1104,15 +1135,15 @@
    "name": "Theropithecus",
    "kind": "A large monkey, related to the gelada of Ethiopia",
    "when": "About 4 million years ago until today; the gelada is the last one",
-   "where": "East Africa; later also North and South Africa, Spain and India",
-   "size": "Large for a monkey; one later male weighed about 72 kilograms (159 pounds)",
+   "where": "Much of Africa, and as far as India",
+   "size": "Large for a monkey. Living male geladas weigh about 18 kilograms (41 pounds), and some fossil ones were bigger",
    "known": [
     "The chemistry of its teeth shows that it ate more and more grass or sedge over time.",
     "The only living member of its group is the gelada of Ethiopia.",
     "At Olorgesailie in Kenya its bones lie among those of elephants, zebras and hippos."
    ],
    "guessed": [
-    "Early humans may have hunted it. Many butchered young ones were found at one site.",
+    "Early humans cut up the giant kind for meat. Whether they often hunted it is less certain.",
     "Which plant parts it ate is not certain. They may have been leaves, seeds or roots."
    ],
    "madeUp": [
@@ -1129,12 +1160,12 @@
      "url": "https://humanorigins.si.edu/node/15147"
     },
     {
-     "title": "Theropithecus oswaldi (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Theropithecus_oswaldi"
+     "title": "The gelada (University of Wisconsin)",
+     "url": "https://primate.wisc.edu/primate-info-net/pin-factsheets/pin-factsheet-gelada-baboon/"
     },
     {
-     "title": "Theropithecus (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Theropithecus"
+     "title": "Early ambush hunting in Kenya (Scientific Reports, 2015)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4570197"
     }
    ]
   },
@@ -1142,16 +1173,17 @@
    "id": "impala",
    "name": "Early impala (Aepyceros)",
    "kind": "An antelope, closely related to the impala of today",
-   "when": "The fossil species lived about 3 million years ago",
+   "when": "The species from Lucy's time lived about 3.8 to 3 million years ago",
    "where": "Ethiopia",
-   "size": "Clearly smaller than an impala of today",
+   "size": "No firm size found; a living impala weighs 45 to 60 kilograms (99 to 132 pounds)",
    "known": [
-    "A fossil impala, Aepyceros datoadeni, lived in Ethiopia at about the time of Lucy.",
-    "Its horns and teeth looked very much like those of the living impala.",
-    "Impalas still live in Africa."
+    "A fossil impala, Aepyceros datoadeni, was very common in Ethiopia at about the time of Lucy.",
+    "The oldest known impala fossils are about 7 million years old.",
+    "Impalas still live in Africa, in open woodland and grassland."
    ],
    "guessed": [
-    "It probably lived much like the impala of today, because it looked so similar."
+    "Impalas seem to have changed very little. Some skulls 3 to 4 million years old are hard to tell from those of today.",
+    "It probably lived much like the impala of today, because the fossils look so similar."
    ],
    "madeUp": [
     "The game does not name this antelope. We based it on the early impala.",
@@ -1160,12 +1192,16 @@
    ],
    "sources": [
     {
-     "title": "Aepyceros datoadeni (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Aepyceros_datoadeni"
+     "title": "Antelopes and their relatives from Hadar (Arizona State University, 2012)",
+     "url": "https://asu.elsevierpure.com/en/publications/pliocene-bovidae-mammalia-from-the-hadar-formation-of-hadar-and-l/"
     },
     {
-     "title": "Aepyceros, the impalas (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Aepyceros"
+     "title": "The genes and history of the impala (bioRxiv, 2024)",
+     "url": "https://www.biorxiv.org/content/10.1101/2024.04.19.590257v2.full"
+    },
+    {
+     "title": "The living impala (Animal Diversity Web, University of Michigan)",
+     "url": "https://animaldiversity.org/accounts/Aepyceros_melampus/"
     }
    ]
   },
@@ -1173,19 +1209,18 @@
    "id": "palaeoloxodon",
    "name": "Palaeoloxodon recki",
    "kind": "A giant elephant",
-   "when": "From the Pliocene, which ended 2.6 million years ago, until a few hundred thousand years ago",
-   "where": "East Africa and western Asia",
-   "size": "Large males were up to about 4.2 metres (14 feet) at the shoulder",
+   "when": "It was living 1.8 million years ago; its time range is longer, but experts divide the group in different ways",
+   "where": "East Africa",
+   "size": "One large male stood about 4.3 metres (14 feet) at the shoulder",
    "known": [
-    "It was larger than any living elephant. One large male may have weighed about 12 tonnes.",
-    "The chemistry of its teeth shows that it ate mainly grass.",
-    "Some tusks were about 4 metres (13 feet) long.",
-    "Early humans cut up some of these elephants and made tools from their bones.",
-    "Elephants of this kind were found at Olorgesailie in Kenya, beside an ancient lake."
+    "Elephants of this kind were found at Olorgesailie in Kenya, beside an ancient lake.",
+    "The chemistry of their teeth shows that the fossil elephants of the Turkana Basin ate mostly grass.",
+    "At Olduvai in Tanzania, stone tools lie among the bones of a young one that died 1.8 million years ago."
    ],
    "guessed": [
-    "The early animals in this group may belong to other species. Researchers do not agree on the name.",
-    "Whether people killed these elephants or found them dead is often unclear."
+    "One large male from Kenya may have weighed about 12 tonnes, and it was still growing.",
+    "Early humans probably cut up the young one from Olduvai. Whether they killed it or found it dead is not known.",
+    "Researchers do not agree on its name. Some call it Elephas recki."
    ],
    "madeUp": [
     "Its herds and its temper are taken from living elephants.",
@@ -1193,12 +1228,20 @@
    ],
    "sources": [
     {
-     "title": "Palaeoloxodon recki (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Palaeoloxodon_recki"
+     "title": "How big were the elephants of the past? (Acta Palaeontologica Polonica, 2016)",
+     "url": "https://app.pan.pl/archive/published/app61/app001362014.pdf"
     },
     {
      "title": "Olorgesailie (Smithsonian)",
      "url": "https://humanorigins.si.edu/node/15147"
+    },
+    {
+     "title": "What fossil animals of the Turkana Basin ate (University of Michigan, 2011)",
+     "url": "https://sites.lsa.umich.edu/levin-lab/wp-content/uploads/sites/430/2016/08/Cerlingal2011_TurkanaPaleoecology.pdf"
+    },
+    {
+     "title": "Early elephant butchery at Olduvai (eLife, 2026)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12999177"
     }
    ]
   },
@@ -1223,7 +1266,7 @@
    "madeUp": [
     "The sewn clothes are invented. Signs of sewing are far younger.",
     "Carrying the fire home from a wildfire is invented.",
-    "The Dinofelis at night is borrowed from an earlier time."
+    "The Dinofelis at night may be too late. It may have died out before this chapter."
    ],
    "sources": [
     {
@@ -1303,18 +1346,19 @@
    "id": "woolly-mammoth",
    "name": "Woolly mammoth",
    "kind": "An Ice Age relative of elephants",
-   "when": "Until about 4,000 years ago",
+   "when": "From about 700,000 to 4,000 years ago",
    "where": "Europe, northern Asia and North America",
-   "size": "Males about 2.7 to 3.5 metres (9 to 11.5 feet) at the shoulder and 4 to 8 tonnes",
+   "size": "About 3 to 3.5 metres (10 to 11.5 feet) at the shoulder and 4 to 6 tonnes",
    "known": [
-    "It had long outer hair over a shorter, thick undercoat.",
-    "It ate grasses and other low plants.",
+    "It had a thick coat of hair and a sloping back.",
+    "It first appeared in northeast Siberia, about 800,000 to 600,000 years ago.",
     "A flint point stuck in a mammoth rib from Poland shows that people hunted them about 25,000 years ago.",
     "A last small group lived on Wrangel Island until about 4,000 years ago."
    ],
    "guessed": [
-    "It probably lived in family groups led by females, like living elephants.",
-    "Scientists still argue whether hunting or a changing climate did more to wipe it out."
+    "It probably lived in herds led by an older female, like living elephants. Males were more often alone or with other males.",
+    "A changing climate probably did most to wipe it out, but hunting may have helped.",
+    "Its hair was probably a deep chocolate brown."
    ],
    "madeUp": [
     "The warning, the stamping and the charge are taken from living elephants.",
@@ -1322,12 +1366,16 @@
    ],
    "sources": [
     {
-     "title": "Woolly mammoth (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Woolly_mammoth"
+     "title": "Were all mammoths woolly? (Natural History Museum, London)",
+     "url": "https://www.nhm.ac.uk/discover/were-all-mammoths-woolly.html"
     },
     {
      "title": "A flint point in a mammoth rib (Science in Poland)",
      "url": "https://scienceinpoland.pl/en/news/news,32358,krakow-first-evidence-europe-man-was-hunting-mammoths-discovered.html"
+    },
+    {
+     "title": "Male mammoths and natural traps (EurekAlert, 2017)",
+     "url": "https://www.eurekalert.org/news-releases/641111"
     }
    ]
   },
@@ -1337,7 +1385,7 @@
    "kind": "A large Ice Age cat, closely related to living lions",
    "when": "Until about 14,000 years ago",
    "where": "Europe, northern Asia and Alaska",
-   "size": "About 1.1 to 1.3 metres (3.6 to 4.3 feet) at the shoulder",
+   "size": "Larger than a living lion",
    "known": [
     "It was a separate line of cats. It split from living lions about 1.5 million years ago or even earlier.",
     "Ice Age people painted it in Chauvet Cave.",
@@ -1345,9 +1393,9 @@
     "A skeleton from Germany, about 50,000 years old, has a spear wound. Neanderthals probably killed that lion."
    ],
    "guessed": [
-    "Males probably had no mane, or only a small one. Cave pictures show them without.",
-    "Reindeer were probably an important food.",
-    "Whether it lived alone or in groups is not known."
+    "Males probably had no mane. Cave pictures show them without.",
+    "It probably hunted mostly reindeer in Europe, and bison and horses farther north and east.",
+    "It may have lived in groups, as lions do, but this is not certain."
    ],
    "madeUp": [
     "Circling a camp at night to steal meat is invented.",
@@ -1359,12 +1407,16 @@
      "url": "https://www.cardiff.ac.uk/news/view/3050298-ancient-dna-reveals-unique-history-of-extinct-cave-lion"
     },
     {
-     "title": "Cave lion (Wikipedia)",
-     "url": "https://en.wikipedia.org/wiki/Panthera_spelaea"
+     "title": "The history of the cave lion in its DNA (Scientific Reports, 2020)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7387438"
     },
     {
      "title": "Neanderthals hunted cave lions (University of Tuebingen, 2023)",
      "url": "https://uni-tuebingen.de/en/university/news-and-publications/attempto-online/newsfullview-attempto-en/article/neanderthals-hunted-dangerous-cave-lions-and-used-their-pelts/"
+    },
+    {
+     "title": "The art of Chauvet Cave (French Ministry of Culture)",
+     "url": "https://archeologie.culture.gouv.fr/chauvet/en/aurignacian-cave-art"
     }
    ]
   },

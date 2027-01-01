@@ -213,6 +213,13 @@ S = {
  "lizard_hurt": ("a tiny high short squeak of a small lizard", .5, 0, -19, 2),
  "hatch": ("small leathery egg shells tearing and cracking open softly, tiny wet movements, close", 4, 0, -22, 1),
  "wind": ("soft wind through high tree tops, steady", 14, 1, -26, 1),
+ "owl_flap": ("one single soft wing beat of a very large owl, heard from the owl itself: a deep muffled breath of air, feathers, no rustle", .6, 0, -22, 3),
+ "owl_air": ("soft air streaming past the ears while gliding slowly through the night, gentle low wind, steady, no gusts", 10, 1, -28, 1),
+ "owlet_beg": ("one young owl begging for food from its nest: a single short rising hissing screech, hoarse, natural", .9, 0, -19, 3),
+ "owlet_eat": ("two owl chicks swallowing food greedily with soft chittering and little clicks of the beak", 1.8, 0, -20, 1),
+ "owl_catch": ("a big bird's feet hitting a small animal in dry leaves: one soft heavy thump, claws closing, a few leaves scatter", .7, 0, -16, 2),
+ "rustle": ("a mouse moving in dry fallen leaves, two or three quick tiny rustles, then still, close, very quiet night", .8, 0, -22, 4),
+ "leaf_tick": ("tiny feet of a mouse-sized animal on bark and a few leaves moving, high in a tree, very quiet night", .7, 0, -22, 3),
 }
 def main():
     key = os.environ.get("ELEVENLABS_API_KEY")

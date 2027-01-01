@@ -39,10 +39,10 @@ Lines marked *(the game)* describe what the game itself adds or leaves open, so 
 
 **Best guesses**
 
-- It may have propped itself up in shallow water, and may have pulled itself onto land for a short time. [2]
-- It probably had simple lungs as well as gills. [1], [2]
-- Its sharp teeth suggest that it hunted other animals. [2]
-- It was a relative of the first four-legged animals, not necessarily their direct ancestor. [2]
+- It could probably prop itself up on its fins in shallow water, and may have left the water for short times. [2]
+- It probably had simple lungs as well as gills. [1]
+- Its sharp teeth and flat, crocodile-like head suggest that it hunted other animals. [1], [2]
+- It was a close relative of the first four-legged animals. Whether it was their ancestor is not known. *(the game)*, [2]
 
 **Made up for the game**
 
@@ -51,7 +51,7 @@ Lines marked *(the game)* describe what the game itself adds or leaves open, so 
 - Hyneria did not live with it. That fish is known from other places and a later time. *(the game)*
 
 1. [Tiktaalik and the evolution of walking (Drexel University)](https://drexel.edu/coas/news-events/news/2014/January/Tiktaalik-Evolution-of-Walking/)
-2. [Tiktaalik (Wikipedia)](https://en.wikipedia.org/wiki/Tiktaalik)
+2. [A fish with limb-like fins (University of Chicago, 2006)](https://chronicle.uchicago.edu/060413/fossils.shtml)
 
 ## Hyneria
 
@@ -80,50 +80,51 @@ Lines marked *(the game)* describe what the game itself adds or leaves open, so 
 **What we know**
 
 - It was found at Joggins in Canada in the 1800s, in the remains of a hollow tree stump. [1], [2]
-- It had small, sharp teeth. [1]
-- It was about as big as a small lizard. [1], [2]
-- Claw marks from Australia, about 355 million years old, show that animals like reptiles are even older. [3]
+- It had small, sharp teeth and a very slender body. [1]
+- Claw marks from Australia, about 355 million years old, show that animals like reptiles are even older. [4]
 
 **Best guesses**
 
-- It probably ate insects, millipedes and other small creatures. [1]
-- It may have lived in the stumps, or it may have fallen in and been trapped. [1]
-- A study from 2025 places it just outside the group of true reptiles. The question is still open. [1]
-- Nobody has found its eggs. Some researchers think the earliest relatives of reptiles may have had live young. [4]
+- It probably ate insects and millipedes. [1]
+- It may have fallen into the hollow stump and been trapped there. [2]
+- A study from 2025 places it just before reptiles and the ancestors of mammals split apart. The question is still open. [3]
+- Nobody has found its eggs. Some researchers think the earliest relatives of reptiles may have had live young. [5]
 
 **Made up for the game**
 
-- Losing and regrowing its tail is invented. A later reptile could drop its tail, but shows no sign of regrowing it. *(the game)*, [5]
+- Losing and regrowing its tail is invented. A later reptile could drop its tail, but shows no sign of regrowing it. *(the game)*, [6]
 - The nest, and defending the eggs, are invented. *(the game)*
 - Riding on an Arthropleura is invented. *(the game)*
 
-1. [Hylonomus (Wikipedia)](https://en.wikipedia.org/wiki/Hylonomus)
-2. [Joggins Fossil Cliffs (The Canadian Encyclopedia)](https://thecanadianencyclopedia.ca/en/article/joggins-fossil-cliffs)
-3. [355-million-year-old footprints (Uppsala University)](https://www.uu.se/en/news/2025/2025-05-14-355-million-year-old-footprints-rewrite-the-history-of-backboned-land-animals)
-4. [The reptile or the egg? (University of Bristol)](https://bristol.ac.uk/news/2023/june/earliest-reptiles-may-have-borne-live-young.html)
-5. [An early reptile that dropped its tail (Scientific Reports, 2018)](https://www.nature.com/articles/s41598-018-21526-3)
+1. [The fossil of Nova Scotia (Nova Scotia Legislature)](https://nslegislature.ca/about/photo-galleries/symbols/fossil)
+2. [Fossils around the Bay of Fundy (Bay of Fundy Ecosystem Partnership, 2010)](https://www.bofep.org/wpbofep/wp-content/uploads/2013/05/FI-31-Fundy-fossils.pdf)
+3. [A new family tree of early reptiles (bioRxiv, 2025)](https://www.biorxiv.org/content/10.1101/2024.11.25.625221v8)
+4. [355-million-year-old footprints (Uppsala University)](https://www.uu.se/en/news/2025/2025-05-14-355-million-year-old-footprints-rewrite-the-history-of-backboned-land-animals)
+5. [The reptile or the egg? (University of Bristol)](https://bristol.ac.uk/news/2023/june/earliest-reptiles-may-have-borne-live-young.html)
+6. [An early reptile that dropped its tail (Scientific Reports, 2018)](https://www.nature.com/articles/s41598-018-21526-3)
 
 ## Dendrerpeton
 
 **What we know**
 
-- It is the four-legged animal found most often at Joggins. [2]
-- Most of its remains come from inside fossil tree trunks. [2]
-- It had about 40 to 50 teeth along each side of the upper jaw. [1]
+- It is the four-legged animal found most often at Joggins. [1]
+- Most of its remains come from inside fossil tree trunks. [1]
+- It had a rather large skull and a short body. [2]
 
 **Best guesses**
 
-- Its ear bones suggest that it heard sounds in the air, a little like a frog. [1]
-- It may have sheltered in the stumps, or it may have fallen in and died there. [1], [2]
-- It probably ate insects and other small animals. [1]
+- Scientists do not agree on its hearing. It may have had an eardrum like a frog, or it may only have felt shaking in the ground. [1], [2]
+- It may have fallen into the hollow stumps and died there. [1], [3]
+- It probably lived mostly on land. [2]
 
 **Made up for the game**
 
-- Hunting Hylonomus, and following it up to its nest, are invented. *(the game)*
-- The animal in the game is 1 metre long. That is the largest size anyone has suggested. *(the game)*
+- Hunting Hylonomus, and following it up to its nest, are invented. What it ate is not known for certain. *(the game)*
+- The animal in the game is 1 metre long. That is about the largest size given for it. *(the game)*, [2], [3]
 
-1. [Dendrerpeton (Wikipedia)](https://en.wikipedia.org/wiki/Dendrerpeton)
-2. [Joggins (University of California Museum of Paleontology)](https://ucmp.berkeley.edu/carboniferous/joggins.html)
+1. [Joggins (University of California Museum of Paleontology)](https://ucmp.berkeley.edu/carboniferous/joggins.html)
+2. [Early relatives of amphibians (Tetrapod Zoology, 2007)](https://scienceblogs.com/tetrapodzoology/2007/07/09/temnospondyls-the-early-years-1)
+3. [Fossils around the Bay of Fundy (Bay of Fundy Ecosystem Partnership, 2010)](https://www.bofep.org/wpbofep/wp-content/uploads/2013/05/FI-31-Fundy-fossils.pdf)
 
 ## Arthropleura
 
@@ -137,7 +138,7 @@ Lines marked *(the game)* describe what the game itself adds or leaves open, so 
 
 - What it ate is not settled. It had no fangs or grasping legs, so it probably ate dead plants and was not a hunter. [1]
 - The young ones had eyes on stalks. Nobody knows if the adults had them too. [1]
-- Large tracks at Joggins have been linked to it, but what made them is not certain. [2], [3]
+- Wide, winding tracks at Joggins are thought to be its footprints. [2], [3]
 
 **Made up for the game**
 
@@ -146,35 +147,37 @@ Lines marked *(the game)* describe what the game itself adds or leaves open, so 
 
 1. [The head of the largest millipede (Natural History Museum, London)](https://nhm.ac.uk/discover/news/2024/october/largest-ever-millipede-head-revealed.html)
 2. [Joggins Fossil Cliffs (The Canadian Encyclopedia)](https://thecanadianencyclopedia.ca/en/article/joggins-fossil-cliffs)
-3. [Joggins Formation (Wikipedia)](https://en.wikipedia.org/wiki/Joggins_Formation)
+3. [Fossils around the Bay of Fundy (Bay of Fundy Ecosystem Partnership, 2010)](https://www.bofep.org/wpbofep/wp-content/uploads/2013/05/FI-31-Fundy-fossils.pdf)
 
 ## Griffinfly
 
 **What we know**
 
-- Meganeura had one of the widest wingspans of any known insect. [1]
-- It was related to dragonflies but belonged to a separate group that died out. [1], [2]
-- It had large spines on its legs. [1]
+- Meganeura had one of the widest wingspans of any known insect. [2]
+- The largest dragonfly alive today is less than 20 centimetres (8 inches) across the wings. [2]
+- A smaller relative from the same place in France had huge eyes, strong toothed jaws and spines on its legs. [1]
 
 **Best guesses**
 
-- The spines probably helped it catch other insects in the air. [1]
-- It probably hunted over water and around open forest. [1]
-- Some scientists think extra oxygen in the air let insects grow this big. Others disagree. [1]
+- The spines probably helped these insects grab prey in front of them while flying. [1]
+- They probably hunted over rivers, lakes and open forest, because long wings are a problem among dense trees. [1]
+- They probably could not turn as sharply as living dragonflies. [1]
+- Extra oxygen in the air was long thought to explain their size. A study from 2026 casts doubt on that. [2], [3]
 
 **Made up for the game**
 
-- The game borrows it from France, where it lived about 18 million years after the time of this chapter. *(the game)*, [1]
+- The game borrows it from France, where it lived about 18 million years after the time of this chapter. *(the game)*, [2]
 - Its colours are invented. *(the game)*
 
-1. [Meganeura (Wikipedia)](https://en.wikipedia.org/wiki/Meganeura)
-2. [Meganisoptera, the griffinflies (Wikipedia)](https://en.wikipedia.org/wiki/Meganisoptera)
+1. [How giant griffinflies hunted (Scientific Reports, 2018)](https://www.nature.com/articles/s41598-018-30629-w)
+2. [Giant dragonflies of the coal forests (The Conversation, 2018)](https://theconversation.com/are-the-paleozoic-eras-giant-dragonflies-still-among-us-102384)
+3. [Oxygen and giant insects (EurekAlert, 2026)](https://www.eurekalert.org/news-releases/1121268)
 
 ## Thrinaxodon
 
 **What we know**
 
-- It lived soon after the largest mass extinction known, about 252 million years ago. [3], [5]
+- It lived soon after the largest mass extinction known, about 252 million years ago. [5]
 - It dug burrows. Skeletons have been found inside them, many of them curled up. [1], [2]
 - One burrow in South Africa held a Thrinaxodon together with an injured amphibian. [1]
 - Its fossils have been found in South Africa and in Antarctica. [3]
@@ -183,8 +186,8 @@ Lines marked *(the game)* describe what the game itself adds or leaves open, so 
 
 - It may have slept in its burrow through dry seasons. The researchers think that is the best explanation. [1]
 - An adult was found with two young ones, so parents may have cared for their young. [2]
-- Nobody knows if it had fur. [4]
-- It probably had no whiskers. Its skull lacks the single nerve opening seen in animals with whiskers. [3], [4]
+- It may have had some kind of fur, but nobody is sure. [3], [4]
+- It probably had no whiskers. Its skull lacks the single nerve opening seen in animals with whiskers. [4]
 
 **Made up for the game**
 
@@ -194,7 +197,7 @@ Lines marked *(the game)* describe what the game itself adds or leaves open, so 
 
 1. [A shared burrow (PLOS ONE, 2013)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3689844)
 2. [Groups and parental care (PeerJ, 2016)](https://peerj.com/articles/2875)
-3. [Thrinaxodon (Wikipedia)](https://en.wikipedia.org/wiki/Thrinaxodon)
+3. [Thrinaxodon (University of Maryland)](https://www.geol.umd.edu/~jmerck/EFMB/animals/thrinaxodon.html)
 4. [The origin of whiskers and fur (Scientific Reports, 2016)](https://link.springer.com/10.1038/srep25604)
 5. [The end-Permian extinction on land and in the sea](https://www.eurekalert.org/news-releases/848198)
 
@@ -204,21 +207,21 @@ Lines marked *(the game)* describe what the game itself adds or leaves open, so 
 
 - Its upper snout hooked down over the lower jaw. [1]
 - Skulls of eleven animals, young and old, show how its head changed as it grew. [2]
-- It belongs to the wider group that includes crocodiles, pterosaurs, dinosaurs and birds. [1]
+- It is an early branch of the wider group that includes crocodiles, dinosaurs and birds. [1]
+- It lived just after the largest mass extinction known. [1]
 
 **Best guesses**
 
-- It was long pictured as a crocodile-like hunter in water. Its bones and dry surroundings point more to life on land. [1]
-- The hooked snout may have been for showing off to others of its kind. [1]
-- It may have eaten fish or Lystrosaurus, a pig-like plant eater. [1]
-- It probably had a good sense of smell. [1]
+- Where it lived is debated. A study of its skull suggests both water and land. Its bones and dry surroundings point more to land. [1]
+- Nobody knows what the hooked snout was for. It may have been for showing off to others of its kind. [1]
+- It may have eaten many kinds of prey, as crocodiles do. Lystrosaurus, a plant eater, lived beside it. [1]
 
 **Made up for the game**
 
-- Digging its snout into burrows to reach a Thrinaxodon is invented. *(the game)*
+- Digging its snout into burrows to reach a Thrinaxodon is invented. Researchers have ruled out that the snout was for digging. *(the game)*, [1]
 - Its voice and colours are invented. *(the game)*
 
-1. [Proterosuchus (Wikipedia)](https://en.wikipedia.org/wiki/Proterosuchus)
+1. [How Proterosuchus lived (University of Birmingham, 2020)](https://research.birmingham.ac.uk/files/71803006/Brown_et_al._in_press.pdf)
 2. [How its skull changed as it grew (Journal of Anatomy, 2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4450940)
 
 ## Cimolodon
@@ -251,13 +254,13 @@ Lines marked *(the game)* describe what the game itself adds or leaves open, so 
 
 **What we know**
 
-- It was first described in 2013 from an upper and a lower jaw found in Montana. [1]
+- It was first described in 2013 from an upper and a lower jaw found in Montana. [1], [2]
 - It had a long snout and blade-like teeth with ridges. [1]
-- It lived beside T. rex and Triceratops. [1]
+- It lived beside T. rex and Triceratops. [1], [2]
 
 **Best guesses**
 
-- Its size is an estimate from the jaws and from relatives. [1], [2]
+- Its size is an estimate, because little more than the jaws is known. [1]
 - It probably had feathers, because close relatives did. [1]
 - Its relatives seem to have come from Asia. [1]
 
@@ -267,7 +270,7 @@ Lines marked *(the game)* describe what the game itself adds or leaves open, so 
 - The body in the game is modelled on relatives, because little more than the jaws is known. *(the game)*
 
 1. [A new raptor dinosaur (Royal Ontario Museum)](https://www.rom.on.ca/news-releases/scientists-reveal-new-raptor-dinosaur-north-america)
-2. [Acheroraptor (Wikipedia)](https://en.wikipedia.org/wiki/Acheroraptor)
+2. [Acheroraptor described (Sci.News, 2013)](https://www.sci.news/paleontology/science-acheroraptor-temertyorum-dinosaur-montana-01630.html)
 
 ## Didelphodon
 
@@ -462,7 +465,7 @@ Lines marked *(the game)* describe what the game itself adds or leaves open, so 
 **What we know**
 
 - Its leg and foot bones show that it was a good climber. [1]
-- It belonged to an early branch of the wider group that includes cats, dogs and bears. [1], [2]
+- It belonged to the miacids, an early family in the wider group that includes cats, dogs and bears. [1], [2]
 - Its fossils are found in North America. [2]
 
 **Best guesses**
@@ -476,7 +479,7 @@ Lines marked *(the game)* describe what the game itself adds or leaves open, so 
 - Its colours, its ringed tail and its voice are invented. *(the game)*
 
 1. [How Vulpavus moved (Palaeontology, 1997)](https://palass.org/publications/palaeontology-journal/archive/40/2/article_pp279-305)
-2. [Vulpavus (Wikipedia)](https://en.wikipedia.org/wiki/Vulpavus)
+2. [Early miacids of Wyoming (University of Michigan, 1983)](https://backend.production.deepblue-documents.lib.umich.edu/server/api/core/bitstreams/1a044fb6-0113-43e3-9e43-6e992fb390dd/content)
 
 ## Sifrhippus
 
@@ -489,7 +492,7 @@ Lines marked *(the game)* describe what the game itself adds or leaves open, so 
 **Best guesses**
 
 - Heat was the most likely reason that it shrank. [1]
-- Its body seems to have been built for leaping through the undergrowth of the forest. [2]
+- It probably ate leaves and other soft plants, as an early horse much like it did. [2]
 
 **Made up for the game**
 
@@ -497,56 +500,60 @@ Lines marked *(the game)* describe what the game itself adds or leaves open, so 
 - Its coat is invented. *(the game)*
 
 1. [The earliest horses and a warming climate (University of Florida, 2012)](https://archive.news.ufl.edu/articles/2012/02/earliest-horses-show-past-global-warming-affected-body-size-of-mammals.html)
-2. [Sifrhippus (Wikipedia)](https://en.wikipedia.org/wiki/Sifrhippus)
+2. [Hyracotherium, an early horse (Florida Museum)](https://www.floridamuseum.ufl.edu/fossil-horses/gallery/hyracotherium/)
 
 ## Indohyus
 
 **What we know**
 
-- A thick bone in its ear is shaped like that of a whale. Almost no other animals have this. [1], [2]
-- Its leg bones were thick and heavy, as in hippos and other animals that wade. [1], [2]
-- The chemistry of its teeth matches animals that spend much time in water. [1], [2]
+- A thick bone in its ear is shaped like that of a whale. Almost no other animals have this. [1], [2], [3]
+- Its leg bones were thick and heavy, as in hippos and other animals that wade. [1], [2], [3]
+- The chemistry of its teeth matches animals that spend much time in water. [1], [2], [3]
 
 **Best guesses**
 
 - It may have fled into water when in danger. A small African deer-like animal, the water chevrotain, does this. [2], [3]
-- It probably ate mostly plants, and perhaps small water animals too. [1], [3]
+- What it ate is not settled. It may have been plants on land or in water, or small water animals. [3], [4]
 - It was a close relative of the first whales, not necessarily their ancestor. [1], [3]
+- It probably waded and was not a good swimmer. [3]
 
 **Made up for the game**
 
 - The mother's lessons are invented. *(the game)*
 - The eagle is not a real species. Its body is borrowed from the toothed bird of an earlier chapter. *(the game)*
-- Meeting Ambulocetus is invented. The two may not have lived at exactly the same time. *(the game)*, [3]
+- Meeting Ambulocetus is invented. The two lived at about the same time, but no fossils show that they met. *(the game)*, [4]
 
 1. [Whales and their small hoofed relatives (National Geographic)](https://www.nationalgeographic.com/science/article/whales-evolved-from-small-aquatic-hoofed-ancestors)
 2. [The closest relative of whales (Science Daily, 2007)](https://www.sciencedaily.com/releases/2007/12/071220220241.htm)
-3. [Indohyus (Wikipedia)](https://en.wikipedia.org/wiki/Indohyus)
+3. [Whales came from water-loving hoofed animals (Nature, 2007)](https://doc.rero.ch/record/14637/files/PAL_E2786.pdf)
+4. [From land to water, the origin of whales (2009)](https://link.springer.com/article/10.1007/s12052-009-0135-2)
 
 ## Ambulocetus
 
 **What we know**
 
-- It is an early member of the whale family, although it had four working legs. [1]
-- The chemistry of its teeth shows that it lived where fresh and salt water mix. [1]
-- It lived beside crocodiles, sharks, turtles and other early whales. [1]
+- It is an early member of the whale family, although it had four legs. [1], [2]
+- The chemistry of its teeth shows that it also used fresh water, perhaps near a river mouth. [1]
+- Its leg bones were dense and heavy, as in animals that spend much time in water. [1]
+- Its eyes sat high on its head and faced sideways, as in hippos. [1]
 
 **Best guesses**
 
 - It probably lay in wait for prey in shallow water, as a crocodile does. [1]
-- Some researchers think its ribs were too weak to carry it on land. Others think it could walk a little. [1], [2]
-- It probably swam with its back feet and had no tail fin. [1]
-- How well it heard under water is not clear. [1]
+- Some researchers think its ribs were too weak to carry it on land. Others think it could walk. [2], [3]
+- It probably swam by moving its back legs and tail up and down, like an otter. [1]
+- It probably had no tail fin like that of a living whale. Only a few of its tail bones have been found. [1], [2]
 
 **Made up for the game**
 
 - The mother's lessons and the fight with the old bull are invented. *(the game)*
-- The birth under water is invented. A slightly later whale seems to have given birth on land, head first. *(the game)*, [3]
+- The birth under water is invented. A slightly later whale seems to have given birth on land, head first. *(the game)*, [4]
 - The crocodile in the game is a stand-in, drawn from the much older Proterosuchus. *(the game)*
 
-1. [Ambulocetus (Wikipedia)](https://en.wikipedia.org/wiki/Ambulocetus)
-2. [Ribs and life on land (Nagoya University, 2016)](https://en.nagoya-u.ac.jp/news/articles/research_news_029/)
-3. [An early whale with her unborn calf (PLOS ONE, 2009)](https://pmc.ncbi.nlm.nih.gov/articles/PMC2629576)
+1. [From land to water, the origin of whales (2009)](https://link.springer.com/article/10.1007/s12052-009-0135-2)
+2. [The evolution of whales (Smithsonian)](https://naturalhistory.si.edu/education/teaching-resources/life-science/evolution-whales-animation)
+3. [Ribs and life on land (Nagoya University, 2016)](https://en.nagoya-u.ac.jp/news/articles/research_news_029/)
+4. [An early whale with her unborn calf (PLOS ONE, 2009)](https://pmc.ncbi.nlm.nih.gov/articles/PMC2629576)
 
 ## Dorudon
 
@@ -629,23 +636,23 @@ The weight comes from [4].
 
 **What we know**
 
-- It was the largest known hunter of its family on Rusinga Island, where Ekembo lived. [2]
+- It was the largest animal of its family on Rusinga Island, where Ekembo lived. [2]
 - It belonged to the hyaenodonts. They were neither hyenas nor cats, and all of them died out. [1]
 - Its relatives lived in Europe and Asia as well. [1]
 
 **Best guesses**
 
-- It probably hunted large plant eaters and could crack bones. [1]
-- Its weight is uncertain. Estimates for the largest species lie very far apart. [1]
-- It could probably make long bounds but was not a fast runner. [1]
+- It probably ate both meat and bone. [1], [2]
+- Its weight is uncertain. Estimates for the largest species run from about 270 to more than 1,700 kilograms. [1]
+- It probably lived on the ground, not in trees. [2]
 
 **Made up for the game**
 
 - Hunting Ekembo is invented. Meat eaters left marks on the apes' bones, but we do not know which ones. *(the game)*
 - Its colours, its voice and its fear of a screaming group are invented. *(the game)*
 
-1. [Hyainailouros (Wikipedia)](https://en.wikipedia.org/wiki/Hyainailouros)
-2. [The animals of the Hiwegi rocks (Wikipedia)](https://en.wikipedia.org/wiki/Hiwegi_Formation)
+1. [Simbakubwa and its giant relatives (Journal of Vertebrate Paleontology, 2019)](https://par.nsf.gov/servlets/purl/10094649)
+2. [Meat eaters from Buluk, Kenya (Acta Palaeontologica Polonica, 2021)](https://www.app.pan.pl/archive/published/app66/app007942020.html)
 
 ## Australopithecus afarensis
 
@@ -678,25 +685,28 @@ The weight comes from [4].
 
 **What we know**
 
-- Its upper fangs were longer and flatter than those of living cats, but shorter than those of true sabre-toothed cats. [1], [2]
-- It lived on four continents. [1]
-- The chemistry of teeth from South Africa shows that it ate mostly animals that ate grass. [1]
+- Its upper fangs were longer and flatter than those of living cats, but shorter than those of true sabre-toothed cats. [2]
+- It lived in Africa and on all the northern continents. [1]
+- The chemistry of one animal's teeth from South Africa shows that its prey ate mostly grass. [3]
 
 **Best guesses**
 
-- It probably hunted from hiding, in places with both trees and grass. [1], [2]
-- Whether it hunted human relatives is debated. If it did, it was probably rare. [1]
+- It probably hunted from hiding, in places with both trees and grass. [2]
+- It was once suspected of hunting human relatives. Later evidence points more to leopards. [4]
 - Its weight is uncertain, because its build was unlike that of living cats. [2]
+- When it died out is not certain. [1]
 
 **Made up for the game**
 
 - How it raises its cubs is taken from living leopards and lions. *(the game)*
 - Hunting Australopithecus is invented. *(the game)*
-- In the Homo erectus chapter it appears about 400,000 years after its last known fossils. *(the game)*
+- The Homo erectus chapter may be too late for it. Its last fossils are 1.4 million years old, or perhaps about 1 million. *(the game)*, [1], [2]
 - Its coat is invented. *(the game)*
 
-1. [Dinofelis (Wikipedia)](https://en.wikipedia.org/wiki/Dinofelis)
+1. [A review of Dinofelis (Zoological Journal, 2001)](https://www.sciencedirect.com/science/article/abs/pii/S0024408200902607)
 2. [Fossil meat eaters of the Turkana Basin (2022)](https://par.nsf.gov/servlets/purl/10412767)
+3. [The hunters and the hunted revisited (Journal of Human Evolution, 2000)](https://www.sciencedirect.com/science/article/abs/pii/S0047248400904366)
+4. [What beast preyed on our ancestors? (IOL news, South Africa)](https://iol.co.za/news/south-africa/what-beast-preyed-on-our-ancestors-412962)
 
 ## Eurygnathohippus
 
@@ -725,67 +735,70 @@ The weight comes from [4].
 **What we know**
 
 - The chemistry of its teeth shows that it ate more and more grass or sedge over time. [1]
-- The only living member of its group is the gelada of Ethiopia. [4]
+- The only living member of its group is the gelada of Ethiopia. [3]
 - At Olorgesailie in Kenya its bones lie among those of elephants, zebras and hippos. [2]
 
 **Best guesses**
 
-- Early humans may have hunted it. Many butchered young ones were found at one site. [3]
+- Early humans cut up the giant kind for meat. Whether they often hunted it is less certain. [4]
 - Which plant parts it ate is not certain. They may have been leaves, seeds or roots. [1]
 
 **Made up for the game**
 
-- The bare pink patch on the chest is taken from the living gelada. *(the game)*
+- The bare pink patch on the chest is taken from the living gelada. *(the game)*, [3]
 - The warning calls and the group behaviour are taken from living monkeys. *(the game)*
 
 1. [What Theropithecus ate (PNAS, 2013)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3696767)
 2. [Olorgesailie (Smithsonian)](https://humanorigins.si.edu/node/15147)
-3. [Theropithecus oswaldi (Wikipedia)](https://en.wikipedia.org/wiki/Theropithecus_oswaldi)
-4. [Theropithecus (Wikipedia)](https://en.wikipedia.org/wiki/Theropithecus)
+3. [The gelada (University of Wisconsin)](https://primate.wisc.edu/primate-info-net/pin-factsheets/pin-factsheet-gelada-baboon/)
+4. [Early ambush hunting in Kenya (Scientific Reports, 2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4570197)
 
 ## Early impala (Aepyceros)
 
 **What we know**
 
-- A fossil impala, Aepyceros datoadeni, lived in Ethiopia at about the time of Lucy. [1]
-- Its horns and teeth looked very much like those of the living impala. [1]
-- Impalas still live in Africa. [2]
+- A fossil impala, Aepyceros datoadeni, was very common in Ethiopia at about the time of Lucy. [1]
+- The oldest known impala fossils are about 7 million years old. [2]
+- Impalas still live in Africa, in open woodland and grassland. [3]
 
 **Best guesses**
 
-- It probably lived much like the impala of today, because it looked so similar. [1]
+- Impalas seem to have changed very little. Some skulls 3 to 4 million years old are hard to tell from those of today. [2]
+- It probably lived much like the impala of today, because the fossils look so similar. [2]
 
 **Made up for the game**
 
 - The game does not name this antelope. We based it on the early impala. *(the game)*
-- Its herds and the way it flees are taken from living impalas. *(the game)*
+- Its herds and the way it flees are taken from living impalas. *(the game)*, [3]
 - Running one down in the Homo erectus chapter is a debated idea turned into a scene. *(the game)*
 
-1. [Aepyceros datoadeni (Wikipedia)](https://en.wikipedia.org/wiki/Aepyceros_datoadeni)
-2. [Aepyceros, the impalas (Wikipedia)](https://en.wikipedia.org/wiki/Aepyceros)
+1. [Antelopes and their relatives from Hadar (Arizona State University, 2012)](https://asu.elsevierpure.com/en/publications/pliocene-bovidae-mammalia-from-the-hadar-formation-of-hadar-and-l/)
+2. [The genes and history of the impala (bioRxiv, 2024)](https://www.biorxiv.org/content/10.1101/2024.04.19.590257v2.full)
+3. [The living impala (Animal Diversity Web, University of Michigan)](https://animaldiversity.org/accounts/Aepyceros_melampus/)
 
 ## Palaeoloxodon recki
 
 **What we know**
 
-- It was larger than any living elephant. One large male may have weighed about 12 tonnes. [1]
-- The chemistry of its teeth shows that it ate mainly grass. [1]
-- Some tusks were about 4 metres (13 feet) long. [1]
-- Early humans cut up some of these elephants and made tools from their bones. [1]
 - Elephants of this kind were found at Olorgesailie in Kenya, beside an ancient lake. [2]
+- The chemistry of their teeth shows that the fossil elephants of the Turkana Basin ate mostly grass. [3]
+- At Olduvai in Tanzania, stone tools lie among the bones of a young one that died 1.8 million years ago. [4]
 
 **Best guesses**
 
-- The early animals in this group may belong to other species. Researchers do not agree on the name. [1]
-- Whether people killed these elephants or found them dead is often unclear. [1]
+- One large male from Kenya may have weighed about 12 tonnes, and it was still growing. [1]
+- Early humans probably cut up the young one from Olduvai. Whether they killed it or found it dead is not known. [4]
+- Researchers do not agree on its name. Some call it Elephas recki. [1], [4]
 
 **Made up for the game**
 
 - Its herds and its temper are taken from living elephants. *(the game)*
 - Its calls are taken from living elephants. *(the game)*
 
-1. [Palaeoloxodon recki (Wikipedia)](https://en.wikipedia.org/wiki/Palaeoloxodon_recki)
+1. [How big were the elephants of the past? (Acta Palaeontologica Polonica, 2016)](https://app.pan.pl/archive/published/app61/app001362014.pdf)
 2. [Olorgesailie (Smithsonian)](https://humanorigins.si.edu/node/15147)
+3. [What fossil animals of the Turkana Basin ate (University of Michigan, 2011)](https://sites.lsa.umich.edu/levin-lab/wp-content/uploads/sites/430/2016/08/Cerlingal2011_TurkanaPaleoecology.pdf)
+4. [Early elephant butchery at Olduvai (eLife, 2026)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12999177)
 
 ## Homo erectus
 
@@ -806,7 +819,7 @@ The weight comes from [4].
 
 - The sewn clothes are invented. Signs of sewing are far younger. *(the game)*
 - Carrying the fire home from a wildfire is invented. *(the game)*
-- The Dinofelis at night is borrowed from an earlier time. *(the game)*
+- The Dinofelis at night may be too late. It may have died out before this chapter. *(the game)*
 
 1. [Homo erectus (Natural History Museum, London)](https://www.nhm.ac.uk/discover/homo-erectus-our-ancient-ancestor.html)
 2. [Olorgesailie (Smithsonian)](https://humanorigins.si.edu/node/15147)
@@ -847,38 +860,40 @@ The weight comes from [4].
 
 **What we know**
 
-- It had long outer hair over a shorter, thick undercoat. [1]
-- It ate grasses and other low plants. [1]
+- It had a thick coat of hair and a sloping back. [1]
+- It first appeared in northeast Siberia, about 800,000 to 600,000 years ago. [1]
 - A flint point stuck in a mammoth rib from Poland shows that people hunted them about 25,000 years ago. [2]
 - A last small group lived on Wrangel Island until about 4,000 years ago. [1]
 
 **Best guesses**
 
-- It probably lived in family groups led by females, like living elephants. [1]
-- Scientists still argue whether hunting or a changing climate did more to wipe it out. [1]
+- It probably lived in herds led by an older female, like living elephants. Males were more often alone or with other males. [3]
+- A changing climate probably did most to wipe it out, but hunting may have helped. [1]
+- Its hair was probably a deep chocolate brown. [1]
 
 **Made up for the game**
 
 - The warning, the stamping and the charge are taken from living elephants. *(the game)*
 - A hunt like this one, 36,000 years ago in France, is invented. *(the game)*
 
-1. [Woolly mammoth (Wikipedia)](https://en.wikipedia.org/wiki/Woolly_mammoth)
+1. [Were all mammoths woolly? (Natural History Museum, London)](https://www.nhm.ac.uk/discover/were-all-mammoths-woolly.html)
 2. [A flint point in a mammoth rib (Science in Poland)](https://scienceinpoland.pl/en/news/news,32358,krakow-first-evidence-europe-man-was-hunting-mammoths-discovered.html)
+3. [Male mammoths and natural traps (EurekAlert, 2017)](https://www.eurekalert.org/news-releases/641111)
 
 ## Cave lion
 
 **What we know**
 
 - It was a separate line of cats. It split from living lions about 1.5 million years ago or even earlier. [1]
-- Ice Age people painted it in Chauvet Cave. [2]
+- Ice Age people painted it in Chauvet Cave. [4]
 - Frozen cubs have been found in Siberia. One, called Sparta, is about 32,000 years old. [1]
 - A skeleton from Germany, about 50,000 years old, has a spear wound. Neanderthals probably killed that lion. [3]
 
 **Best guesses**
 
-- Males probably had no mane, or only a small one. Cave pictures show them without. [2]
-- Reindeer were probably an important food. [2]
-- Whether it lived alone or in groups is not known. [2]
+- Males probably had no mane. Cave pictures show them without. [2]
+- It probably hunted mostly reindeer in Europe, and bison and horses farther north and east. [2]
+- It may have lived in groups, as lions do, but this is not certain. [2]
 
 **Made up for the game**
 
@@ -886,8 +901,9 @@ The weight comes from [4].
 - Its fear of fire is a guess taken from living big cats. *(the game)*
 
 1. [The DNA of the cave lion (Cardiff University, 2026)](https://www.cardiff.ac.uk/news/view/3050298-ancient-dna-reveals-unique-history-of-extinct-cave-lion)
-2. [Cave lion (Wikipedia)](https://en.wikipedia.org/wiki/Panthera_spelaea)
+2. [The history of the cave lion in its DNA (Scientific Reports, 2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7387438)
 3. [Neanderthals hunted cave lions (University of Tuebingen, 2023)](https://uni-tuebingen.de/en/university/news-and-publications/attempto-online/newsfullview-attempto-en/article/neanderthals-hunted-dangerous-cave-lions-and-used-their-pelts/)
+4. [The art of Chauvet Cave (French Ministry of Culture)](https://archeologie.culture.gouv.fr/chauvet/en/aurignacian-cave-art)
 
 ## Ice Age wild horse
 

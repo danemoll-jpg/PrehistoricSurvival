@@ -28,21 +28,21 @@ namespace Prehistoric
         }
         void OnDestroy() { foreach (var t in new[] { vig, disc, soft, arrow }) Destroy(t); if (me == this) me = null; }
         void Go(int d) { int n = Mathf.Clamp(at + d, 0, All.Length - 1); if (n != at) { at = n; Sfx.Play("pickup", .3f); } }
-        int Start(int from, int d) { for (int i = from + d; i >= 0 && i < All.Length; i += d) if (Own.ContainsValue(All[i].id)) return i; return from; }
+        int Chapter(int from, int d) { for (int i = from + d; i >= 0 && i < All.Length; i += d) if (Own.ContainsValue(All[i].id)) return i; return from; }
         void Update()
         {
             int x = Pad.Pick, y = Pad.Level; var mv = Pad.Move; if (mv.magnitude < .4f) { stick = false; held = 0; } else if (mv.magnitude > .6f) { held += Time.unscaledDeltaTime; if (!stick || held > .4f) { if (stick) held -= .11f; stick = true; if (Mathf.Abs(mv.x) > Mathf.Abs(mv.y)) x = (int)Mathf.Sign(mv.x); else y = (int)Mathf.Sign(mv.y); } }
-            if (y != 0) Go(-y); else if (x != 0) Go(Start(at, x) - at);
+            if (y != 0) Go(-y); else if (x != 0) Go(Chapter(at, x) - at);
             if (!Pad.Scripted && Mouse.current != null && Cursor.visible) { float k = Screen.height / 1080f; var m = Mouse.current.position.ReadValue() / k; m.y = 1080 - m.y; float s = Mouse.current.scroll.ReadValue().y; if (s != 0) Go(s > 0 ? -1 : 1); if (Mouse.current.leftButton.wasPressedThisFrame && list.Contains(m)) { int r = Mathf.FloorToInt((m.y - list.y) / Row + top); if (r >= 0 && r < rows.Count && rows[r].i >= 0) Go(rows[r].i - at); } }
             if (Pad.Back || Pad.Eat || Pad.Pause) Close();
         }
         const float Row = 33; static readonly Color Know = new Color(.60f, .86f, .52f), Think = new Color(1, .80f, .42f), Made = new Color(.96f, .58f, .50f), Soft = new Color(.76f, .73f, .66f);
         void Line(Rect r, string s, int size, Color c, TextAnchor a = TextAnchor.UpperLeft) { int z = small.fontSize; small.fontSize = size; small.alignment = a; small.normal.textColor = c; GUI.Label(r, s, small); small.fontSize = z; small.alignment = TextAnchor.MiddleLeft; }
         float Wide(string s, int size) { int z = small.fontSize; small.fontSize = size; float w = small.CalcSize(new GUIContent(s)).x; small.fontSize = z; return w; }
-        float Tall(string s, int size, float wide) { int z = small.fontSize; small.fontSize = size; float h = small.CalcHeight(new GUIContent(s), wide); small.fontSize = z; return h; }
+        float Tall(string s, int size, float wide) { int z = small.fontSize; small.fontSize = size; float h = small.CalcHeight(new GUIContent(s), wide - 6); small.fontSize = z; return h; }
         void OnGUI()
         {
-            if (Event.current.type != EventType.Repaint) return; GUI.depth = -100; float W = Begin(), H = 1080; var e = All[at]; Box(new Rect(0, 0, W, H), new Color(.035f, .045f, .04f)); float L = Mathf.Min(330, W * .21f), mx = 44;
+            GUI.depth = -100; /* on every event, or the pause screen is drawn over it */ if (Event.current.type != EventType.Repaint) return; float W = Begin(), H = 1080; var e = All[at]; Box(new Rect(0, 0, W, H), new Color(.035f, .045f, .04f)); float L = Mathf.Min(330, W * .21f), mx = 44;
             // the list, the chosen one kept in the middle
             list = new Rect(mx, 96, L, 27 * Row); int row = rows.FindIndex(q => q.i == at), show = 27; top = Mathf.Clamp(row - show / 2, 0, Mathf.Max(0, rows.Count - show)); Line(new Rect(mx, 34, L + 60, 46), "Animal guide", 34, new Color(1, .88f, .55f));
             for (int j = 0; j < show && (int)top + j < rows.Count; j++) { var (s, i) = rows[(int)top + j]; var r = new Rect(mx, list.y + j * Row, L, Row); if (i == at) Box(new Rect(r.x - 10, r.y, r.width + 10, r.height), new Color(.34f, .26f, .11f)); int z = i < 0 ? 20 : 23; while (z > 17 && Wide(s, z) > L - 26) z--; Line(new Rect(r.x + (i < 0 ? 0 : 22), r.y, L, Row), s, z, i < 0 ? new Color(.62f, .74f, .58f) : i == at ? Color.white : Cream * .88f, TextAnchor.MiddleLeft); }

@@ -6,6 +6,7 @@ Dan: "The mother is clipped through the tree", "some sort of indication on the p
 - `Paint.Who`: every pause screen names the animal, its time and its chapter (texts from `Title.Pages`).
 - `Game/Guide.cs`: the animal guide, opened with X on the chapter page and Y on any pause screen. Texts in `Resources/guide.json`, pictures made by `Tools/make_guide.py <animals.json>`; the source of every single line is in `Docs/guide-sources.md`. Change a text only together with its source.
 - Thirteen statements in the closing pages corrected after the research.
+- Found by the run through all chapters and fixed: horses, elephants, little horses (`Horse`, `Herd`) and the swamp hunters kept out of trees; `Scurrier` lifts you out if you ever sink into the ground (counted in `Dug`); the long hunt marks the animal, not the herd; `GUI.depth` must be set on every event, or the pause screen covers the guide.
 - Test: `-title -guide` (a picture of every page), `-pausepic` in any chapter.
 - Next: the owl chapter.
 

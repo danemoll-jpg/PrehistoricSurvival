@@ -401,5 +401,22 @@
  "tail_drop": "2e71b614f83c",
  "lizard_hurt": "ca72749331fd",
  "lizard_hurt_2": "3fcec80b2c7a",
- "hatch": "5b05edb47ac1"
+ "hatch": "5b05edb47ac1",
+ "owl_flap_3": "279fe42e3eeb",
+ "owl_flap_2": "d38a761e4768",
+ "owl_flap": "64f98749f778",
+ "owlet_beg_2": "daf550551ec1",
+ "owlet_beg": "2d8780e85e94",
+ "owlet_eat": "d2d84967c3d0",
+ "owl_air": "8b47f52aff14",
+ "owlet_beg_3": "1aa7088fdd2c",
+ "owl_catch": "6cee17fbc1fb",
+ "owl_catch_2": "0b7ac42c887d",
+ "rustle": "57e70d977727",
+ "rustle_2": "824cd55b688e",
+ "rustle_3": "84b7d30dbab2",
+ "rustle_4": "94427048ee33",
+ "leaf_tick_2": "5588c758f233",
+ "leaf_tick": "1a8c5394eda6",
+ "leaf_tick_3": "30661ba9511d"
 }
