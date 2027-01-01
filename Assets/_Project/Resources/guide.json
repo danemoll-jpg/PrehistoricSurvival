@@ -41,6 +41,140 @@
    ]
   },
   {
+   "id": "haikouichthys",
+   "name": "Haikouichthys",
+   "kind": "One of the earliest known fish, with the beginnings of a backbone but no jaws",
+   "when": "About 518 million years ago",
+   "where": "Chengjiang, in the south of China",
+   "size": "About 2.5 centimetres (1 inch) long",
+   "known": [
+    "More than 500 fossils of it have been found.",
+    "It had the beginnings of a backbone, but no jaws.",
+    "It had at least six gills on each side.",
+    "A study in 2026 found four eyes in fossils of these early fish: two large ones at the sides and two small ones between them."
+   ],
+   "guessed": [
+    "The extra eyes may have helped it to notice hunters in time.",
+    "The small middle eyes may be related to an organ that still lies deep inside our own heads, the pineal gland.",
+    "It probably filtered tiny bits of food out of the water. No fossil shows what it ate.",
+    "Many were found close together. Whether they really swam in groups is not proven."
+   ],
+   "madeUp": [
+    "Its see-through, pinkish body is a guess. No colours are preserved.",
+    "Hiding between sponges and following a trilobite are our ideas."
+   ],
+   "sources": [
+    {
+     "title": "Haikouichthys (Wikipedia, with its sources)",
+     "url": "https://en.wikipedia.org/wiki/Haikouichthys"
+    },
+    {
+     "title": "Head and backbone of the Early Cambrian vertebrate Haikouichthys (Nature, 2003)",
+     "url": "https://www.nature.com/articles/nature01264"
+    },
+    {
+     "title": "Four eyes in the earliest vertebrates (Nature, 2026)",
+     "url": "https://doi.org/10.1038/s41586-025-09966-0"
+    }
+   ]
+  },
+  {
+   "id": "innovatiocaris",
+   "name": "Innovatiocaris",
+   "kind": "A swimming hunter with two spiny arms, a distant relative of insects and crabs",
+   "when": "About 518 million years ago",
+   "where": "Chengjiang, in the south of China",
+   "size": "One nearly complete young animal is about 15 centimetres (6 inches) long. Adults were larger",
+   "known": [
+    "It was described in 2022. Before that, its fossils had been placed with a famous relative, Anomalocaris.",
+    "It had eyes on stalks, two jointed arms with spines, and a fan at its tail with two long blades.",
+    "It had a row of flaps along each side of its body."
+   ],
+   "guessed": [
+    "It was probably an active hunter with good eyesight.",
+    "It probably swam by moving its flaps in waves."
+   ],
+   "madeUp": [
+    "Hunting Haikouichthys is our idea. Both lived in the same sea, but no fossil shows what it caught.",
+    "Losing sight of you between sponges, and spreading its arms before it strikes, are invented.",
+    "In the game it is about 18 centimetres long. Nobody knows the real size of an adult.",
+    "Its red and orange colours are a guess."
+   ],
+   "sources": [
+    {
+     "title": "The description of Innovatiocaris (Journal of the Geological Society, 2022)",
+     "url": "https://doi.org/10.1144/jgs2021-164"
+    },
+    {
+     "title": "Innovatiocaris (Wikipedia, with its sources)",
+     "url": "https://en.wikipedia.org/wiki/Innovatiocaris"
+    },
+    {
+     "title": "An early hunter with spiny arms from China (Live Science)",
+     "url": "https://www.livescience.com/innovation-crab-cambrian-arthropod-china"
+    }
+   ]
+  },
+  {
+   "id": "eoredlichia",
+   "name": "Eoredlichia",
+   "kind": "A trilobite, an armoured relative of insects, spiders and crabs",
+   "when": "About 518 million years ago",
+   "where": "China",
+   "size": "Up to about 12 centimetres (5 inches) long",
+   "known": [
+    "Its antennae and its legs are preserved in some fossils, which is rare for trilobites.",
+    "Its body had 15 rings. The ninth one carried a long spine that pointed backwards.",
+    "Some of its fossils show injuries that had healed."
+   ],
+   "guessed": [
+    "It probably ate small animals and dead ones on the sea floor.",
+    "The healed injuries may come from attacks by hunters."
+   ],
+   "madeUp": [
+    "The clouds of mud behind it, and the food in them, are our idea.",
+    "Its brown colour is a guess."
+   ],
+   "sources": [
+    {
+     "title": "Eoredlichia (Wikipedia, with its sources)",
+     "url": "https://en.wikipedia.org/wiki/Eoredlichia"
+    }
+   ]
+  },
+  {
+   "id": "hallucigenia",
+   "name": "Hallucigenia",
+   "kind": "A small, soft animal with legs and spines, a distant relative of today's velvet worms",
+   "when": "About 518 to 508 million years ago",
+   "where": "China and Canada",
+   "size": "Between 0.5 and 5.5 centimetres (0.2 to 2 inches) long, depending on the kind",
+   "known": [
+    "It had seven pairs of long spines on its back.",
+    "When it was described in 1977, it was drawn upside down. People took the spines for its legs.",
+    "In 2015 researchers found its eyes and a ring of teeth around its mouth, in fossils from Canada."
+   ],
+   "guessed": [
+    "The spines probably protected it from hunters.",
+    "It may have sucked in its food."
+   ],
+   "madeUp": [
+    "A hunter that pricks itself on the spines is our idea.",
+    "In the game it is about four centimetres long, near the upper end of what is known.",
+    "Its pinkish colour and its dark spines are a guess."
+   ],
+   "sources": [
+    {
+     "title": "Hallucigenia (Wikipedia, with its sources)",
+     "url": "https://en.wikipedia.org/wiki/Hallucigenia"
+    },
+    {
+     "title": "The ring of teeth of Hallucigenia (University of Cambridge, 2015)",
+     "url": "https://www.cam.ac.uk/research/news/newly-discovered-ring-of-teeth-helps-determine-what-common-ancestor-of-moulting-animals-looked-like"
+    }
+   ]
+  },
+  {
    "id": "tiktaalik",
    "name": "Tiktaalik",
    "kind": "A fish with some features of land animals",

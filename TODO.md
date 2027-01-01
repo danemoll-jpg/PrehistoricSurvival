@@ -1,5 +1,15 @@
 # Active plan: Primal Legacy
 
+## Round 28 (version 0.28.0): the Cambrian chapter (2027-01-01)
+Dan made four pictures: Haikouichthys, Innovatiocaris, Eoredlichia, Hallucigenia. Tested by the test player from beginning to end, never played by hand.
+- The sea at Chengjiang (China) 518 million years ago, between the cell and the walking fish; the cell chapter now leads into it. Five parts (`DawnRules.D.step`): eat with the others; hide from the hunter between sponges and cross from thicket to thicket; follow a trilobite in its cloud of mud; let the hunter strike into the spines of Hallucigenia three times; swim up and away from a mud slide. Ending: the fossil in the yellow stone. Losing restarts only that part.
+- 1 unit = 5 mm. Code: `Player/Fry.cs` (you), `World/DawnLand, Claw` (hunter), `Flaps, Stilts, Plough, Specks, Mates, DawnAir, Drift`, `Game/DawnRules, DawnHud, DawnCheck`, `Editor/DawnBuilder.cs` (`WorldBuilder.DawnMake` everything, `DawnAgain` without sponges and ground).
+- The Hallucigenia picture had eight pairs of spines, the real animal seven: one pair was removed before modelling (`SourceArt/Images/c_hallucigenia_seven.png`).
+- Sponges, bags, comb jellies and lamp shells are made by code, textures by `Tools/make_sponge.py`, the fossil picture by `Tools/make_fossil.py` (our own drawing, not a real find).
+- Test: `-chapter dawn`, `-part views|photo|feed|hide|mud|spines|slide|end|clumsy|whole`. `whole` must run alone. Under four minutes.
+- To watch when Dan plays: whether waiting beside the spines is clear, whether the hiding part is too easy.
+- Later list: Jurassic glider, Megalodon seas, VR.
+
 ## Round 27 (version 0.27.0): the gorgonopsian chapter (2027-01-01)
 Dan made four pictures: Inostrancevia africana, Daptocephalus, Pareiasaurus, Moschorhinus. Tested by the test player from beginning to end, never played by hand.
 - South Africa 252 million years ago, just before the burrower chapter. Five parts (`GorgonRules.D.step`): creep up to the herd, one bite, back away from the tusks and follow the blood; eat and keep two Moschorhinus away (snap, growl); cross the hot river bed from shade to shade, past a pool of rotten water; drink beside the Pareiasaurus while its head is down; find the other one of your kind in the dust storm, with trees falling. Ending: both lie under the bank, and a Thrinaxodon comes out of its burrow. Losing restarts only that part.

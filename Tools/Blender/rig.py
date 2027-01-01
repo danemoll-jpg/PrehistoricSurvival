@@ -218,6 +218,33 @@ A.update({
         ('legU','hips',(.12,.22,.07),(.22,.19,-.09)),('legL','legU',(.22,.19,-.09),(.25,.35,-.25)),('foot','legL',(.25,.35,-.25),(.36,.27,-.325))],
   right=[('armU','chest',(-.13,-.42,.07),(-.26,-.42,-.07)),('armL','armU',(-.26,-.42,-.07),(-.21,-.53,-.26)),('hand','armL',(-.21,-.53,-.26),(-.19,-.65,-.325)),
         ('legU','hips',(-.10,.24,.07),(-.19,.20,-.09)),('legL','legU',(-.19,.20,-.09),(-.19,.38,-.25)),('foot','legL',(-.19,.38,-.25),(-.28,.29,-.325))])})
+# China, 518 million years ago. 'warp' straightens a picture that was bent to one side; 'eyes' sets two more small eyes on the head; 'low' also writes a small mesh without bones, for a whole school
+def flaps():
+    ys=[.456,.372,.296,.204,.104,-.008,-.132,-.248,-.348,-.444]; tip=[.16,.23,.27,.30,.32,.33,.32,.31,.28,.22]; root=[.05,.055,.06,.07,.08,.09,.10,.11,.11,.11]; r=[]
+    for i,(y,t,w) in enumerate(zip(ys,tip,root)): z=.02-.17*(y+.5); par='chest' if y<-.27 else 'spine' if y<-.10 else 'hips' if y<.15 else 'tail1' if y<.25 else 'tail2' if y<.34 else 'tail3'; r.append((f'flap{i}',par,(w,y,z-.01),(t,y+.03,z-.03)))
+    return r
+def stilts():
+    Y=[(-.52,-.66),(-.37,-.38),(-.16,-.22),(.05,.06),(.30,.33),(.51,.56),(.76,.88)]; r=[]
+    for i,(a,b) in enumerate(Y): par='chest' if a<-.3 else 'spine' if a<-.0 else 'hips' if a<.2 else 'tail1' if a<.45 else 'tail2'; m=(a*.55+b*.45); r+=[(f'leg{i}U',par,(.07,a,-.10),(.17,m,-.38)),(f'leg{i}L',f'leg{i}U',(.17,m,-.38),(.25,b,-.67))]
+    return r
+A.update({
+ 'haikouichthys':dict(src='c_haikouichthys',length=6,eyes=(-.905,.0135,.0095),low=.16,
+  mid=[('hips',None,(.14,-.02),(-.05,-.025)),('spine','hips',(-.05,-.025),(-.25,-.03)),('chest','spine',(-.25,-.03),(-.45,-.03)),('neck','chest',(-.45,-.03),(-.66,-.02)),('head','neck',(-.66,-.02),(-.94,-.02)),
+       ('tail1','hips',(.16,-.02),(.32,-.02)),('tail2','tail1',(.32,-.02),(.48,-.015)),('tail3','tail2',(.48,-.015),(.64,-.01)),('tail4','tail3',(.64,-.01),(.79,-.01)),('tail5','tail4',(.79,-.01),(.94,-.01))]),
+ 'innovatiocaris':dict(src='c_innovatiocaris',length=36,warp=lambda c:c.x-(.34*max(0,c.y)**2),joints=True,
+  mid=[('hips',None,(.06,-.03),(-.10,0)),('spine','hips',(-.10,0),(-.26,.02)),('chest','spine',(-.26,.02),(-.44,.035)),('neck','chest',(-.44,.035),(-.56,.05)),('head','neck',(-.56,.05),(-.72,.06)),
+       ('tail1','hips',(.08,-.035),(.20,-.05)),('tail2','tail1',(.20,-.05),(.32,-.06)),('tail3','tail2',(.32,-.06),(.44,-.07)),('tail4','tail3',(.44,-.07),(.56,-.07)),('tail5','tail4',(.56,-.07),(.93,.12))],
+  pair=[('armU','head',(.07,-.66,.05),(.17,-.74,.0)),('armL','armU',(.17,-.74,.0),(.195,-.84,-.06)),('hand','armL',(.195,-.84,-.06),(.15,-.94,-.13))]+flaps()),
+ 'eoredlichia':dict(src='c_eoredlichia',length=26,joints=True,spike=((0,.40),(1.22,.17),.016), # the long spine on the ninth ring, which the picture leaves out
+ 
+  mid=[('hips',None,(.10,.0),(-.08,.02)),('spine','hips',(-.08,.02),(-.22,.03)),('chest','spine',(-.22,.03),(-.34,.04)),('head','chest',(-.34,.04),(-.49,.02)),('tail1','hips',(.12,-.01),(.38,-.03)),('tail2','tail1',(.38,-.03),(.66,-.06)),('tail3','tail2',(.66,-.06),(.93,-.10))],
+  left=[('ant1','head',(.06,-.49,.0),(.16,-.68,.0)),('ant2','ant1',(.16,-.68,.0),(.37,-.80,-.06))],
+  right=[('ant1','head',(-.07,-.49,.0),(-.12,-.68,.0)),('ant2','ant1',(-.12,-.68,.0),(-.21,-.93,-.06))]),
+ 'hallucigenia':dict(src='c_hallucigenia',length=8,joints=True,
+  mid=[('hips',None,(.15,.0),(-.05,.0)),('spine','hips',(-.05,.0),(-.28,-.02)),('chest','spine',(-.28,-.02),(-.52,-.03)),('neck','chest',(-.52,-.03),(-.74,-.03)),('head','neck',(-.74,-.03),(-.94,-.05)),
+       ('tail1','hips',(.17,-.02),(.42,-.03)),('tail2','tail1',(.42,-.03),(.68,-.04)),('tail3','tail2',(.68,-.04),(.94,-.03))],
+  pair=stilts()),
+})
 def mouth(ob,j):
     """Cuts the lower jaw free along the line of the lips, closes both halves with gum and sets teeth. Material slots: 0 skin, 1 gum, 2 teeth. Returns {vertex: weight of the jaw}."""
     import bmesh; hy,hz=j['hinge']; fy,fz=j['front']; b=bmesh.new(); b.from_mesh(ob.data); d=Vector((0,fy-hy,fz-hz)).normalized(); up=Vector((0,-d.z,d.y)); up=up if up.z>0 else -up; at=Vector((0,hy,hz)); above=lambda c:(c-at).dot(up)
@@ -319,12 +346,40 @@ for n in names:
     if 'blunt' in a: # a stump of a tail pressed flat
         for v in ob.data.vertices:
             if v.co.y>a['blunt']: v.co.y=a['blunt']+(v.co.y-a['blunt'])*.22
+    if 'warp' in a:
+        for v in ob.data.vertices: v.co.x=a['warp'](v.co)
+    if 'spike' in a:
+        import bmesh; (x0,y0),(y1,z1),r0=a['spike']; b=bmesh.new(); b.from_mesh(ob.data); uv=b.loops.layers.uv.active; from mathutils.bvhtree import BVHTree; hit,_,fi,_=BVHTree.FromBMesh(b).ray_cast(Vector((x0,y0,1)),Vector((0,0,-1))); b.faces.ensure_lookup_table(); u=b.faces[fi].loops[0][uv].uv.copy(); rows=[]
+        for k in range(9):
+            t=k/8; c=Vector((x0,y0+(y1-y0)*t,hit.z-.012+(z1-hit.z)*t**1.3)); w=r0*(1-t)**.8+.0015; rows.append([b.verts.new(c+Vector((math.cos(q)*w,0,math.sin(q)*w))) for q in [m*math.pi/4 for m in range(8)]])
+        for k in range(8):
+            for m in range(8):
+                fc=b.faces.new((rows[k][m],rows[k+1][m],rows[k+1][(m+1)%8],rows[k][(m+1)%8])); fc.smooth=True; fc.normal_update()
+                if fc.normal.dot(fc.calc_center_median()-(rows[k][0].co+rows[k][4].co)/2)<0: fc.normal_flip()
+                for l in fc.loops: l[uv].uv=u
+        b.to_mesh(ob.data); b.free()
+    if 'eyes' in a: # as black as the eye the picture has: the darkest spot of the skin on the head
+        import bmesh; y0,x0,r0=a['eyes']; im=[i for i in bpy.data.images if i.size[0]>0][0]; im=[i for i in bpy.data.images if 'base' in i.name.lower() or 'color' in i.name.lower()] or [im]; im=im[0]; px=list(im.pixels); w_,h_=im.size; ul=ob.data.uv_layers.active.data; best=(9,None)
+        for q in ob.data.polygons:
+            if q.center.y<-.84:
+                u=sum((ul[l].uv for l in q.loop_indices),Vector((0,0)))/len(q.loop_indices); k=(int(u.y%1*h_)%h_*w_+int(u.x%1*w_)%w_)*4; lu=sum(px[k:k+3])
+                if lu<best[0]: best=(lu,u.copy(),tuple(q.center))
+        print('EYE COLOUR',best,im.name); b=bmesh.new(); b.from_mesh(ob.data); uv=b.loops.layers.uv.active; from mathutils.bvhtree import BVHTree; T=BVHTree.FromBMesh(b)
+        for sg in (1,-1):
+            hit=T.ray_cast(Vector((sg*x0,y0,1)),Vector((0,0,-1)))[0]; g=bmesh.ops.create_icosphere(b,subdivisions=2,radius=r0,matrix=__import__('mathutils').Matrix.Translation(hit-Vector((0,0,r0*.25))))['verts']; fs={q for v in g for q in v.link_faces}
+            for q in fs:
+                q.smooth=True
+                for l in q.loops: l[uv].uv=best[1]
+        b.to_mesh(ob.data); b.free()
     ob.data.use_auto_smooth=False
     for p in ob.data.polygons: p.use_smooth=True
+    if 'low' in a:
+        lo=ob.copy(); lo.data=ob.data.copy(); bpy.context.collection.objects.link(lo); md=lo.modifiers.new('d','DECIMATE'); md.ratio=a['low']; bpy.ops.object.select_all(action='DESELECT'); lo.select_set(True); bpy.context.view_layer.objects.active=lo; bpy.ops.object.modifier_apply(modifier='d'); lk=a['length']/1.9; lo.scale=(lk,lk,lk); bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+        os.makedirs(f"{R}/Assets/_Project/Art/Food/{n}_low",exist_ok=True); bpy.ops.export_scene.fbx(filepath=f"{R}/Assets/_Project/Art/Food/{n}_low/{n}_low.fbx",use_selection=True,bake_anim=False,mesh_smooth_type='FACE',apply_scale_options='FBX_SCALE_ALL',path_mode='STRIP'); print('LOW',len(lo.data.polygons)); bpy.data.objects.remove(lo); ob.select_set(True); bpy.context.view_layer.objects.active=ob
     ad=bpy.data.armatures.new(n); ar=bpy.data.objects.new(n,ad); bpy.context.collection.objects.link(ar); bpy.context.view_layer.objects.active=ar; bpy.ops.object.mode_set(mode='EDIT'); eb=ad.edit_bones
     def bone(name,par,h,t): b=eb.new(name); b.head=h; b.tail=t; b.parent=eb.get(par) if par else None; return b
     for name,par,h,t in a['mid']: bone(name,par,(0,*h),(0,*t))
-    P={'hips','chest','spine'}
+    P={'hips','chest','spine'}|({'head','tail1','tail2','tail3'} if a.get('joints') else set())
     if 'openjaw' in a: bone('jaw','head',(0,*a['openjaw']['hinge']),(0,a['openjaw']['front'][0],a['openjaw']['front'][1]-.03))
     if 'jaw' in a: bone('jaw','head',(0,*a['jaw']['hinge']),(0,a['jaw']['front'][0],a['jaw']['front'][1]-.02))
     for name,par,h,t in a.get('pair',[]):

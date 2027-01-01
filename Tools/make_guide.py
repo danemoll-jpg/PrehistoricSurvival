@@ -3,7 +3,7 @@ usage: python Tools/make_guide.py <animals.json>"""
 import json, sys, os
 import numpy as np
 from PIL import Image
-PIC = {'hyneria':'hyneria','tree-snake':'snake_straight','toothed-bird':'bird','tyrannosaurus':'rex','triceratops':'trike','primoptynx':'owl','cimolodon':'mammal','acheroraptor':'raptor','eurygnathohippus':'horse','wild-horse':'horse','impala':'antelope','palaeoloxodon':'elephant','homo-erectus':'homo_erectus','homo-sapiens':'ice_age_human','woolly-mammoth':'mammoth','cave-lion':'cave_lion','dorudon':'dorudon_fin','ekembo':'ekembo_clean','theropithecus':'theropithecus_clean'}
+PIC = {'hyneria':'hyneria','hallucigenia':'hallucigenia_seven','tree-snake':'snake_straight','toothed-bird':'bird','tyrannosaurus':'rex','triceratops':'trike','primoptynx':'owl','cimolodon':'mammal','acheroraptor':'raptor','eurygnathohippus':'horse','wild-horse':'horse','impala':'antelope','palaeoloxodon':'elephant','homo-erectus':'homo_erectus','homo-sapiens':'ice_age_human','woolly-mammoth':'mammoth','cave-lion':'cave_lion','dorudon':'dorudon_fin','ekembo':'ekembo_clean','theropithecus':'theropithecus_clean'}
 W, H = 630, 450
 a = json.load(open(sys.argv[1], encoding='utf-8')); out = 'Assets/_Project/Resources/'; ids = set()
 for e in a:

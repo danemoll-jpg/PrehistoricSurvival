@@ -28,7 +28,7 @@ namespace Prehistoric
             hc.a = al; Box(new Rect(p.x - r, p.y - r, r * 2, r * 2), new Color(0, 0, 0, .62f * al), disc); Box(new Rect(p.x - r * .68f, p.y - r * .68f, r * 1.36f, r * 1.36f), hc, icon); if (!vis) Point(p, an, r + 3, 30, hc); small.alignment = TextAnchor.MiddleCenter; bool below = !vis && an > 25 && an < 155; Text(new Rect(p.x - 60, below ? p.y - r - 28 : p.y + r - 1, 120, 28), Metres(dh), small, hc); small.alignment = TextAnchor.MiddleLeft;
         }
         /// <summary>How many units are one metre: 10, except where big animals live in a smaller measure.</summary>
-        protected static float PerMetre = 10; protected static string Metres(float units) => units < 100 && PerMetre == 10 ? $"{units / 10:0.0} m" : $"{units / PerMetre:0} m";
+        protected static float PerMetre = 10; protected static string Metres(float units) => PerMetre > 100 ? $"{units / PerMetre * 100:0} cm" : units < 100 && PerMetre == 10 ? $"{units / 10:0.0} m" : $"{units / PerMetre:0} m";
         (string animal, string name, string when, string head) who;
         /// <summary>The top of the pause screen: which animal you are, when it lived, the name of the chapter; in the corner the version of the game.</summary>
         protected void Who(float W, float H, float y)

@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &31087536
+--- !u!1 &62600838
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,8 +127,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 31087538}
-  - component: {fileID: 31087537}
+  - component: {fileID: 62600840}
+  - component: {fileID: 62600839}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -136,13 +136,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &31087537
+--- !u!114 &62600839
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 31087536}
+  m_GameObject: {fileID: 62600838}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 873b5a9fd4247c24ea8b8e330eee3db1, type: 3}
@@ -164,13 +164,14 @@ MonoBehaviour:
   mammoth: {fileID: 2800000, guid: 5aafdc9cbb3629448b889887023cd2a3, type: 3}
   lion: {fileID: 2800000, guid: aad1de1648ef34240855980723cb7180, type: 3}
   gorgon: {fileID: 2800000, guid: d70d8ae0a952405c9fb28c377a23dd6a, type: 3}
---- !u!4 &31087538
+  dawn: {fileID: 2800000, guid: 3b00214e06a772a49a8936179b5b5237, type: 3}
+--- !u!4 &62600840
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 31087536}
+  m_GameObject: {fileID: 62600838}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -179,7 +180,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1006378990
+--- !u!1 &1594230561
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -187,10 +188,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1006378994}
-  - component: {fileID: 1006378993}
-  - component: {fileID: 1006378992}
-  - component: {fileID: 1006378991}
+  - component: {fileID: 1594230565}
+  - component: {fileID: 1594230564}
+  - component: {fileID: 1594230563}
+  - component: {fileID: 1594230562}
   m_Layer: 0
   m_Name: Eyes
   m_TagString: Untagged
@@ -198,13 +199,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1006378991
+--- !u!114 &1594230562
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1006378990}
+  m_GameObject: {fileID: 1594230561}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
@@ -242,21 +243,21 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!81 &1006378992
+--- !u!81 &1594230563
 AudioListener:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1006378990}
+  m_GameObject: {fileID: 1594230561}
   m_Enabled: 1
---- !u!20 &1006378993
+--- !u!20 &1594230564
 Camera:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1006378990}
+  m_GameObject: {fileID: 1594230561}
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
@@ -301,13 +302,13 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!4 &1006378994
+--- !u!4 &1594230565
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1006378990}
+  m_GameObject: {fileID: 1594230561}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -320,5 +321,5 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1006378994}
-  - {fileID: 31087538}
+  - {fileID: 1594230565}
+  - {fileID: 62600840}

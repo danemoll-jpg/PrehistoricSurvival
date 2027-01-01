@@ -5,6 +5,11 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(ROOT, "Assets", "_Project", "Resources", "Sfx"); MAN = os.path.join(ROOT, "Tools", "audio_manifest.json")
 # name: (what it sounds like, seconds, loop, loudness LUFS, variations)
 S = {
+ "claw_spread": ("a giant shrimp like creature under water spreading two jointed arms with a dry chitin creak, tense, close, muffled, no music", .9, 0, -14, 2),
+ "spine_prick": ("under water, a large shelled animal hits sharp spines: a crunchy stab, a startled muffled rush of water and a clatter of shell as it flees, no music", 1.1, 0, -12, 2),
+ "trilobite_dig": ("under water, many small hard legs scratching and raking through soft mud, steady, close, gentle grit, no music", 10, 1, -22, 1),
+ "mud_slide": ("under water, a huge avalanche of mud rolling down the sea floor, deep heavy continuous roar and rumble, no music", 12, 1, -14, 1),
+ "speck": ("a tiny soft pop of a very small fish swallowing a crumb under water, one short light blip", .5, 0, -24, 4),
  "gorgon_growl": ("a large reptile like predator growling, deep dry rattling rumble from the throat ending in a hiss, close, menacing, not a lion, no music", 2.0, 0, -14, 2),
  "gorgon_call": ("a large prehistoric predator calling another across an open plain: two long deep hollow hooting groans, natural, outdoors, no music", 2.6, 0, -13, 2),
  "gorgon_hurt": ("a large prehistoric reptile like predator in pain, one short hoarse hissing bark", .9, 0, -13, 2),

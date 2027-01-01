@@ -27,6 +27,97 @@ Lines marked *(the game)* describe what the game itself adds or leaves open, so 
 3. [A dated tree of early life (2018)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6152910)
 4. [When did animals begin? (University of Oxford, 2026)](https://www.ox.ac.uk/news/2026-09-23-new-study-suggests-animals-may-have-evolved-vastly-earlier-than-fossil-evidence)
 
+## Haikouichthys
+
+**What we know**
+
+- More than 500 fossils of it have been found. [1]
+- It had the beginnings of a backbone, but no jaws. [2]
+- It had at least six gills on each side. [1]
+- A study in 2026 found four eyes in fossils of these early fish: two large ones at the sides and two small ones between them. [3]
+
+**Best guesses**
+
+- The extra eyes may have helped it to notice hunters in time. [3]
+- The small middle eyes may be related to an organ that still lies deep inside our own heads, the pineal gland. [3]
+- It probably filtered tiny bits of food out of the water. No fossil shows what it ate. [1]
+- Many were found close together. Whether they really swam in groups is not proven. [1]
+
+**Made up for the game**
+
+- Its see-through, pinkish body is a guess. No colours are preserved. *(the game)*
+- Hiding between sponges and following a trilobite are our ideas. *(the game)*
+
+1. [Haikouichthys (Wikipedia, with its sources)](https://en.wikipedia.org/wiki/Haikouichthys)
+2. [Head and backbone of the Early Cambrian vertebrate Haikouichthys (Nature, 2003)](https://www.nature.com/articles/nature01264)
+3. [Four eyes in the earliest vertebrates (Nature, 2026)](https://doi.org/10.1038/s41586-025-09966-0)
+
+## Innovatiocaris
+
+**What we know**
+
+- It was described in 2022. Before that, its fossils had been placed with a famous relative, Anomalocaris. [1]
+- It had eyes on stalks, two jointed arms with spines, and a fan at its tail with two long blades. [2]
+- It had a row of flaps along each side of its body. [2]
+
+**Best guesses**
+
+- It was probably an active hunter with good eyesight. [3]
+- It probably swam by moving its flaps in waves. *(our reading, no source states it)*
+
+**Made up for the game**
+
+- Hunting Haikouichthys is our idea. Both lived in the same sea, but no fossil shows what it caught. *(the game)*
+- Losing sight of you between sponges, and spreading its arms before it strikes, are invented. *(the game)*
+- In the game it is about 18 centimetres long. Nobody knows the real size of an adult. *(the game)*
+- Its red and orange colours are a guess. *(the game)*
+
+1. [The description of Innovatiocaris (Journal of the Geological Society, 2022)](https://doi.org/10.1144/jgs2021-164)
+2. [Innovatiocaris (Wikipedia, with its sources)](https://en.wikipedia.org/wiki/Innovatiocaris)
+3. [An early hunter with spiny arms from China (Live Science)](https://www.livescience.com/innovation-crab-cambrian-arthropod-china)
+
+## Eoredlichia
+
+**What we know**
+
+- Its antennae and its legs are preserved in some fossils, which is rare for trilobites. [1]
+- Its body had 15 rings. The ninth one carried a long spine that pointed backwards. [1]
+- Some of its fossils show injuries that had healed. [1]
+
+**Best guesses**
+
+- It probably ate small animals and dead ones on the sea floor. [1]
+- The healed injuries may come from attacks by hunters. [1]
+
+**Made up for the game**
+
+- The clouds of mud behind it, and the food in them, are our idea. *(the game)*
+- Its brown colour is a guess. *(the game)*
+
+1. [Eoredlichia (Wikipedia, with its sources)](https://en.wikipedia.org/wiki/Eoredlichia)
+
+## Hallucigenia
+
+**What we know**
+
+- It had seven pairs of long spines on its back. [1]
+- When it was described in 1977, it was drawn upside down. People took the spines for its legs. [1]
+- In 2015 researchers found its eyes and a ring of teeth around its mouth, in fossils from Canada. [2]
+
+**Best guesses**
+
+- The spines probably protected it from hunters. [1]
+- It may have sucked in its food. [2]
+
+**Made up for the game**
+
+- A hunter that pricks itself on the spines is our idea. *(the game)*
+- In the game it is about four centimetres long, near the upper end of what is known. *(the game)*
+- Its pinkish colour and its dark spines are a guess. *(the game)*
+
+1. [Hallucigenia (Wikipedia, with its sources)](https://en.wikipedia.org/wiki/Hallucigenia)
+2. [The ring of teeth of Hallucigenia (University of Cambridge, 2015)](https://www.cam.ac.uk/research/news/newly-discovered-ring-of-teeth-helps-determine-what-common-ancestor-of-moulting-animals-looked-like)
+
 ## Tiktaalik
 
 **What we know**
