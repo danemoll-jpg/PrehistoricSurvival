@@ -74,4 +74,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Rex.unity
     guid: 44d370613ae44e94bb3092599e4b49a2
-  m_configObjects: {}
+  m_configObjects:
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: f04603a14f7e44e4290d4fdb0171c49d, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: b970b373b41a18249b103d21ea03bde9, type: 2}

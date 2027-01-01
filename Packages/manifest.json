@@ -16,6 +16,9 @@
     "com.unity.modules.unitywebrequestaudio": "1.0.0",
     "com.unity.render-pipelines.universal": "17.6.0",
     "com.unity.ugui": "2.6.0",
+    "com.unity.xr.management": "4.7.0",
+    "com.unity.xr.openxr": "1.18.0",
+    "com.unity.modules.xr": "1.0.0",
     "com.unity.modules.screencapture": "1.0.0"
   }
 }
