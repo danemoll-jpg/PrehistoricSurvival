@@ -19,15 +19,16 @@ namespace Prehistoric
         public void Push(Vector3 d, Vector3 inward, float warn, float time) { Show(true); door = d; doorIn = inward; breath = time; patience = warn; low = 0; yaw = Mathf.Atan2(inward.x, inward.z) * Mathf.Rad2Deg; transform.SetPositionAndRotation(SwampLand.On(d - inward * 13), Quaternion.Euler(0, yaw, 0)); Reach = 0; Go(S.Door); Sfx.At("newt_hiss", d, .8f, 90); }
         public void Bitten() { Reach = 0; Go(S.Hurt); Sfx.At("newt_hurt", Head, 1, 120); }
         public void Leave() { if (State != S.Away) Go(S.Leave); }
-        void Walk(Vector3 to, float want, float turn, float dt) { Vector3 d = Flat(to - At); float ty = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg; yaw = Mathf.MoveTowardsAngle(yaw, ty, turn * dt); sp = Mathf.MoveTowards(sp, want * Mathf.Clamp01(1.5f - Mathf.Abs(Mathf.DeltaAngle(yaw, ty)) / 80), dt * 30); }
+        void Walk(Vector3 to, float want, float turn, float dt) { Vector3 d = Flat(to - At); if (State is S.Lurk or S.Sink or S.Carry or S.Leave && d.sqrMagnitude > .01f) d = bark.Turn(d.normalized); float ty = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg; yaw = Mathf.MoveTowardsAngle(yaw, ty, turn * dt); sp = Mathf.MoveTowards(sp, want * Mathf.Clamp01(1.5f - Mathf.Abs(Mathf.DeltaAngle(yaw, ty)) / 80), dt * 30); }
         /// <summary>Stays where it is beside you, its head turned to you.</summary>
         void Hover(Vector3 g, float dt) { sp = 0; Vector3 p = At, d = Flat(P.Feet - p), n = Vector3.MoveTowards(Flat(p), Flat(g), dt * (P.Rides ? 7 : 4)); if (Wet(n) || P.Rides) transform.position = new Vector3(n.x, p.y, n.z); yaw = Mathf.MoveTowardsAngle(yaw, Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg, 260 * dt); }
         void Place(float dt)
         {
             Vector3 p = At + Quaternion.Euler(0, yaw, 0) * Vector3.forward * (sp * dt); foreach (var o in SwampLand.I.trees) for (int k = -1; k < 2; k++) { /* middle, head and tail */ Vector3 c = p + transform.forward * (k * 4.2f); float x = c.x - o.x, z = c.z - o.y, r = o.z + 1.3f, m = x * x + z * z; if (m < r * r) { m = Mathf.Max(Mathf.Sqrt(m), .01f); p.x += x / m * (r - m); p.z += z / m * (r - m); } }
+            if (State is S.Lurk or S.Sink or S.Carry or S.Leave) p = bark.Keep(body, p, yaw, sp, dt); /* round fallen trunks, not through them; only when it strikes it reaches over them */
             float g = SwampLand.Y(p.x, p.z), y = Mathf.Max(g, Level - low); bool wet = y > g + .5f; p.y = Mathf.Lerp(At.y, y, 1 - Mathf.Exp(-dt * 9)); float slope = SwampLand.Y(p.x + transform.forward.x * 3, p.z + transform.forward.z * 3) - SwampLand.Y(p.x - transform.forward.x * 3, p.z - transform.forward.z * 3); transform.SetPositionAndRotation(p, Quaternion.Slerp(transform.rotation, Quaternion.Euler(wet ? pitch : -Mathf.Atan2(slope, 6) * Mathf.Rad2Deg, yaw, 0), 1 - Mathf.Exp(-dt * 10))); body.airborne = wet; body.swim = wet ? .5f : 0; body.speed = Mathf.Max(sp, wet ? 3 : 0); body.stride += body.speed * dt / 5.2f; body.strideLength = 5.2f;
         }
-        float pitch; void Jaw(float v, float dt, float k = 9) => body.jawOpen = Mathf.MoveTowards(body.jawOpen, v, dt * k);
+        float pitch; readonly Bark bark = new Bark(); void Jaw(float v, float dt, float k = 9) => body.jawOpen = Mathf.MoveTowards(body.jawOpen, v, dt * k);
         /// <summary>Can it get at you from the water? High up you are safe.</summary>
         bool InReach => P && !P.Locked && P.Feet.y < Level + 5.2f && River.I.Depth(P.Feet) > -.6f; bool Wet(Vector3 p) => River.I.Depth(p) > .7f;
         Vector3 Beside() { var M = Manylegs.I; if (P.Rides && M) { M.Point(P.RA, 0, out var d); Vector3 r = Vector3.Cross(Vector3.up, d); return M.Point(P.RA - 1, 0, out _) + r * (side * 7.6f); } Vector3 o = Flat(At - P.Feet); return P.Feet + o.normalized * 5.8f; }

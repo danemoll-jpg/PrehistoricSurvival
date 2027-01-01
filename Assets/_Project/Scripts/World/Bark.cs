@@ -14,7 +14,7 @@ namespace Prehistoric
         {
             left -= dt; if (Off) return me; float s = a.transform.lossyScale.x, high = a.HipsRest.y * .7f * s, front = a.HeadRest.z * 1.35f * s, back = Mathf.Abs(a.HipsRest.z) * 1.3f * s, wide = a.HipsRest.y * .4f * s; Vector3 c = me + Vector3.up * high, f = Quaternion.Euler(0, yaw, 0) * Vector3.forward, r = new Vector3(f.z, 0, -f.x), push = Vector3.zero;
             void Feel(Vector3 d, float l) { if (!Physics.Raycast(c, d, out var h, l, Mask, QueryTriggerInteraction.Ignore) || h.normal.y > .65f || h.collider.transform.IsChildOf(a.transform)) return; Vector3 q = new Vector3(h.normal.x, 0, h.normal.z); if (q.sqrMagnitude < .01f) return; q.Normalize(); float x = (l - h.distance) * Mathf.Max(.3f, -Vector3.Dot(d, q)) - Vector3.Dot(push, q); if (x > 0) push += q * x; }
-            Feel(f, front); Feel((f + r * .4f).normalized, front * .9f); Feel((f - r * .4f).normalized, front * .9f); Feel(r, wide); Feel(-r, wide); Feel(-f, back);
+            Feel(f, front); /* tall animals: branches at the height of the head */ if (a.HeadRest.y * s > 18) { Vector3 low = c; c = me + Vector3.up * (a.HeadRest.y * .9f * s); Feel(f, front * 1.1f); Feel((f + r * .4f).normalized, front); Feel((f - r * .4f).normalized, front); c = low; } Feel((f + r * .4f).normalized, front * .9f); Feel((f - r * .4f).normalized, front * .9f); Feel(r, wide); Feel(-r, wide); Feel(-f, back);
             if (push.sqrMagnitude < 1e-6f) return me; if (left <= 0) side = 0; n = push.normalized; left = .4f; return me + Vector3.ClampMagnitude(push, (Mathf.Abs(speed) + 7) * dt);
         }
         /// <summary>The direction to walk in: along the bark while it touches it, always the same way round.</summary>

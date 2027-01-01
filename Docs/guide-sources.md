@@ -456,9 +456,11 @@ Lines marked *(the game)* describe what the game itself adds or leaves open, so 
 
 - Chasing Teilhardina is invented. The owl is known only from about a million years later. *(the game)*
 - Hunting at night, silent flight, hunting by sound, the colours and the calls are taken from living owls. *(the game)*
+- The young one that falls and climbs home is taken from living owls: claws and bill pull it up, the wings help. [3] *(read in search results, not on the page itself)*
 
 1. [A 55-million-year-old owl (Senckenberg, 2020)](https://www.eurekalert.org/news-releases/724393)
 2. [The first description of Primoptynx (2020)](https://library.naturalsciences.be/pdfs-open-access/2020/Mayr%20et%20al%202020%20-Primoptynx%20from%20early%20Eocene%20of%20Wyoming.pdf/@@download/file/Mayr%20et%20al%202020%20(Primoptynx%20from%20early%20Eocene%20of%20Wyoming).pdf)
+3. [A fallen owlet climbs back (Star Tribune)](https://www.startribune.com/photographer-captures-rare-sight-of-baby-owl-climbing-to-safety-in-twin-cities-park/421885873/)
 
 ## Vulpavus
 

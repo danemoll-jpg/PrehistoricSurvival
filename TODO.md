@@ -1,5 +1,16 @@
 # Active plan: Primal Legacy
 
+## Round 26 (version 0.26.0): polish of the six newest chapters (2027-01-01)
+Dan: "after this update lets keep adding". While the next chapters wait for pictures: pacing, fairness and rough spots of T. rex, coal swamp, owl, Basilosaurus, mammoth and cave lion. Tested by the test player, never played by hand.
+- Owl, second night: two meals instead of three, and a new part. One of the young falls out of the nest (`OwlYoung.M`), you find it by its call, it hops to the tree and climbs home while the Vulpavus climbs after it (`OwlRaider.after`). Losing it costs nothing: it flutters down and tries again, and after two slips nobody follows it. The Vulpavus needs 2 strikes instead of 3, twice.
+- Basilosaurus: big fish tire when chased (`GiantFish.tired`). The test player needed 118 s for three fish before, 22 s now.
+- Out of the trees: `Bark` now also in `Heavy` (all big animals of T. rex, mammoth and cave lion), in `Cub` and for the swamp hunters while they swim freely; elephants also feel branches at the height of the head (they stood in an acacia for 7.5 s of a run, now never).
+- Test: `-chapter owl -part raid,fallen`, `-clip` in every chapter.
+- Left: swamp hunters still touch fallen trunks at times (up to 1.8 s), the mammoth calf a pine for a moment.
+- Cave lion, den: the test player got stuck behind the den when a cub lay in the innermost heap; it now walks round to the open side. The rocks were not changed.
+- To watch when Dan plays: whether finding the young one by ear is clear, whether the climb gives enough time.
+- Next: Dan's notes first. Later list: gorgonopsian, Cambrian, Jurassic glider, Megalodon seas, VR.
+
 ## Round 25 (version 0.25.0): the cave lion chapter (2027-01-01)
 Dan: "after this update lets keep adding". Tested by the test player from beginning to end, never played by hand.
 - The painted valley once more, as a lioness with two cubs and a sister. Five parts (`LionRules.D.step`): your sister drives the horses to you and you leap from hiding; four people with spears come for the meat (drive each away from behind while he looks at your sister; two come back once); snow has buried the den (call, listen, dig both cubs out, carry one to a new den); the ring of mammoths at dusk, the same as in the mammoth chapter (go in and roar when the old one looks at your sister); the trail of the young one in the storm, until its mother comes. Ending: the cubs in the morning, and the lions on the cave wall. Losing restarts only that part.

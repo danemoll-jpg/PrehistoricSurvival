@@ -47,7 +47,7 @@ namespace Prehistoric
         IEnumerator Go()
         {
             yield return null; P = Flier.I; S = OwlRules.I; N = OwlLand.I; var b0 = P.Bumped; P.Bumped = s => { bumps++; b0(s); }; rep.AppendLine($"{Screen.width}x{Screen.height} {SystemInfo.graphicsDeviceName} low={Quality.Low}"); yield return new WaitForSeconds(3);
-            foreach (var x in new (string n, System.Func<IEnumerator> f)[] { ("photo", Photo), ("views", Views), ("feet", FeetT), ("fly", FlyT), ("hunt", HuntT), ("raid", RaidT), ("rival", RivalT), ("young", YoungT), ("end", TheEnd), ("whole", Whole) }) if (GameArgs.Value("-part") == null ? x.n != "whole" && x.n != "feet" && x.n != "views" && x.n != "photo" : GameArgs.Value("-part").Split(',').Contains(x.n)) { Stop(); yield return Ready(); Say("part " + x.n); yield return x.f(); }
+            foreach (var x in new (string n, System.Func<IEnumerator> f)[] { ("photo", Photo), ("views", Views), ("feet", FeetT), ("fly", FlyT), ("hunt", HuntT), ("raid", RaidT), ("fallen", FallenT), ("rival", RivalT), ("young", YoungT), ("end", TheEnd), ("whole", Whole) }) if (GameArgs.Value("-part") == null ? x.n != "whole" && x.n != "feet" && x.n != "views" && x.n != "photo" : GameArgs.Value("-part").Split(',').Contains(x.n)) { Stop(); yield return Ready(); Say("part " + x.n); yield return x.f(); }
             foreach (var kv in Sfx.Played) rep.Append(kv.Key + " " + kv.Value + ", "); rep.AppendLine(); Ok("no errors", errors == 0, errors + ""); rep.AppendLine(bad == 0 ? "ALL OK" : bad + " FAILED"); Write("report.txt"); Application.Quit();
         }
         IEnumerator At(Vector3 from, Vector3 to, string n) { P.Held = true; P.cam.transform.SetPositionAndRotation(from, Quaternion.LookRotation(to - from)); P.cam.fieldOfView = 55; yield return new WaitForSeconds(.5f); yield return Pic(n); P.Held = false; }
@@ -96,6 +96,23 @@ namespace Prehistoric
         {
             float t0 = Time.time; bool pa = false; while (Time.time - t0 < time && S.rival.Hits < OwlRival.Need && !S.Dead) { if (S.Card != null) { Card(); yield return null; continue; } var r = S.rival; Steer(r.At + Vector3.up * (Sits ? 6 : 1)); if (Sits) { if (Vector3.Angle(P.Look, r.At - P.Eye) < 40 && P.Stamina > .4f) Pad.SJump = true; yield return null; continue; } Pad.SRun = P.Stamina > .08f; if (P.Target == r && !P.Striking) { if (pics && !pa) { pa = true; yield return Pic("rival_target"); } Pad.SJump = true; } yield return null; } Stop();
         }
+        /// <summary>Finds the fallen young one by ear, flies to it, and keeps the climber off.</summary>
+        IEnumerator Rescue(float time, bool pics = false)
+        {
+            float t0 = Time.time; bool pa = false, pb = false, pc = false; while (Time.time - t0 < time && S.Lost && !S.Dead)
+            {
+                if (S.Card != null) { Card(); yield return null; continue; } var y = S.young[0]; if (S.raider.State is OwlRaider.S.Climb or OwlRaider.S.Rear or OwlRaider.S.Slip) { if (pics && !pc) { pc = true; yield return At(y.At + (y.At - N.trunk).normalized * 26 + new Vector3(6, -6, 0), y.At - Vector3.up * 7, "chased"); } yield return Raid(40); continue; }
+                if (y.Mode != OwlYoung.M.Fallen) { if (pics && !pb && y.Mode == OwlYoung.M.Climbs && y.Y > 9) { pb = true; yield return At(y.At + new Vector3(9, 2, 12), y.At, "climbs"); } Steer(y.At); Pad.SRun = !Sits && P.Eye.y < 45; if (!Sits && P.HasPerch) Pad.SJump = true; yield return null; continue; }
+                if (!S.Known && Sits) { Pad.SFreeze = true; if (Time.time - y.Rang < 2.5f) Steer(y.At); yield return null; if (pics && !pa && P.Listening && Time.time - y.Rang < .5f) { pa = true; yield return Pic("fallen_rings"); } continue; }
+                Pad.SFreeze = false; float q = Steer(y.At + Vector3.up * 9); if (Sits) { if (q < 30) Pad.SJump = true; yield return null; continue; } Pad.SRun = P.Eye.y < 14; yield return null;
+            }
+            Stop();
+        }
+        IEnumerator FallenT()
+        {
+            Set(3, 1); yield return null; S.D.raided = true; S.D.saved = false; float t0 = Time.time; yield return Till(() => S.Lost, 12); Ok("one of the young falls out of the nest", S.Lost); yield return Till(() => !S.young[0].Busy, 8); yield return At(S.young[0].At + new Vector3(7, 4, 9), S.young[0].At, "on_the_ground"); yield return Rescue(150, true); Ok("found, guarded, and back in the nest", S.D.saved, $"{Time.time - t0:0} s, {S.raider.Hits} strikes, {S.D.hits} hurts"); yield return Till(() => !S.young[0].Busy, 5); yield return Pic("back");
+            Set(3, 1); yield return null; S.D.raided = true; S.D.saved = false; yield return Till(() => S.Lost && !S.young[0].Busy, 16); t0 = Time.time; int slips = 0; bool was = false; while (Time.time - t0 < 170 && !S.D.saved) { var y = S.young[0]; if (y.Mode == OwlYoung.M.Fallen) { if (was) slips++; was = false; y.Climb(); } else if (y.Mode == OwlYoung.M.Climbs) was = true; yield return null; } Ok("without help it takes longer, but it always gets home", S.D.saved && slips > 0, $"{Time.time - t0:0} s, slipped {slips} times"); S.raider.Go(); Fps("fallen");
+        }
         IEnumerator RivalT() { Set(4); yield return new WaitForSeconds(1); yield return Look(S.rival.At, 1); yield return Pic("rival"); float t0 = Time.time; yield return Chase(110, true); Ok("the other owl can be driven off", S.rival.Hits >= OwlRival.Need, $"{S.rival.Hits} hits, {Time.time - t0:0} s, {bumps} bumps"); Fps("rival"); }
         IEnumerator Lead(bool pics = false)
         {
@@ -111,7 +128,7 @@ namespace Prehistoric
             S.D = new OwlRules.Data { seen = true }; S.Enter(0, true); float t0 = Time.time, ts = t0; int last = 0; void Mark() { if (S.D.step != last) { Say($"== step {S.D.step} after {Time.time - ts:0} s, {S.D.caught} caught, {S.D.missed} missed, {S.D.bolted} ran, {S.D.hits} hits, {bumps} bumps, life {S.D.health:0.00}"); last = S.D.step; ts = Time.time; } }
             while (!S.Ending && Time.time - t0 < 1500)
             {
-                if (S.Dead || S.Card != null) { yield return Ready(); } Mark(); switch (S.D.step) { case 0: yield return FlyTo(N.way[6], 60); break; case 1: case 2: case 3: if (S.raider.State is OwlRaider.S.Climb or OwlRaider.S.Rear or OwlRaider.S.Slip && !S.Held) { yield return Raid(60); Say($"  raid over, {S.raider.Hits} hits"); } else if (S.Held) yield return FlyTo(N.porch, 60); else if (S.D.fed >= OwlRules.Meals) yield return new WaitForSeconds(1); else yield return Hunt(70, _ => { }); break; case 4: if (S.rival.Hits >= OwlRival.Need) yield return new WaitForSeconds(1); else yield return Chase(100); break; case 5: if (S.D.hop < 3) yield return Lead(); else yield return new WaitForSeconds(1); break; case 6: if (S.Held) yield return FlyTo(N.way[6], 60); else if (!S.Held && !S.young[0].Hunting && S.Hunts && !S.young[0].Busy) yield return Hunt(70, _ => { }); yield return new WaitForSeconds(1); break; } yield return null;
+                if (S.Dead || S.Card != null) { yield return Ready(); } Mark(); switch (S.D.step) { case 0: yield return FlyTo(N.way[6], 60); break; case 1: case 2: case 3: if (S.raider.State is OwlRaider.S.Climb or OwlRaider.S.Rear or OwlRaider.S.Slip && !S.Held) { yield return Raid(60); Say($"  raid over, {S.raider.Hits} hits"); } else if (S.Lost) { float q0 = Time.time; yield return Rescue(120); Say($"  rescue {S.D.saved} after {Time.time - q0:0} s"); } else if (S.Held) yield return FlyTo(N.porch, 60); else if (S.D.fed >= S.Want) yield return new WaitForSeconds(1); else yield return Hunt(70, _ => { }); break; case 4: if (S.rival.Hits >= OwlRival.Need) yield return new WaitForSeconds(1); else yield return Chase(100); break; case 5: if (S.D.hop < 3) yield return Lead(); else yield return new WaitForSeconds(1); break; case 6: if (S.Held) yield return FlyTo(N.way[6], 60); else if (!S.Held && !S.young[0].Hunting && S.Hunts && !S.young[0].Busy) yield return Hunt(70, _ => { }); yield return new WaitForSeconds(1); break; } yield return null;
             }
             Ok("the whole chapter", S.Ending, $"{(Time.time - t0) / 60:0.0} minutes, lives {S.D.lives}, {S.D.caught} caught, {S.D.missed} missed, {bumps} bumps"); Fps("whole"); if (S.Ending) yield return TheEnd();
         }
