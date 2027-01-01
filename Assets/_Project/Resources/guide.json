@@ -268,6 +268,163 @@
    ]
   },
   {
+   "id": "inostrancevia",
+   "name": "Inostrancevia",
+   "kind": "A sabre-toothed hunter, a distant relative of mammals and not a dinosaur",
+   "when": "About 252 million years ago",
+   "where": "South Africa. Close relatives lived in Russia",
+   "size": "Roughly 3 metres (10 feet) long, with a skull of up to 48 centimetres (19 inches)",
+   "known": [
+    "Two skeletons were found in South Africa in 2010 and 2011. In 2023 they were described as a new species.",
+    "Before that, this kind of animal was known only from Russia.",
+    "It was about as big as a tiger and had long sabre teeth.",
+    "It died out in the largest mass extinction known."
+   ],
+   "guessed": [
+    "It probably moved to South Africa after the older top hunters there had died out.",
+    "It probably hunted from hiding and killed with slashing bites. Its bite was too weak to crush bone.",
+    "Its skin may have been like that of an elephant or a rhinoceros. Nobody knows if it had any hair."
+   ],
+   "madeUp": [
+    "Its stripes and colours are our choice.",
+    "Calling each other and sheltering from a storm together are invented. Nobody knows if it lived alone or in groups.",
+    "Poisonous water after the forests died is known from Australia. In South Africa it is our idea."
+   ],
+   "sources": [
+    {
+     "title": "The description of Inostrancevia africana (Current Biology, 2023)",
+     "url": "https://ui.adsabs.harvard.edu/abs/2023CBio...33E2283K"
+    },
+    {
+     "title": "A saber-toothed top predator from South Africa (Field Museum, 2023)",
+     "url": "https://www.fieldmuseum.org/about/press/fossils-of-a-saber-toothed-top-predator-reveal-a-scramble-for-dominance"
+    },
+    {
+     "title": "New sabre-toothed species and the largest extinction (Natural History Museum, 2023)",
+     "url": "https://www.nhm.ac.uk/discover/news/2023/may/new-sabre-toothed-species-reveals-unprecedented-impact-largest-ever-extinction.html"
+    },
+    {
+     "title": "Inostrancevia (Wikipedia, with its sources)",
+     "url": "https://en.wikipedia.org/wiki/Inostrancevia"
+    },
+    {
+     "title": "Poisonous blooms after the forests died (Nature Communications, 2021)",
+     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8448769/"
+    }
+   ]
+  },
+  {
+   "id": "daptocephalus",
+   "name": "Daptocephalus",
+   "kind": "A plant eater with a beak, a distant relative of mammals",
+   "when": "About 254 to 252 million years ago",
+   "where": "South Africa",
+   "size": "Perhaps about 2 metres (6.5 feet) long. This is an estimate for the game",
+   "known": [
+    "It lived in South Africa just before the largest mass extinction known.",
+    "So many of its fossils are found that a layer of rock is named after it.",
+    "Animals of its group had a horny beak and usually two tusks."
+   ],
+   "guessed": [
+    "It probably ate plants, like the rest of its group.",
+    "Its relatives may have dug up roots with their tusks, or used them to show off."
+   ],
+   "madeUp": [
+    "Living in a herd and striking back with the tusks are invented.",
+    "Being hunted by Inostrancevia is our idea. Both lived in the same country at about the same time.",
+    "Its wrinkled, reddish skin is our choice."
+   ],
+   "sources": [
+    {
+     "title": "Daptocephalus (Wikipedia, with its sources)",
+     "url": "https://en.wikipedia.org/wiki/Daptocephalus"
+    },
+    {
+     "title": "The Daptocephalus rock layer (Wikipedia, with its sources)",
+     "url": "https://en.wikipedia.org/wiki/Daptocephalus_Assemblage_Zone"
+    },
+    {
+     "title": "Dicynodonts (Wikipedia, with its sources)",
+     "url": "https://en.wikipedia.org/wiki/Dicynodont"
+    },
+    {
+     "title": "Dicynodon (Wikipedia, with its sources)",
+     "url": "https://en.wikipedia.org/wiki/Dicynodon"
+    }
+   ]
+  },
+  {
+   "id": "pareiasaurus",
+   "name": "Pareiasaurus",
+   "kind": "A large, armoured plant-eating reptile",
+   "when": "About 260 to 252 million years ago",
+   "where": "South Africa",
+   "size": "About 2.5 metres (8 feet) long",
+   "known": [
+    "Plates of bone grew inside its skin.",
+    "Its skull was wide and covered with bony knobs.",
+    "Its teeth were shaped like leaves with many points, good for cutting plants."
+   ],
+   "guessed": [
+    "Some researchers think animals like it spent much time in water. Most think they lived on land.",
+    "The bony plates may have protected it from hunters.",
+    "It may have met Inostrancevia, but no find proves it."
+   ],
+   "madeUp": [
+    "Guarding a waterhole and charging are invented.",
+    "Its colour and its voice are our choice."
+   ],
+   "sources": [
+    {
+     "title": "Pareiasaurs (Wikipedia, with its sources)",
+     "url": "https://en.wikipedia.org/wiki/Pareiasaur"
+    },
+    {
+     "title": "Pareiasaurus (Wikipedia, with its sources)",
+     "url": "https://en.wikipedia.org/wiki/Pareiasaurus"
+    }
+   ]
+  },
+  {
+   "id": "moschorhinus",
+   "name": "Moschorhinus",
+   "kind": "A meat eater with a short, broad snout, a close relative of the ancestors of mammals",
+   "when": "About 252 million years ago, before and after the great extinction",
+   "where": "South Africa",
+   "size": "About 1.1 to 1.5 metres (3.5 to 5 feet) long",
+   "known": [
+    "It is the only large meat eater known from South Africa both before and after the great extinction.",
+    "It had strong sabre teeth, a short, broad snout and a very sturdy body.",
+    "Those that lived after the extinction had smaller skulls."
+   ],
+   "guessed": [
+    "After the extinction it probably became the top hunter for a short time.",
+    "It may have grown up faster in the hard times after the extinction."
+   ],
+   "madeUp": [
+    "Stealing meat, and coming in twos, are invented.",
+    "Its colour, its skin and its voice are our choice."
+   ],
+   "sources": [
+    {
+     "title": "A study of its skeleton (EurekAlert, 2024)",
+     "url": "https://www.eurekalert.org/news-releases/1059196"
+    },
+    {
+     "title": "The stocky survivor of the Karoo (University of the Witwatersrand, 2024)",
+     "url": "https://www.wits.ac.za/news/latest-news/research-news/2024/2024-10/moschorhinus-kitchingi-the-ancient-stocky-survivor-of-the-karoo.html"
+    },
+    {
+     "title": "Its size before and after the extinction (Paleobiology, 2013)",
+     "url": "https://www.cambridge.org/core/product/identifier/S0094837300001184/type/journal_article"
+    },
+    {
+     "title": "New sabre-toothed species and the largest extinction (Natural History Museum, 2023)",
+     "url": "https://www.nhm.ac.uk/discover/news/2023/may/new-sabre-toothed-species-reveals-unprecedented-impact-largest-ever-extinction.html"
+    }
+   ]
+  },
+  {
    "id": "thrinaxodon",
    "name": "Thrinaxodon",
    "kind": "A burrowing relative of the ancestors of mammals",
@@ -742,7 +899,11 @@
     {
      "title": "The first description of Primoptynx (2020)",
      "url": "https://library.naturalsciences.be/pdfs-open-access/2020/Mayr%20et%20al%202020%20-Primoptynx%20from%20early%20Eocene%20of%20Wyoming.pdf/@@download/file/Mayr%20et%20al%202020%20(Primoptynx%20from%20early%20Eocene%20of%20Wyoming).pdf"
-    }, {"title": "A fallen owlet climbs back (Star Tribune)", "url": "https://www.startribune.com/photographer-captures-rare-sight-of-baby-owl-climbing-to-safety-in-twin-cities-park/421885873/"}
+    },
+    {
+     "title": "A fallen owlet climbs back (Star Tribune)",
+     "url": "https://www.startribune.com/photographer-captures-rare-sight-of-baby-owl-climbing-to-safety-in-twin-cities-park/421885873/"
+    }
    ]
   },
   {

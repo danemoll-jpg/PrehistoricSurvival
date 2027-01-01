@@ -192,6 +192,32 @@ A={
        ('tail1','hips',(.16,.05),(.34,.05)),('tail2','tail1',(.34,.05),(.50,.055)),('tail3','tail2',(.50,.055),(.66,.055)),('tail4','tail3',(.66,.055),(.84,.06)),('tail5','tail4',(.84,.06),(.95,.08))],
   pair=[('armU','chest',(.10,-.49,.01),(.20,-.485,-.05)),('armL','armU',(.20,-.485,-.05),(.29,-.48,-.10)),('hand','armL',(.29,-.48,-.10),(.39,-.47,-.14))]),
 }
+# South Africa, 252 million years ago: two pictures have the mouth open already; the long teeth hang past the lower jaw and stay with the head
+A.update({
+ 'inostrancevia':dict(src='c_inostrancevia',length=30,openjaw=dict(hinge=(-.690,.190),knee=-.800,front=(-.930,.120),sabre=lambda c:abs(c.x)>.031 and -.915+max(0,.10-c.z)*.55<c.y<-.868+max(0,.10-c.z)*.20 and c.z>.02),
+  mid=[('hips',None,(.24,.10),(.03,.10)),('spine','hips',(.03,.10),(-.22,.09)),('chest','spine',(-.22,.09),(-.46,.11)),('neck','chest',(-.46,.11),(-.63,.21)),('head','neck',(-.63,.21),(-.95,.20)),
+       ('tail1','hips',(.28,.11),(.45,.10)),('tail2','tail1',(.45,.10),(.62,.09)),('tail3','tail2',(.62,.09),(.78,.075)),('tail4','tail3',(.78,.075),(.95,.06))],
+  left=[('armU','chest',(.12,-.42,.08),(.21,-.33,-.06)),('armL','armU',(.21,-.33,-.06),(.20,-.40,-.25)),('hand','armL',(.20,-.40,-.25),(.22,-.53,-.33)),
+        ('legU','hips',(.10,.16,.06),(.17,.09,-.08)),('legL','legU',(.17,.09,-.08),(.19,.27,-.23)),('foot','legL',(.19,.27,-.23),(.27,.20,-.33))],
+  right=[('armU','chest',(-.12,-.48,.08),(-.23,-.48,-.06)),('armL','armU',(-.23,-.48,-.06),(-.20,-.58,-.25)),('hand','armL',(-.20,-.58,-.25),(-.19,-.71,-.33)),
+        ('legU','hips',(-.10,.17,.06),(-.17,.11,-.08)),('legL','legU',(-.17,.11,-.08),(-.19,.26,-.23)),('foot','legL',(-.19,.26,-.23),(-.24,.15,-.33))]),
+ 'daptocephalus':dict(src='c_daptocephalus',length=20,
+  mid=[('hips',None,(.58,.10),(.34,.12)),('spine','hips',(.34,.12),(.05,.12)),('chest','spine',(.05,.12),(-.28,.13)),('neck','chest',(-.28,.13),(-.53,.24)),('head','neck',(-.53,.24),(-.93,.27)),
+       ('tail1','hips',(.66,.10),(.74,.05)),('tail2','tail1',(.74,.05),(.81,.02)),('tail3','tail2',(.81,.02),(.88,-.01)),('tail4','tail3',(.88,-.01),(.95,-.04))],
+  pair=[('armU','chest',(.24,-.26,.05),(.40,-.22,-.17)),('armL','armU',(.40,-.22,-.17),(.40,-.30,-.40)),('hand','armL',(.40,-.30,-.40),(.38,-.48,-.49)),
+        ('legU','hips',(.20,.54,.08),(.31,.47,-.12)),('legL','legU',(.31,.47,-.12),(.28,.60,-.38)),('foot','legL',(.28,.60,-.38),(.28,.46,-.49))]),
+ 'pareiasaurus':dict(src='c_pareiasaurus',length=25,jaw=dict(hinge=(-.838,.126),front=(-.946,.1355),teeth=.006),
+  mid=[('hips',None,(.30,.09),(.10,.11)),('spine','hips',(.10,.11),(-.16,.11)),('chest','spine',(-.16,.11),(-.48,.10)),('neck','chest',(-.48,.10),(-.70,.15)),('head','neck',(-.70,.15),(-.95,.17)),
+       ('tail1','hips',(.34,.08),(.50,.05)),('tail2','tail1',(.50,.05),(.66,.02)),('tail3','tail2',(.66,.02),(.80,.0)),('tail4','tail3',(.80,.0),(.94,-.01))],
+  pair=[('armU','chest',(.15,-.46,.07),(.27,-.46,-.10)),('armL','armU',(.27,-.46,-.10),(.26,-.55,-.25)),('hand','armL',(.26,-.55,-.25),(.25,-.63,-.32)),
+        ('legU','hips',(.11,.22,.08),(.21,.19,-.10)),('legL','legU',(.21,.19,-.10),(.21,.29,-.25)),('foot','legL',(.21,.29,-.25),(.23,.18,-.32))]),
+ 'moschorhinus':dict(src='c_moschorhinus_s',length=15,openjaw=dict(hinge=(-.640,.145),knee=-.765,front=(-.940,.112),sabre=lambda c:abs(c.x)>.034 and -.93<c.y<-.884 and c.z>.055),
+  mid=[('hips',None,(.32,.10),(.12,.11)),('spine','hips',(.12,.11),(-.14,.09)),('chest','spine',(-.14,.09),(-.42,.09)),('neck','chest',(-.42,.09),(-.61,.18)),('head','neck',(-.61,.18),(-.95,.20)),
+       ('tail1','hips',(.40,.10),(.56,.08)),('tail2','tail1',(.56,.08),(.71,.05)),('tail3','tail2',(.71,.05),(.86,.025)),('tail4','tail3',(.86,.025),(1.0,.0))],
+  left=[('armU','chest',(.14,-.34,.07),(.25,-.23,-.07)),('armL','armU',(.25,-.23,-.07),(.26,-.37,-.26)),('hand','armL',(.26,-.37,-.26),(.28,-.50,-.325)),
+        ('legU','hips',(.12,.22,.07),(.22,.19,-.09)),('legL','legU',(.22,.19,-.09),(.25,.35,-.25)),('foot','legL',(.25,.35,-.25),(.36,.27,-.325))],
+  right=[('armU','chest',(-.13,-.42,.07),(-.26,-.42,-.07)),('armL','armU',(-.26,-.42,-.07),(-.21,-.53,-.26)),('hand','armL',(-.21,-.53,-.26),(-.19,-.65,-.325)),
+        ('legU','hips',(-.10,.24,.07),(-.19,.20,-.09)),('legL','legU',(-.19,.20,-.09),(-.19,.38,-.25)),('foot','legL',(-.19,.38,-.25),(-.28,.29,-.325))])})
 def mouth(ob,j):
     """Cuts the lower jaw free along the line of the lips, closes both halves with gum and sets teeth. Material slots: 0 skin, 1 gum, 2 teeth. Returns {vertex: weight of the jaw}."""
     import bmesh; hy,hz=j['hinge']; fy,fz=j['front']; b=bmesh.new(); b.from_mesh(ob.data); d=Vector((0,fy-hy,fz-hz)).normalized(); up=Vector((0,-d.z,d.y)); up=up if up.z>0 else -up; at=Vector((0,hy,hz)); above=lambda c:(c-at).dot(up)
@@ -317,9 +343,16 @@ for n in names:
                 for g in [x.group for x in v.groups]: ob.vertex_groups[g].remove([v.index])
                 ob.vertex_groups['head'].add([v.index],1,'REPLACE')
     if 'openjaw' in a: # everything below the gap, in front of the corner of the mouth
-        (hy,hz),(fy,fz)=a['openjaw']['hinge'],a['openjaw']['front']; kn=a['openjaw']['knee']; J=ob.vertex_groups.get('jaw') or ob.vertex_groups.new(name='jaw'); H=ob.vertex_groups['head']
+        (hy,hz),(fy,fz)=a['openjaw']['hinge'],a['openjaw']['front']; kn=a['openjaw']['knee']; J=ob.vertex_groups.get('jaw') or ob.vertex_groups.new(name='jaw'); H=ob.vertex_groups['head']; long=set(); low=set()
         for v in ob.data.vertices:
-            y,z=v.co.y,v.co.z; old=sum(g.weight for g in v.groups if g.group==J.index); J.remove([v.index]); t=max(0,min(1,(hy+.03-y)/.09)); w=t*t*(3-2*t) if z<hz+(fz-hz)*max(0,kn-y)/(kn-fy) and y<hy+.03 else 0
+            y,z=v.co.y,v.co.z
+            if z<hz-.25: continue # a forefoot under the chin
+            old=sum(g.weight for g in v.groups if g.group==J.index); J.remove([v.index]); t=max(0,min(1,(hy+.03-y)/.09)); w=t*t*(3-2*t) if z<hz+(fz-hz)*max(0,kn-y)/(kn-fy) and y<hy+.03 else 0
+            if 'sabre' in a['openjaw']: # long teeth stay with the head, and the cheek stretches softly
+                if y>kn: u=max(0,min(1,(hz+.015-z)/.05)); w=t*t*(3-2*t)*u*u*(3-2*u)
+                if a['openjaw']['sabre'](v.co): w=0; long.add(v.index)
+                elif w>.5: low.add(v.index)
+                elif w<=0 and y<kn-.03: long.add(v.index)
             if y<hy-.03:
                 for g in [x.group for x in v.groups]: ob.vertex_groups[g].remove([v.index])
                 if w<1: H.add([v.index],1-w,'REPLACE')
@@ -329,6 +362,14 @@ for n in names:
                 if w>0:
                     for g in v.groups: g.weight*=1-w
                     J.add([v.index],w,'REPLACE')
+    if 'openjaw' in a and long: # where a long tooth touches the lower jaw, the two are cut apart
+        import bmesh; b=bmesh.new(); b.from_mesh(ob.data); f=[q for q in b.faces if any(v.index in long for v in q.verts) and any(v.index in low for v in q.verts)]; print('CUT APART',len(f)); bmesh.ops.delete(b,geom=f,context='FACES_ONLY')
+        uv=b.loops.layers.uv.active; E=[e for e in b.edges if e.is_boundary]; U={v:l[uv].uv.copy() for e in E for v in e.verts for l in v.link_loops}; M=f[0].material_index if 0 else 0
+        g=bmesh.ops.holes_fill(b,edges=E,sides=0)['faces']; g=bmesh.ops.triangulate(b,faces=g)['faces']; b.normal_update()
+        for q in g:
+            q.material_index=M; q.smooth=True; u=U[q.verts[0]]
+            for l in q.loops: l[uv].uv=U[l.vert] if (U[l.vert]-u).length<.03 else u
+        b.to_mesh(ob.data); b.free()
     if 'jaw' in a:
         cx=a['jaw'].get('cx',0) # a head that looks a little to one side: its middle is moved to 0 for the cutting
         for v in ob.data.vertices: v.co.x-=cx

@@ -2,7 +2,7 @@
 // what the falling water leaves behind is first dark and shining, then dries and cracks.
 Shader "PS/Bed"
 {
-    Properties { _MudA("Mud",2D)="grey"{} _MudN("Mud n",2D)="bump"{} _StoneA("Gravel",2D)="grey"{} _StoneN("Gravel n",2D)="bump"{} _LeafA("Litter",2D)="grey"{} _LeafN("Litter n",2D)="bump"{} _GreenA("Green",2D)="grey"{} _GreenN("Green n",2D)="bump"{} _DryA("Cracked",2D)="grey"{} _DryN("Cracked n",2D)="bump"{} _Scale("Tiles per unit",Vector)=(0.08,0.10,0.10,0.2) }
+    Properties { _MudA("Mud",2D)="grey"{} _MudN("Mud n",2D)="bump"{} _StoneA("Gravel",2D)="grey"{} _StoneN("Gravel n",2D)="bump"{} _LeafA("Litter",2D)="grey"{} _LeafN("Litter n",2D)="bump"{} _GreenA("Green",2D)="grey"{} _GreenN("Green n",2D)="bump"{} _DryA("Cracked",2D)="grey"{} _DryN("Cracked n",2D)="bump"{} _Scale("Tiles per unit",Vector)=(0.08,0.10,0.10,0.2) _Steep("Steep banks seen from the side",Float)=0 }
     SubShader
     {
         Tags{"RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" "Queue"="Geometry"}
@@ -10,7 +10,7 @@ Shader "PS/Bed"
         #include "PSCommon.hlsl"
         TEXTURE2D(_MudA); TEXTURE2D(_MudN); TEXTURE2D(_StoneA); TEXTURE2D(_StoneN); TEXTURE2D(_LeafA); TEXTURE2D(_LeafN); TEXTURE2D(_GreenA); TEXTURE2D(_GreenN); TEXTURE2D(_DryA); TEXTURE2D(_DryN); SAMPLER(sampler_MudA); float4 _PsSnow; /* x: how much snow lies, y: its glitter */ float4 _PsDry; // x: how far the water has fallen since it was high, y: how hot and dry the day is
         CBUFFER_START(UnityPerMaterial)
-        float4 _Scale;
+        float4 _Scale; float _Steep;
         CBUFFER_END
         struct A { float4 v:POSITION; float3 n:NORMAL; half4 c:COLOR; };
         struct V { float4 cs:SV_POSITION; float3 wp:TEXCOORD0; half3 n:TEXCOORD1; half4 c:COLOR; };
@@ -36,10 +36,10 @@ Shader "PS/Bed"
             #define SNH(p) (PsNoise2((p) * float2(0.10, 0.34)) * 1.5 + PsNoise2((p) * float2(0.5, 1.3)) * 0.42 * saturate(1.4 - dist / 60) + PsNoise2((p) * 3.1) * 0.10 * near)
             half4 frag(V i):SV_Target
             {
-                float dist = distance(i.wp, _WorldSpaceCameraPos), near = saturate(1.4 - dist / 16); float2 p = i.wp.xz + i.wp.y * float2(0.4, 0.3); half wob = PsNoise2(i.wp.xz * 0.13) + 0.5 * PsNoise2(i.wp.xz * 0.6) - 0.75; float above = i.wp.y - _PsWater.x;
+                float dist = distance(i.wp, _WorldSpaceCameraPos), near = saturate(1.4 - dist / 16); float2 p = i.wp.xz + i.wp.y * float2(0.4, 0.3); half flat = 1; if (_Steep > 0.5) { half3 an = abs(normalize(i.n)); flat = saturate((an.y - 0.84) * 9) * saturate((-0.6 - i.wp.y) * 1.3); if (an.y < 0.74 + 0.08 * (PsNoise2(i.wp.xz * 0.9) - 0.5)) p = an.x > an.z ? i.wp.zy : i.wp.xy; } half wob = PsNoise2(i.wp.xz * 0.13) + 0.5 * PsNoise2(i.wp.xz * 0.6) - 0.75; float above = i.wp.y - _PsWater.x;
                 half4 c, c2; half3 n, n2; L(_MudA, _MudN, p * _Scale.x, near, c, n); c.rgb *= 0.86 + 0.28 * PsNoise2(i.wp.xz * 0.05);
                 #define MIX(w, ta, tb, s, h) { half ww = (w); if (ww > 0.02) { L(ta, tb, p * (s), near, c2, n2); half k = saturate((ww + (c2.a - c.a) * h - 0.5) * 5 + 0.5); c = lerp(c, c2, k); n = lerp(n, n2, k); } }
-                half dry = saturate((above - 1.2 - wob * 1.6) * 0.5) * saturate(-i.wp.y * 0.5 + 1.2) * saturate(_PsDry.x * 0.3); MIX(dry, _DryA, _DryN, 0.045, 0.3)
+                half dry = saturate((above - 1.2 - wob * 1.6) * 0.5) * saturate(-i.wp.y * 0.5 + 1.2) * saturate(_PsDry.x * 0.3) * flat; MIX(dry, _DryA, _DryN, 0.045, 0.3)
                 MIX(i.c.b, _StoneA, _StoneN, _Scale.y, 0.5) MIX(i.c.g, _LeafA, _LeafN, _Scale.z, 0.4) { half3 was = c.rgb; MIX(i.c.r, _GreenA, _GreenN, _Scale.w, 0.4) half gk = saturate(c.g * 1.6 - c.r * 1.5) * saturate(i.c.r * 1.5); c.rgb = lerp(c.rgb, c.rgb * half3(0.95, 0.62, 0.8) + was * 0.12, saturate(gk * 6)); }
                 half snow = 0; if (_PsSnow.x > 0.01) { float2 q = float2(i.wp.x * 0.8 + i.wp.z * 0.6, i.wp.z * 0.8 - i.wp.x * 0.6); snow = saturate((_PsSnow.x * 1.9 - 0.75 + wob * 0.9 - i.c.g * 1.6 - (1 - saturate(i.c.a * 1.9 - 0.25)) * 2.2 - (c.a - 0.4) * 0.7 * (1.3 - _PsSnow.x)) * 3) * saturate((normalize(i.n).y - 0.60) * 5) * saturate(above * 2.5 - 0.4);
                     if (snow > 0.01) { 

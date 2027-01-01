@@ -5,6 +5,15 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(ROOT, "Assets", "_Project", "Resources", "Sfx"); MAN = os.path.join(ROOT, "Tools", "audio_manifest.json")
 # name: (what it sounds like, seconds, loop, loudness LUFS, variations)
 S = {
+ "gorgon_growl": ("a large reptile like predator growling, deep dry rattling rumble from the throat ending in a hiss, close, menacing, not a lion, no music", 2.0, 0, -14, 2),
+ "gorgon_call": ("a large prehistoric predator calling another across an open plain: two long deep hollow hooting groans, natural, outdoors, no music", 2.6, 0, -13, 2),
+ "gorgon_hurt": ("a large prehistoric reptile like predator in pain, one short hoarse hissing bark", .9, 0, -13, 2),
+ "dapto_voice": ("a heavy pig sized prehistoric plant eater grunting in alarm, two short deep nasal snorts, outdoors, no music", 1.0, 0, -14, 3),
+ "dapto_hurt": ("a heavy prehistoric plant eater bellowing in pain, short hoarse low squeal, outdoors, no music", 1.2, 0, -12, 2),
+ "moscho_snarl": ("a dog sized predator with a broad snout snarling as it rushes in to steal meat, quick dry hissing snarl, no music", .9, 0, -14, 3),
+ "moscho_yelp": ("a dog sized reptile like animal yelping and hissing as it is bitten and runs away, short, no music", .8, 0, -13, 2),
+ "pareia_snort": ("a huge heavy armored plant eater lifting its head from the water and snorting, one wet deep breath, close, no music", 1.3, 0, -14, 3),
+ "pareia_bellow": ("a huge armored prehistoric plant eater bellowing in anger before it charges, very deep and rough, outdoors, no music", 1.8, 0, -10, 2),
  "branch_creak": ("a living tree branch as thick as an arm bending slowly under a heavy weight, wood fibres creaking and groaning, close, no music", 1.6, 0, -18, 3),
  "branch_crack": ("a thick tree branch cracking loudly and breaking off, then crashing down through leaves, close, no music", 2.4, 0, -11, 2),
  "ape_grip": ("a strong bare hand slapping on to tree bark and gripping it, one short dry sound, a little leaf rustle", .5, 0, -22, 3),

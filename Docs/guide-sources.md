@@ -173,6 +173,102 @@ Lines marked *(the game)* describe what the game itself adds or leaves open, so 
 2. [Giant dragonflies of the coal forests (The Conversation, 2018)](https://theconversation.com/are-the-paleozoic-eras-giant-dragonflies-still-among-us-102384)
 3. [Oxygen and giant insects (EurekAlert, 2026)](https://www.eurekalert.org/news-releases/1121268)
 
+## Inostrancevia
+
+**What we know**
+
+- Two skeletons were found in South Africa in 2010 and 2011. In 2023 they were described as a new species. [1]
+- Before that, this kind of animal was known only from Russia. [2]
+- It was about as big as a tiger and had long sabre teeth. [2]
+- It died out in the largest mass extinction known. [3]
+
+**Best guesses**
+
+- It probably moved to South Africa after the older top hunters there had died out. [2]
+- It probably hunted from hiding and killed with slashing bites. Its bite was too weak to crush bone. [4]
+- Its skin may have been like that of an elephant or a rhinoceros. Nobody knows if it had any hair. [2]
+
+**Made up for the game**
+
+- Its stripes and colours are our choice. *(the game)*
+- Calling each other and sheltering from a storm together are invented. Nobody knows if it lived alone or in groups. *(the game)*
+- Poisonous water after the forests died is known from Australia. In South Africa it is our idea. [5]
+
+1. [The description of Inostrancevia africana (Current Biology, 2023)](https://ui.adsabs.harvard.edu/abs/2023CBio...33E2283K)
+2. [A saber-toothed top predator from South Africa (Field Museum, 2023)](https://www.fieldmuseum.org/about/press/fossils-of-a-saber-toothed-top-predator-reveal-a-scramble-for-dominance)
+3. [New sabre-toothed species and the largest extinction (Natural History Museum, 2023)](https://www.nhm.ac.uk/discover/news/2023/may/new-sabre-toothed-species-reveals-unprecedented-impact-largest-ever-extinction.html)
+4. [Inostrancevia (Wikipedia, with its sources)](https://en.wikipedia.org/wiki/Inostrancevia)
+5. [Poisonous blooms after the forests died (Nature Communications, 2021)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8448769/)
+
+## Daptocephalus
+
+**What we know**
+
+- It lived in South Africa just before the largest mass extinction known. [1]
+- So many of its fossils are found that a layer of rock is named after it. [2]
+- Animals of its group had a horny beak and usually two tusks. [3]
+
+**Best guesses**
+
+- It probably ate plants, like the rest of its group. [3]
+- Its relatives may have dug up roots with their tusks, or used them to show off. [4]
+
+**Made up for the game**
+
+- Living in a herd and striking back with the tusks are invented. *(the game)*
+- Being hunted by Inostrancevia is our idea. Both lived in the same country at about the same time. *(the game)*
+- Its wrinkled, reddish skin is our choice. *(the game)*
+
+1. [Daptocephalus (Wikipedia, with its sources)](https://en.wikipedia.org/wiki/Daptocephalus)
+2. [The Daptocephalus rock layer (Wikipedia, with its sources)](https://en.wikipedia.org/wiki/Daptocephalus_Assemblage_Zone)
+3. [Dicynodonts (Wikipedia, with its sources)](https://en.wikipedia.org/wiki/Dicynodont)
+4. [Dicynodon (Wikipedia, with its sources)](https://en.wikipedia.org/wiki/Dicynodon)
+
+## Pareiasaurus
+
+**What we know**
+
+- Plates of bone grew inside its skin. [1]
+- Its skull was wide and covered with bony knobs. [2]
+- Its teeth were shaped like leaves with many points, good for cutting plants. [2]
+
+**Best guesses**
+
+- Some researchers think animals like it spent much time in water. Most think they lived on land. [1]
+- The bony plates may have protected it from hunters. *(our reading, no source states it)*
+- It may have met Inostrancevia, but no find proves it. *(our reading, no source states it)*
+
+**Made up for the game**
+
+- Guarding a waterhole and charging are invented. *(the game)*
+- Its colour and its voice are our choice. *(the game)*
+
+1. [Pareiasaurs (Wikipedia, with its sources)](https://en.wikipedia.org/wiki/Pareiasaur)
+2. [Pareiasaurus (Wikipedia, with its sources)](https://en.wikipedia.org/wiki/Pareiasaurus)
+
+## Moschorhinus
+
+**What we know**
+
+- It is the only large meat eater known from South Africa both before and after the great extinction. [1]
+- It had strong sabre teeth, a short, broad snout and a very sturdy body. [2]
+- Those that lived after the extinction had smaller skulls. [3]
+
+**Best guesses**
+
+- After the extinction it probably became the top hunter for a short time. [4]
+- It may have grown up faster in the hard times after the extinction. [3]
+
+**Made up for the game**
+
+- Stealing meat, and coming in twos, are invented. *(the game)*
+- Its colour, its skin and its voice are our choice. *(the game)*
+
+1. [A study of its skeleton (EurekAlert, 2024)](https://www.eurekalert.org/news-releases/1059196)
+2. [The stocky survivor of the Karoo (University of the Witwatersrand, 2024)](https://www.wits.ac.za/news/latest-news/research-news/2024/2024-10/moschorhinus-kitchingi-the-ancient-stocky-survivor-of-the-karoo.html)
+3. [Its size before and after the extinction (Paleobiology, 2013)](https://www.cambridge.org/core/product/identifier/S0094837300001184/type/journal_article)
+4. [New sabre-toothed species and the largest extinction (Natural History Museum, 2023)](https://www.nhm.ac.uk/discover/news/2023/may/new-sabre-toothed-species-reveals-unprecedented-impact-largest-ever-extinction.html)
+
 ## Thrinaxodon
 
 **What we know**

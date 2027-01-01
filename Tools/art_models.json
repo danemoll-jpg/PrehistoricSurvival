@@ -168,5 +168,45 @@
   "image": "c_dendrerpeton",
   "tris": 45000,
   "tex": "4k"
+ },
+ "c_inostrancevia": {
+  "image": "c_inostrancevia",
+  "tris": 45000,
+  "tex": "4k"
+ },
+ "c_daptocephalus": {
+  "image": "c_daptocephalus",
+  "tris": 45000,
+  "tex": "4k"
+ },
+ "c_pareiasaurus": {
+  "image": "c_pareiasaurus",
+  "tris": 45000,
+  "tex": "4k"
+ },
+ "c_moschorhinus": {
+  "image": "c_moschorhinus",
+  "tris": 45000,
+  "tex": "4k"
+ },
+ "c_haikouichthys": {
+  "image": "c_haikouichthys",
+  "tris": 30000,
+  "tex": "4k"
+ },
+ "c_innovatiocaris": {
+  "image": "c_innovatiocaris",
+  "tris": 60000,
+  "tex": "4k"
+ },
+ "c_eoredlichia": {
+  "image": "c_eoredlichia",
+  "tris": 45000,
+  "tex": "4k"
+ },
+ "c_hallucigenia": {
+  "image": "c_hallucigenia_seven",
+  "tris": 45000,
+  "tex": "4k"
  }
 }

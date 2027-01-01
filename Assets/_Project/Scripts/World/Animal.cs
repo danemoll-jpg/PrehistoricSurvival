@@ -7,7 +7,7 @@ namespace Prehistoric
     // the spine, neck and tail follow. Works for four legs, two legs, and the player's own forepaws.
     public sealed class Animal : MonoBehaviour
     {
-        public float speed, stride, crouch; public bool airborne, own; public float strideLength = 3f, lift = .35f; public Vector3? lookAt; public float jawOpen, lunge; public float turn; /* 0..1 a walking whale in the water: the back rolls up and down, the feet paddle */ public float swim; /* how much the back bends from side to side with every step, in degrees: lizards, salamanders */ public float wriggle;
+        public float speed, stride, crouch; public bool airborne, own; public float strideLength = 3f, lift = .35f; public Vector3? lookAt; public float jawOpen, lunge; /* for mouths that were modelled open: how far to close them */ public float jawRest; public float turn; /* 0..1 a walking whale in the water: the back rolls up and down, the feet paddle */ public float swim; /* how much the back bends from side to side with every step, in degrees: lizards, salamanders */ public float wriggle;
         public System.Action<Vector3> FootDown;
         sealed class Leg { public Transform a, b, c, d; public float l1, l2, phase; public Vector3 rest, plant; public Quaternion cRest; public bool fore, up; }
         readonly List<Leg> legs = new List<Leg>(); readonly Dictionary<string, Transform> t = new Dictionary<string, Transform>(); readonly Dictionary<Transform, (Vector3 p, Quaternion q)> rest = new Dictionary<Transform, (Vector3, Quaternion)>();
@@ -54,7 +54,7 @@ namespace Prehistoric
                 foot += up * (raise * lift * sc); Reach(l, foot, l.fore ? -fwd : biped ? fwd : fwd); var tilt = Quaternion.FromToRotation(up, n) * Quaternion.AngleAxis(raise * (l.fore ? 48 : biped ? 30 : 35), right); l.c.rotation = tilt * transform.rotation * l.cRest;
                 if (biped && l.d) l.d.Rotate(right, -raise * 10, Space.World);
             }
-            var jaw = Bone("jaw"); if (jaw) jaw.Rotate(right, jawOpen * 30, Space.World);
+            var jaw = Bone("jaw"); if (jaw) jaw.Rotate(right, (jawOpen + jawRest) * 30, Space.World);
         }
         Vector3 headDir; static readonly (string, float)[] Back = { ("spine", -.7f), ("chest", -1.4f), ("tail1", .5f), ("tail2", 1.1f), ("tail3", 1.7f), ("tail4", 2.3f) };
         static void Reach(Leg l, Vector3 target, Vector3 pole)

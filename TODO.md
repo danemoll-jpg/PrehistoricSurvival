@@ -1,5 +1,15 @@
 # Active plan: Primal Legacy
 
+## Round 27 (version 0.27.0): the gorgonopsian chapter (2027-01-01)
+Dan made four pictures: Inostrancevia africana, Daptocephalus, Pareiasaurus, Moschorhinus. Tested by the test player from beginning to end, never played by hand.
+- South Africa 252 million years ago, just before the burrower chapter. Five parts (`GorgonRules.D.step`): creep up to the herd, one bite, back away from the tusks and follow the blood; eat and keep two Moschorhinus away (snap, growl); cross the hot river bed from shade to shade, past a pool of rotten water; drink beside the Pareiasaurus while its head is down; find the other one of your kind in the dust storm, with trees falling. Ending: both lie under the bank, and a Thrinaxodon comes out of its burrow. Losing restarts only that part.
+- Code: `World/GorgonLand, Beaks, Beak, Robber, Shield, GorgonAir, Topple`, `Game/GorgonRules, GorgonHud, GorgonCheck`, `Editor/GorgonBuilder.cs` (`WorldBuilder.GorgonMake` everything, `GorgonAgain` without trees and ground). You are `Player/Prowler.cs`.
+- Plants: no flowering plants or grass then. Own leaves from `Tools/make_gondwana_leaves.py`: Glossopteris, horsetails. `Bed.shader` has `_Steep` for steep banks.
+- `Animal.jawRest`: how far a jaw hangs open at rest (sabre teeth need room).
+- Test: `-chapter gorgon`, `-part views|photo|hunt|keep|heat|water|storm|end|clumsy|whole`. `whole` must run alone. About four minutes.
+- To watch when Dan plays: whether backing off after the bite is clear, whether the water part is too easy.
+- Next: the Cambrian chapter (pictures are here). Later list: Jurassic glider, Megalodon seas, VR.
+
 ## Round 26 (version 0.26.0): polish of the six newest chapters (2027-01-01)
 Dan: "after this update lets keep adding". While the next chapters wait for pictures: pacing, fairness and rough spots of T. rex, coal swamp, owl, Basilosaurus, mammoth and cave lion. Tested by the test player, never played by hand.
 - Owl, second night: two meals instead of three, and a new part. One of the young falls out of the nest (`OwlYoung.M`), you find it by its call, it hops to the tree and climbs home while the Vulpavus climbs after it (`OwlRaider.after`). Losing it costs nothing: it flutters down and tries again, and after two slips nobody follows it. The Vulpavus needs 2 strikes instead of 3, twice.
