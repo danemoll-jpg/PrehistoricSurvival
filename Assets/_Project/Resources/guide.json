@@ -1235,6 +1235,171 @@
    ]
   },
   {
+   "id": "megalodon",
+   "name": "Megalodon",
+   "kind": "The biggest hunting shark that ever lived. Its full name is Otodus megalodon",
+   "when": "About 20 to 3.6 million years ago",
+   "where": "Warm and mild seas all over the world",
+   "size": "Up to about 24 metres (80 feet) long in one study from 2025. Other researchers doubt that number. You are 16 metres (52 feet) long in the game",
+   "known": [
+    "Nobody has found a whole one. What we have are teeth, scales and parts of the backbone.",
+    "Its body was warmer than the water around it, by about 7 degrees Celsius (13 degrees Fahrenheit) on average.",
+    "Bones of a small whale and of a seal from Peru carry its bite marks."
+   ],
+   "guessed": [
+    "It may have been slimmer than people used to draw it, more like a lemon shark than a great white shark.",
+    "Its young were probably already about 3.6 to 4 metres (12 to 13 feet) long when they were born.",
+    "Many small teeth in one place in Panama may mean that the young grew up in shallow bays. It is not proven.",
+    "We do not know if it killed the animals with its bite marks, or found them dead."
+   ],
+   "madeUp": [
+    "A big shark that hunts the young in the bay is our idea.",
+    "Leaping out of the water with a whale in its jaws is invented. Great white sharks do it with seals.",
+    "Nobody knows where it gave birth, or how many young it had. Three, in the bay where it was born, is our story.",
+    "Its colours are a guess."
+   ],
+   "sources": [
+    {
+     "title": "A new look at the size and shape of megalodon (DePaul University, 2025)",
+     "url": "https://www.depaul.edu/news/megalodon-study-2025"
+    },
+    {
+     "title": "Megalodon was partly warm-blooded (PNAS, 2023)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10318976"
+    },
+    {
+     "title": "Bite marks of megalodon on bones from Peru (Collareta and others, 2017)",
+     "url": "https://boa.unimib.it/handle/10281/151854"
+    },
+    {
+     "title": "Megalodon may have been bigger and slimmer (National Geographic, 2025)",
+     "url": "https://www.nationalgeographic.com/science/article/megalodon-shark-bigger-size-slim-fossil"
+    },
+    {
+     "title": "A possible nursery of megalodon in Panama (PLoS ONE, 2010)",
+     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2866656/"
+    },
+    {
+     "title": "What the giant shark ate, and why it may have died out (Phys.org, 2017)",
+     "url": "https://phys.org/news/2017-01-giant-ancient-shark-extinct-due.html"
+    }
+   ]
+  },
+  {
+   "id": "piscobalaena",
+   "name": "Piscobalaena",
+   "kind": "A small whale that filtered its food out of the water with baleen",
+   "when": "At the end of the Miocene, roughly 7 million years ago. Books give different ages",
+   "where": "Peru",
+   "size": "Very small for a baleen whale. In the game it is about 3.6 metres (12 feet) long",
+   "known": [
+    "It was described in 1981 from a skull found in the desert of Peru.",
+    "It belongs to the cetotheriids, a family of small baleen whales.",
+    "Some of its bones carry bite marks of megalodon."
+   ],
+   "guessed": [
+    "Megalodon may have liked small whales like this one. When they became rare, that may have helped to end the giant shark.",
+    "It probably fed on small animals in the water."
+   ],
+   "madeUp": [
+    "Three of them feeding together at the surface is our idea.",
+    "That they can not see you in the dark water below is a rule of the game.",
+    "Its colours are a guess."
+   ],
+   "sources": [
+    {
+     "title": "Piscobalaena (Wikipedia, with its sources)",
+     "url": "https://en.wikipedia.org/wiki/Piscobalaena"
+    },
+    {
+     "title": "The anatomy of Piscobalaena (Geodiversitas, 2006)",
+     "url": "https://sciencepress.mnhn.fr/en/periodiques/geodiversitas/28/2/anatomie-et-affinites-de-piscobalaena-nana-cetacea-mysticeti-un-cetotheriidae-ss-du-pliocene-inferieur-du-perou"
+    },
+    {
+     "title": "Bite marks of megalodon on bones from Peru (Collareta and others, 2017)",
+     "url": "https://boa.unimib.it/handle/10281/151854"
+    },
+    {
+     "title": "What the giant shark ate, and why it may have died out (Phys.org, 2017)",
+     "url": "https://phys.org/news/2017-01-giant-ancient-shark-extinct-due.html"
+    }
+   ]
+  },
+  {
+   "id": "livyatan",
+   "name": "Livyatan",
+   "kind": "A hunting sperm whale with huge teeth in both jaws",
+   "when": "About 9.9 to 8.9 million years ago",
+   "where": "Peru",
+   "size": "About 13 to 16 metres (43 to 52 feet) long, worked out from its skull",
+   "known": [
+    "Its skull is about three metres (10 feet) long.",
+    "Its biggest tooth is more than 36 centimetres (14 inches) long. No other known animal had bigger teeth for biting.",
+    "Unlike the sperm whales of today, it had big teeth in the upper jaw too."
+   ],
+   "guessed": [
+    "It probably hunted baleen whales of middle size.",
+    "Only its skull, jaws and teeth are known, so the shape of its body is a guess.",
+    "It had a large organ in its head. It may have used it to find its way with sound, as sperm whales do today."
+   ],
+   "madeUp": [
+    "That it fought with megalodon is our story. No fossil shows it.",
+    "It comes from older rocks in Peru than the bones with the bite marks. We put them together in one sea.",
+    "Clicks that get faster before it attacks are invented, after the sperm whales of today.",
+    "Its dark skin and its scars are a guess."
+   ],
+   "sources": [
+    {
+     "title": "The description of Livyatan (Nature, 2010)",
+     "url": "https://www.nature.com/articles/nature09067"
+    },
+    {
+     "title": "Livyatan (Wikipedia, with its sources)",
+     "url": "https://en.wikipedia.org/wiki/Livyatan"
+    },
+    {
+     "title": "The sperm whale that killed other whales (Discover Magazine)",
+     "url": "https://www.discovermagazine.com/behold-leviathan-livyatan-the-sperm-whale-that-killed-other-whales-1245"
+    }
+   ]
+  },
+  {
+   "id": "piscophoca",
+   "name": "Piscophoca",
+   "kind": "A seal, related to the seals that live in the Antarctic today",
+   "when": "About 7 to 5 million years ago",
+   "where": "Peru and Chile",
+   "size": "A medium-sized to large seal. In the game it is about two metres (6.5 feet) long",
+   "known": [
+    "It was described in 1981 and named after the Pisco rocks in Peru.",
+    "Bones of it were also found in Chile.",
+    "The shoulder bone of a seal much like it carries a bite mark of megalodon."
+   ],
+   "guessed": [
+    "It probably hunted in the sea and rested on land, as seals do today.",
+    "Its closest relatives were other seals from the same coast."
+   ],
+   "madeUp": [
+    "How long it can hold its breath in the game is a rule of ours. Real seals can stay down much longer.",
+    "It lived later than Livyatan. We put them in the same sea.",
+    "Its spots are a guess."
+   ],
+   "sources": [
+    {
+     "title": "Piscophoca (Wikipedia, with its sources)",
+     "url": "https://en.wikipedia.org/wiki/Piscophoca"
+    },
+    {
+     "title": "Bite marks of megalodon on bones from Peru (Collareta and others, 2017)",
+     "url": "https://boa.unimib.it/handle/10281/151854"
+    },
+    {
+     "title": "Seals of the Pisco Formation (Geodiversitas, 2024)",
+     "url": "https://sciencepress.mnhn.fr/sites/default/files/articles/hd/g2024v46a3-pdfa.pdf"
+    }
+   ]
+  },
+  {
    "id": "ekembo",
    "name": "Ekembo",
    "kind": "One of the early apes",

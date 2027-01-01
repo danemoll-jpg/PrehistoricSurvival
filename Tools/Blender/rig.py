@@ -245,6 +245,25 @@ A.update({
        ('tail1','hips',(.17,-.02),(.42,-.03)),('tail2','tail1',(.42,-.03),(.68,-.04)),('tail3','tail2',(.68,-.04),(.94,-.03))],
   pair=stilts()),
 })
+# Peru, 9 million years ago: both big mouths are open in their pictures already. The shark's side fins have bones of their own name, so that they are not taken for legs
+A.update({
+ 'megalodon':dict(src='c_megalodon',length=160,jaw=dict(hinge=(-.760,-.050),front=(-.875,-.072),have=True),
+  mid=[('hips',None,(.06,-.02),(-.12,-.02)),('spine','hips',(-.12,-.02),(-.30,-.02)),('chest','spine',(-.30,-.02),(-.48,-.02)),('neck','chest',(-.48,-.02),(-.66,-.01)),('head','neck',(-.66,-.01),(-.94,.01)),
+       ('tail1','hips',(.10,-.01),(.26,.0)),('tail2','tail1',(.26,.0),(.41,.01)),('tail3','tail2',(.41,.01),(.54,.015)),('tail4','tail3',(.54,.015),(.66,.02)),('tail5','tail4',(.66,.02),(.86,.04))],
+  pair=[('fin1','chest',(.13,-.41,-.10),(.32,-.39,-.17)),('fin2','fin1',(.32,-.39,-.17),(.58,-.36,-.28))]),
+ 'livyatan':dict(src='c_livyatan',length=145,jaw=dict(hinge=(-.690,.006),front=(-.925,-.022),have=True),
+  mid=[('hips',None,(.16,.06),(-.04,.05)),('spine','hips',(-.04,.05),(-.22,.05)),('chest','spine',(-.22,.05),(-.42,.06)),('neck','chest',(-.42,.06),(-.58,.07)),('head','neck',(-.58,.07),(-.94,.12)),
+       ('tail1','hips',(.20,.08),(.36,.11)),('tail2','tail1',(.36,.11),(.50,.12)),('tail3','tail2',(.50,.12),(.63,.125)),('tail4','tail3',(.63,.125),(.79,.13)),('tail5','tail4',(.79,.13),(.94,.19))],
+  pair=[('armU','chest',(.22,-.28,-.06),(.34,-.265,-.14)),('armL','armU',(.34,-.265,-.14),(.46,-.25,-.22)),('hand','armL',(.46,-.25,-.22),(.61,-.25,-.31))]),
+ 'piscobalaena':dict(src='c_piscobalaena',length=36,
+  mid=[('hips',None,(.20,.09),(.0,.08)),('spine','hips',(.0,.08),(-.20,.07)),('chest','spine',(-.20,.07),(-.40,.05)),('neck','chest',(-.40,.05),(-.56,.03)),('head','neck',(-.56,.03),(-.94,-.02)),
+       ('tail1','hips',(.24,.10),(.40,.12)),('tail2','tail1',(.40,.12),(.55,.13)),('tail3','tail2',(.55,.13),(.69,.15)),('tail4','tail3',(.69,.15),(.84,.18)),('tail5','tail4',(.84,.18),(.95,.24))],
+  pair=[('armU','chest',(.16,-.28,-.03),(.26,-.255,-.10)),('armL','armU',(.26,-.255,-.10),(.36,-.23,-.17)),('hand','armL',(.36,-.23,-.17),(.47,-.21,-.25))]),
+ 'piscophoca':dict(src='c_piscophoca',length=20,
+  mid=[('hips',None,(.20,.03),(.0,.03)),('spine','hips',(.0,.03),(-.20,.04)),('chest','spine',(-.20,.04),(-.42,.05)),('neck','chest',(-.42,.05),(-.64,.12)),('head','neck',(-.64,.12),(-.93,.14)),
+       ('tail1','hips',(.24,.03),(.38,.02)),('tail2','tail1',(.38,.02),(.52,.01)),('tail3','tail2',(.52,.01),(.66,.01)),('tail4','tail3',(.66,.01),(.94,.01))],
+  pair=[('armU','chest',(.19,-.49,-.04),(.30,-.49,-.10)),('armL','armU',(.30,-.49,-.10),(.42,-.49,-.17)),('hand','armL',(.42,-.49,-.17),(.57,-.49,-.25))]),
+})
 def mouth(ob,j):
     """Cuts the lower jaw free along the line of the lips, closes both halves with gum and sets teeth. Material slots: 0 skin, 1 gum, 2 teeth. Returns {vertex: weight of the jaw}."""
     import bmesh; hy,hz=j['hinge']; fy,fz=j['front']; b=bmesh.new(); b.from_mesh(ob.data); d=Vector((0,fy-hy,fz-hz)).normalized(); up=Vector((0,-d.z,d.y)); up=up if up.z>0 else -up; at=Vector((0,hy,hz)); above=lambda c:(c-at).dot(up)

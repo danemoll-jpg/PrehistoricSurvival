@@ -1,5 +1,13 @@
 # Active plan: Primal Legacy
 
+## Round 29 (version 0.29.0): the megalodon chapter (2027-01-01)
+Dan: "I really want all three of these things. The glider, Megaladon and VR. Do the two new levels first". He made four pictures: megalodon, Piscobalaena, Livyatan, Piscophoca. Tested by the test player from beginning to end, never played by hand.
+- Peru, 9 million years ago, on the way back to the sea after the Basilosaurus. Seven parts (`MegaRules.D.step` 0-6): newborn in a bay, feel two rays under the sand; three more while a big shark hunts you, with clefts to hide in; grown, take two seals when they have to breathe; follow a smell; strike a small whale from far below and leap; eat while Livyatan rams and has to breathe; back to the bay, where your own young are born. Ending: a tooth sinks, and lies in the desert. Losing restarts only that part.
+- 1 unit = 10 cm. You are `Player/Fluke.cs` with `shark` (no breath, tail from side to side). Code: `World/MegaLand, Stinger` (rays), `Prowl` (big shark), `Seal, Baleen` (small whales), `Levi, Scent`, `Game/MegaRules, MegaHud, MegaCheck`, `Editor/MegaBuilder.cs` (`WorldBuilder.MegaMake` everything, `MegaAgain` without sea floor and rocks).
+- Test: `-chapter mega`, `-part views|photo|rays|hide|seals|smell|strike|levi|end|whole`. `whole` must run alone. About five and a half minutes.
+- To watch when Dan plays: whether the strike from below is clear, whether the clicks are enough warning of Livyatan.
+- Next: the glider of the Jurassic (pictures are here), then VR for the Quest 3.
+
 ## Round 28 (version 0.28.0): the Cambrian chapter (2027-01-01)
 Dan made four pictures: Haikouichthys, Innovatiocaris, Eoredlichia, Hallucigenia. Tested by the test player from beginning to end, never played by hand.
 - The sea at Chengjiang (China) 518 million years ago, between the cell and the walking fish; the cell chapter now leads into it. Five parts (`DawnRules.D.step`): eat with the others; hide from the hunter between sponges and cross from thicket to thicket; follow a trilobite in its cloud of mud; let the hunter strike into the spines of Hallucigenia three times; swim up and away from a mud slide. Ending: the fossil in the yellow stone. Losing restarts only that part.

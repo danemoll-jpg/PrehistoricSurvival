@@ -208,5 +208,45 @@
   "image": "c_hallucigenia_seven",
   "tris": 45000,
   "tex": "4k"
+ },
+ "c_megalodon": {
+  "image": "c_megalodon",
+  "tris": 45000,
+  "tex": "4k"
+ },
+ "c_piscobalaena": {
+  "image": "c_piscobalaena",
+  "tris": 45000,
+  "tex": "4k"
+ },
+ "c_livyatan": {
+  "image": "c_livyatan",
+  "tris": 45000,
+  "tex": "4k"
+ },
+ "c_piscophoca": {
+  "image": "c_piscophoca",
+  "tris": 45000,
+  "tex": "4k"
+ },
+ "c_maiopatagium": {
+  "image": "c_maiopatagium",
+  "tris": 45000,
+  "tex": "4k"
+ },
+ "c_anchiornis": {
+  "image": "c_anchiornis",
+  "tris": 45000,
+  "tex": "4k"
+ },
+ "c_darwinopterus": {
+  "image": "c_darwinopterus",
+  "tris": 45000,
+  "tex": "4k"
+ },
+ "c_yi_qi": {
+  "image": "c_yi_qi",
+  "tris": 45000,
+  "tex": "4k"
  }
 }

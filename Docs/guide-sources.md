@@ -796,6 +796,107 @@ Lines marked *(the game)* describe what the game itself adds or leaves open, so 
 2. [Basilosaurus (New York Institute of Technology)](https://www.nyit.edu/?p=4478)
 3. [The Valley of the Whales (Live Science)](https://www.livescience.com/planet-earth/whale-valley-the-whale-graveyard-in-the-sahara-desert-that-shows-they-once-had-feet-and-toes)
 
+## Megalodon
+
+**What we know**
+
+- Nobody has found a whole one. What we have are teeth, scales and parts of the backbone. [1]
+- Its body was warmer than the water around it, by about 7 degrees Celsius (13 degrees Fahrenheit) on average. [2]
+- Bones of a small whale and of a seal from Peru carry its bite marks. [3]
+
+**Best guesses**
+
+- It may have been slimmer than people used to draw it, more like a lemon shark than a great white shark. [1]
+- Its young were probably already about 3.6 to 4 metres (12 to 13 feet) long when they were born. [4]
+- Many small teeth in one place in Panama may mean that the young grew up in shallow bays. It is not proven. [5]
+- We do not know if it killed the animals with its bite marks, or found them dead. [6]
+
+**Made up for the game**
+
+- A big shark that hunts the young in the bay is our idea. *(the game)*
+- Leaping out of the water with a whale in its jaws is invented. Great white sharks do it with seals. *(the game)*
+- Nobody knows where it gave birth, or how many young it had. Three, in the bay where it was born, is our story. *(the game)*
+- Its colours are a guess. *(the game)*
+
+1. [A new look at the size and shape of megalodon (DePaul University, 2025)](https://www.depaul.edu/news/megalodon-study-2025)
+2. [Megalodon was partly warm-blooded (PNAS, 2023)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10318976)
+3. [Bite marks of megalodon on bones from Peru (Collareta and others, 2017)](https://boa.unimib.it/handle/10281/151854)
+4. [Megalodon may have been bigger and slimmer (National Geographic, 2025)](https://www.nationalgeographic.com/science/article/megalodon-shark-bigger-size-slim-fossil)
+5. [A possible nursery of megalodon in Panama (PLoS ONE, 2010)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2866656/)
+6. [What the giant shark ate, and why it may have died out (Phys.org, 2017)](https://phys.org/news/2017-01-giant-ancient-shark-extinct-due.html)
+
+## Piscobalaena
+
+**What we know**
+
+- It was described in 1981 from a skull found in the desert of Peru. [1]
+- It belongs to the cetotheriids, a family of small baleen whales. [2]
+- Some of its bones carry bite marks of megalodon. [3]
+
+**Best guesses**
+
+- Megalodon may have liked small whales like this one. When they became rare, that may have helped to end the giant shark. [4]
+- It probably fed on small animals in the water. *(our reading, no source states it)*
+
+**Made up for the game**
+
+- Three of them feeding together at the surface is our idea. *(the game)*
+- That they can not see you in the dark water below is a rule of the game. *(the game)*
+- Its colours are a guess. *(the game)*
+
+1. [Piscobalaena (Wikipedia, with its sources)](https://en.wikipedia.org/wiki/Piscobalaena)
+2. [The anatomy of Piscobalaena (Geodiversitas, 2006)](https://sciencepress.mnhn.fr/en/periodiques/geodiversitas/28/2/anatomie-et-affinites-de-piscobalaena-nana-cetacea-mysticeti-un-cetotheriidae-ss-du-pliocene-inferieur-du-perou)
+3. [Bite marks of megalodon on bones from Peru (Collareta and others, 2017)](https://boa.unimib.it/handle/10281/151854)
+4. [What the giant shark ate, and why it may have died out (Phys.org, 2017)](https://phys.org/news/2017-01-giant-ancient-shark-extinct-due.html)
+
+## Livyatan
+
+**What we know**
+
+- Its skull is about three metres (10 feet) long. [1]
+- Its biggest tooth is more than 36 centimetres (14 inches) long. No other known animal had bigger teeth for biting. [2]
+- Unlike the sperm whales of today, it had big teeth in the upper jaw too. [1]
+
+**Best guesses**
+
+- It probably hunted baleen whales of middle size. [1]
+- Only its skull, jaws and teeth are known, so the shape of its body is a guess. [2]
+- It had a large organ in its head. It may have used it to find its way with sound, as sperm whales do today. [3]
+
+**Made up for the game**
+
+- That it fought with megalodon is our story. No fossil shows it. *(the game)*
+- It comes from older rocks in Peru than the bones with the bite marks. We put them together in one sea. *(the game)*
+- Clicks that get faster before it attacks are invented, after the sperm whales of today. *(the game)*
+- Its dark skin and its scars are a guess. *(the game)*
+
+1. [The description of Livyatan (Nature, 2010)](https://www.nature.com/articles/nature09067)
+2. [Livyatan (Wikipedia, with its sources)](https://en.wikipedia.org/wiki/Livyatan)
+3. [The sperm whale that killed other whales (Discover Magazine)](https://www.discovermagazine.com/behold-leviathan-livyatan-the-sperm-whale-that-killed-other-whales-1245)
+
+## Piscophoca
+
+**What we know**
+
+- It was described in 1981 and named after the Pisco rocks in Peru. [1]
+- Bones of it were also found in Chile. [1]
+- The shoulder bone of a seal much like it carries a bite mark of megalodon. [2]
+
+**Best guesses**
+
+- It probably hunted in the sea and rested on land, as seals do today. *(our reading, no source states it)*
+- Its closest relatives were other seals from the same coast. [3]
+
+**Made up for the game**
+
+- How long it can hold its breath in the game is a rule of ours. Real seals can stay down much longer. *(the game)*
+- It lived later than Livyatan. We put them in the same sea. *(the game)*
+- Its spots are a guess. *(the game)*
+
+1. [Piscophoca (Wikipedia, with its sources)](https://en.wikipedia.org/wiki/Piscophoca)
+2. [Bite marks of megalodon on bones from Peru (Collareta and others, 2017)](https://boa.unimib.it/handle/10281/151854)
+3. [Seals of the Pisco Formation (Geodiversitas, 2024)](https://sciencepress.mnhn.fr/sites/default/files/articles/hd/g2024v46a3-pdfa.pdf)
+
 ## Ekembo
 
 **What we know**

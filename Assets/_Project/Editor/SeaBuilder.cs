@@ -16,7 +16,7 @@ namespace Prehistoric.EditorTools
         public const string SeaScene = "Assets/_Project/Scenes/Sea.unity"; const float SeaX = 1150; static readonly Vector2 SGap = new Vector2(200, 950); static Vector4[] sMeadows = new Vector4[0], sRocks = new Vector4[0];
         public static float SeaY(float x, float z)
         {
-            float c = z - 45 - Nz.N(x * .004f, 3, 1) * 90 - Nz.N(x * .017f, 7, 2) * 18, w = Nz.N(x * .0035f, 11, z * .0035f), f = Nz.N(x * .014f, 13, z * .014f), h;
+            if (mega) return MegaY(x, z); float c = z - 45 - Nz.N(x * .004f, 3, 1) * 90 - Nz.N(x * .017f, 7, 2) * 18, w = Nz.N(x * .0035f, 11, z * .0035f), f = Nz.N(x * .014f, 13, z * .014f), h;
             if (c < 0) h = Mathf.Min(26, -c * .075f + Mathf.Max(0, f) * -c * .05f); else h = -Mathf.Min(c * .26f, 60 + w * 16 + f * 5);
             float gap = SS(150, 60, Mathf.Abs(x - SGap.x)) * SS(700, 800, z); h = Mathf.Lerp(h, -88 + f * 5, gap); float rz = 950 + Nz.N(x * .005f, 21, 4) * 46, r = Mathf.Exp(-Mathf.Pow((z - rz) / 48, 2)); h = Mathf.Lerp(h, -21 + f * 6 + w * 5, r * (1 - gap)); 
             float o = SS(rz + 20, rz + 190, z); if (o > 0) h = Mathf.Lerp(h, Mathf.Lerp(-104, -146, Mathf.InverseLerp(1100, 2000, z)) + w * 34 + f * 11, o); float e = z - SeaLand.Edge - Nz.N(x * .004f, 31, 6) * 70; if (e > 0) h -= Mathf.Min(420, e * .75f + e * e * .001f); return h + Nz.N(x * .05f, 1, z * .05f) * 1.6f;
@@ -65,7 +65,7 @@ namespace Prehistoric.EditorTools
                 for (int z = 0; z <= k; z++) for (int x = 0; x <= n; x++)
                 {
                     float X = x0 + x * c, Z = z0 + z * c, y = SeaY(X, Z) - (hole ? 2 : 0), e = c * .5f; Vector3 nn = V(SeaY(X - e, Z) - SeaY(X + e, Z), 2 * e, SeaY(X, Z - e) - SeaY(X, Z + e)).normalized; float n1 = Nz.Fbm(V(X, 0, Z), .018f), n2 = Nz.Fbm(V(X, 40, Z), .010f), green = 0, stone = 0, vis = 1; foreach (var q in near) { float d = new Vector2(q.x - X, q.z - Z).magnitude; green = Mathf.Max(green, Mathf.Clamp01((q.w - d) / 16 + n1)); } foreach (var q in rk) { float d = new Vector2(q.x - X, q.z - Z).magnitude; stone = Mathf.Max(stone, Mathf.Clamp01(1.9f - d / q.w + n1)); vis = Mathf.Min(vis, Mathf.Clamp01(.35f + (d - q.w * .6f) / q.w)); }
-                    float outer = SS(1000, 1200, Z), gravel = Mathf.Clamp01(stone * .8f + n2 * 1.5f * outer + Mathf.Clamp01(1.2f - Mathf.Abs(Z - 950) / 60) * (.3f + n1)), rock = Mathf.Clamp01(outer * (n1 * 1.6f + n2) - .15f + (1 - nn.y) * 3 * outer); if (y > 2) { green = Mathf.Clamp01((y - 4) * .15f + n1); gravel *= .3f; }
+                    float outer = SS(1000, 1200, Z), gravel = Mathf.Clamp01(stone * .8f + n2 * 1.5f * outer + Mathf.Clamp01(1.2f - Mathf.Abs(Z - 950) / 60) * (.3f + n1)), rock = Mathf.Clamp01(outer * (n1 * 1.6f + n2) - .15f + (1 - nn.y) * 3 * outer); if (y > 2) { green = Mathf.Clamp01((y - 4) * .15f + n1); gravel *= .3f; } if (mega) { if (new Vector2(X - MHaul.x, Z - MHaul.y).magnitude < 160) rock = 1; green = y > -2 ? 0 : green * .8f; if (y > 2) rock = Mathf.Clamp01((1 - nn.y) * 2.6f + n1 * .5f - .25f); }
                     ix[x + z * (n + 1)] = m.Add(V(X, y, Z), nn, Vector3.right, Vector3.forward, V4(X, y, Z, 1), new Color(green * .55f, rock, gravel, vis));
                 }
                 for (int z = 0; z < k; z++) for (int x = 0; x < n; x++) { float X = x0 + (x + .5f) * c, Z = z0 + (z + .5f) * c; if (hole && Mathf.Abs(X) < SeaX - 20 && Z > -230 && Z < 3030) continue; m.Quad(ix[x + z * (n + 1)], ix[x + (z + 1) * (n + 1)], ix[x + 1 + (z + 1) * (n + 1)], ix[x + 1 + z * (n + 1)]); } Put(g, m.ToMesh(name), bedMat, !hole);

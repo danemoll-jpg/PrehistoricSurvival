@@ -82,4 +82,10 @@ Photorealistic full-body picture of a single adult Palaeoloxodon recki, a very l
 ## 15. The coal swamps: four pictures, all received and modelled 2026-12-31
 `c_hylonomus.png` (player, 20 cm), `c_arthropleura.png` (over 2 m), `c_griffinfly.png` (wingspan 65 cm), `c_dendrerpeton.png` (the hunter, 1 m).
 
+## 16. The megalodon sea: four pictures, all received and modelled 2027-01-01
+`c_megalodon.png` (you and the big shark), `c_piscobalaena.png`, `c_livyatan.png`, `c_piscophoca.png`.
+
+## 17. The Jurassic glider: five pictures, all received and modelled 2027-01-01
+`c_maiopatagium.png` (you, flat in the gliding position), `c_anchiornis.png`, `c_yi_qi.png`, `c_darwinopterus.png` (used), `c_darwinopterus_side.png` (second version, not used).
+
 Still wanted: 4 Lystrosaurus, 5 Broomistega, 6 Procolophon. The game works without them.
