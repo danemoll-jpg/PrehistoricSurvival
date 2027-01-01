@@ -29,6 +29,14 @@ namespace Prehistoric
         }
         /// <summary>How many units are one metre: 10, except where big animals live in a smaller measure.</summary>
         protected static float PerMetre = 10; protected static string Metres(float units) => units < 100 && PerMetre == 10 ? $"{units / 10:0.0} m" : $"{units / PerMetre:0} m";
+        (string animal, string name, string when, string head) who;
+        /// <summary>The top of the pause screen: which animal you are, when it lived, the name of the chapter; in the corner the version of the game.</summary>
+        protected void Who(float W, float H, float y)
+        {
+            if (who.animal == null) who = Title.Who(Chapters.AsCat ? "Cat" : UnityEngine.SceneManagement.SceneManager.GetActiveScene().name); if (who.animal == null) { Text(new Rect(W / 2 - 500, y, 1000, 60), "PRIMAL LEGACY", big, Cream); return; }
+            var a = mid.alignment; mid.alignment = TextAnchor.MiddleCenter; Text(new Rect(W / 2 - 700, y - 96, 1400, 60), "You are " + (who.animal == "A single cell" ? "a single cell" : who.animal), big, Cream); Text(new Rect(W / 2 - 700, y - 34, 1400, 40), $"{who.name}, {who.when}", mid, new Color(1, .84f, .52f)); Text(new Rect(W / 2 - 700, y + 6, 1400, 36), "Chapter: " + who.head, mid, new Color(.80f, .77f, .70f)); mid.alignment = a;
+            var b = small.alignment; small.alignment = TextAnchor.MiddleRight; Text(new Rect(W - 440, 22, 400, 32), "Primal Legacy " + GameVersion.Version, small, new Color(.7f, .68f, .62f)); small.alignment = b;
+        }
         protected void Box(Rect r, Color c, Texture2D t = null) { GUI.color = c; GUI.DrawTexture(r, t ? t : w); GUI.color = Color.white; }
         protected void Text(Rect r, string s, GUIStyle g, Color c) { g.normal.textColor = new Color(0, 0, 0, c.a * .3f); for (int i = 0; i < 8; i++) { var o = r; float a = i * .7854f, w = i % 2 == 0 ? 1.6f : 2.6f; o.x += Mathf.Cos(a) * w; o.y += Mathf.Sin(a) * w + .6f; GUI.Label(o, s, g); } g.normal.textColor = c; GUI.Label(r, s, g); }
         protected void Bar(float x, float y, float wd, float v, Color c, string n) { Box(new Rect(x, y, wd, 16), new Color(0, 0, 0, .45f)); Box(new Rect(x + 2, y + 2, (wd - 4) * Mathf.Clamp01(v), 12), c); Text(new Rect(x, y - 27, 200, 26), n, small, new Color(.96f, .92f, .82f, .9f)); }

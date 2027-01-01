@@ -22,13 +22,13 @@ namespace Prehistoric
         {
             float dt = Mathf.Min(Time.unscaledDeltaTime, .1f); swell -= dt; bool page = now == "m_title", still = Time.timeScale == 0; float want = page ? 1 : still ? .5f : swell > 0 ? .8f : .42f; if (heart && !page && !still) want *= 1 - .85f * Mathf.Clamp01(heart.volume * 1.6f); level = Mathf.MoveTowards(level, want, dt * (want < level ? .5f : .16f)); float v = Volume / 10f; src[on].volume = level * Mathf.Pow(v, 1.5f); var o = src[1 - on]; if (o.isPlaying && (o.volume = Mathf.MoveTowards(o.volume, 0, dt * .5f)) <= 0) o.Stop();
             if (Time.realtimeSinceStartup - was > 8 && src[on].clip) { low = Mathf.Min(low, level); high = Mathf.Max(high, level); }
-            shown -= dt; if (!still && !page) return; int d = page ? Pad.Bump : Pad.Level; if (d == 0) return; Volume += d; shown = 3; Sfx.Play("pickup", .3f);
+            shown -= dt; if (!still && !page || Guide.Up) return; int d = page ? Pad.Bump : Pad.Level; if (d == 0) return; Volume += d; shown = 3; Sfx.Play("pickup", .3f);
         }
         /// <summary>For the tests, which are silent: which song played, for how long, how soft and how loud (0..1, before the player's own volume).</summary>
         void Report() { if (now != null && GameArgs.Has("-psCheck")) Debug.Log($"[Music] {now}: {(src[on].clip ? $"{src[on].clip.length:0} s long, {(src[on].isPlaying ? "playing" : "STOPPED")} at {src[on].time:0} s, level {low:0.00} to {high:0.00}" : "missing")}, on for {Time.realtimeSinceStartup - was:0} s"); } float was, low = 9, high; void OnApplicationQuit() => Report();
         void OnGUI()
         {
-            GUI.depth = -5; /* always, or the first page is drawn over it */ if (Off || Event.current.type != EventType.Repaint || !(Time.timeScale == 0 || now == "m_title")) return; float W = Begin(); bool page = now == "m_title"; float x = page ? W - 330 : W / 2 - 150, y = page ? 26 : 1008; var c = shown > 0 ? new Color(1, .86f, .5f) : new Color(.8f, .77f, .68f); small.alignment = TextAnchor.MiddleLeft; Text(new Rect(x - 5, y, 90, 34), "Music", small, c); for (int i = 0; i < 10; i++) Box(new Rect(x + 78 + i * 14, y + 8, 9, 18), i < Volume ? c : new Color(0, 0, 0, .5f)); Text(new Rect(x + 226, y, 200, 34), page ? Pad.N("LB  RB", "-  +") : Pad.N("D-pad", "Up, down"), small, new Color(.8f, .77f, .68f, .8f));
+            GUI.depth = -5; /* always, or the first page is drawn over it */ if (Off || Guide.Up || Event.current.type != EventType.Repaint || !(Time.timeScale == 0 || now == "m_title")) return; float W = Begin(); bool page = now == "m_title"; float x = page ? W - 330 : W / 2 - 150, y = page ? 26 : 1008; var c = shown > 0 ? new Color(1, .86f, .5f) : new Color(.8f, .77f, .68f); small.alignment = TextAnchor.MiddleLeft; Text(new Rect(x - 5, y, 90, 34), "Music", small, c); for (int i = 0; i < 10; i++) Box(new Rect(x + 78 + i * 14, y + 8, 9, 18), i < Volume ? c : new Color(0, 0, 0, .5f)); Text(new Rect(x + 226, y, 200, 34), page ? Pad.N("LB  RB", "-  +") : Pad.N("D-pad", "Up, down"), small, new Color(.8f, .77f, .68f, .8f));
         }
             }
 }

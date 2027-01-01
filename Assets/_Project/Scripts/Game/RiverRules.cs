@@ -41,7 +41,7 @@ namespace Prehistoric
 
         void Update()
         {
-            if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused) Save(); } if (Paused) { if (Pad.Quit) { Paused = false; Chapters.Open(null); } return; }
+            if (Guide.Over(Paused)) return; if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused) Save(); } if (Paused) { if (Pad.Quit) { Paused = false; Chapters.Open(null); } return; }
             float dt = Time.deltaTime; NoteT -= dt; HurtT -= dt * 1.2f; hurtWait -= dt; splash -= dt; gulp -= dt; if (rumble > 0 && (rumble -= dt) <= 0) Pad.Rumble(0, 0); Sounds(dt); D.day = Mathf.Max(D.day, Daylight.I.day);
             if (Ending) { End(dt); return; } if (Card != null && (cardT -= dt) < 0) { Card = null; if (Dead) Again(); } Black = Mathf.MoveTowards(Black, Dead && cardT < 5 || Resting && restT > .3f ? 1 : 0, dt * .8f); if (Dead) return; if (Resting) { Rest(dt); return; }
             D.food = Mathf.Max(0, D.food - dt * (P.Running ? 2.3f : P.Speed > 1 ? 1.3f : .8f) / 430f); if (D.food <= 0) Drain(dt / 70f, "You starved."); 

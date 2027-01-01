@@ -60,7 +60,7 @@ namespace Prehistoric
 
         void Update()
         {
-            if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused && !Scene) Save(); } if (Paused) { if (Pad.Quit) { Paused = false; Chapters.Open(null); } return; }
+            if (Guide.Over(Paused)) return; if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused && !Scene) Save(); } if (Paused) { if (Pad.Quit) { Paused = false; Chapters.Open(null); } return; }
             float dt = Time.deltaTime; NoteT -= dt; HurtT -= dt * 1.2f; hurtWait -= dt; if (rumble > 0 && (rumble -= dt) <= 0) Pad.Rumble(0, 0); Sounds(dt); if (Ending) { End(dt); return; }
             if (!Scene && Card != null && (cardT -= dt) < 0) { Card = null; if (Dead) Again(); } Black = Mathf.MoveTowards(Black, black || Dead && cardT < 4.2f ? 1 : 0, dt * .9f); if (Dead) { hunter.Tick(dt, 30, 50); return; }
             Prompt = null; if (Scene) { if (hunter.State == Engulfer.S.Stage || hunter.State == Engulfer.S.Drift) hunter.Tick(dt, 1e5f, 1e6f); return; }

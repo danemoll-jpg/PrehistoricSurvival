@@ -69,7 +69,7 @@ namespace Prehistoric
 
         void Update()
         {
-            if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused) Save(); } if (Paused) { if (Pad.Quit) { Paused = false; Chapters.Open(null); } return; }
+            if (Guide.Over(Paused)) return; if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused) Save(); } if (Paused) { if (Pad.Quit) { Paused = false; Chapters.Open(null); } return; }
             float dt = Time.deltaTime; NoteT -= dt; HurtT -= dt * 1.2f; hurtWait -= dt; fall -= dt; if (rumble > 0 && (rumble -= dt) <= 0) Pad.Rumble(0, 0); Sounds(dt); if (Ending) { End(dt); return; } if (Choosing) { Choose(); return; }
             if (Card != null && (cardT -= dt) < 0) { Card = null; if (Dead) Again(); } Black = Mathf.MoveTowards(Black, Dead && cardT < 4.2f || Sleeping ? 1 : 0, dt * .8f); if (Dead) return; if (Sleeping) { if ((sleepT -= dt) < 0) Wake(); return; }
             bool kinNear = (W.dens[Nights] - P.Eye).sqrMagnitude < 105 * 105; foreach (var k in kin) if (k.gameObject.activeSelf != kinNear) k.gameObject.SetActive(kinNear);
@@ -134,7 +134,7 @@ namespace Prehistoric
                 if (endT < 7) P.Aim(together); Daylight.I.hour = Mathf.MoveTowards(Daylight.I.hour, 7.6f, dt * .06f); if (endT > 5 && endT < 5.1f) Sfx.Play("prim_call", .7f); if (endT > 7) { Card = null; P.Locked = false; } Black = Mathf.MoveTowards(Black, endT > 19 ? 1 : 0, dt * .5f); if (endT > 19) P.Locked = true; if (endT < 21.5f) return; endT = 1000; cardT = 0;
             }
             if ((cardT -= dt) > 0) return; if (reel.Count > 0) { var (s, t) = reel.Dequeue(); Card = s; cardT = t; return; }
-            if (!Summary) { Summary = true; Chapters.Done("Canopy"); Sfx.Play("grown", .8f); Card = $"END OF THE TREETOPS CHAPTER\n \nLongest leap: {D.best / 10:0.0} metres. Meals: {D.eaten}. Nights: four.\n \nTeilhardina is one of the oldest known primates. It lived in Wyoming during a sudden hot spell\n56 million years ago, and its relatives turn up in Asia and Europe as well.\nThe owl Primoptynx hunted there with feet like a hawk's, a little later than this story.\nHow far Teilhardina could leap, and what it sounded like, nobody knows.\n \n{Pad.N("A", "Space")}   Back to the chapters"; } else if (Pad.Jump) Chapters.Open(null);
+            if (!Summary) { Summary = true; Chapters.Done("Canopy"); Sfx.Play("grown", .8f); Card = $"END OF THE TREETOPS CHAPTER\n \nLongest leap: {D.best / 10:0.0} metres. Meals: {D.eaten}. Nights: four.\n \nTeilhardina is one of the oldest known primates. It lived in Wyoming during a sudden hot spell\n56 million years ago, and its relatives turn up in Asia and Europe as well.\nThe owl Primoptynx hunted there with feet like a hawk's, a little later than this story.\nHow far Teilhardina could leap, and what it sounded like, nobody knows.\nIt may have been awake by day. We show it at night.\n \n{Pad.N("A", "Space")}   Back to the chapters"; } else if (Pad.Jump) Chapters.Open(null);
         }
         void Sounds(float dt)
         {

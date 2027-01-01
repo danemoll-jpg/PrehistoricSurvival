@@ -50,7 +50,7 @@ namespace Prehistoric
 
         void Update()
         {
-            if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused) Save(); } if (Paused) { if (Pad.Quit) { Paused = false; Chapters.Open(null); } return; }
+            if (Guide.Over(Paused)) return; if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused) Save(); } if (Paused) { if (Pad.Quit) { Paused = false; Chapters.Open(null); } return; }
             float dt = Time.deltaTime; NoteT -= dt; HurtT -= dt * 1.2f; hurtWait -= dt; splash -= dt; bite -= dt; if (rumble > 0 && (rumble -= dt) <= 0) Pad.Rumble(0, 0); Sounds(dt);
             if (Ending) { End(dt); return; } if (Card != null && (cardT -= dt) < 0) { Card = null; if (Dead) Again(); } Black = Mathf.MoveTowards(Black, Dead && cardT < 5 || Resting && restT > .3f || Later && laterT < 0 ? 1 : 0, dt * .8f); if (Dead) return; if (Resting) { Rest(dt); return; } if (Later) { Year(dt); return; }
             if (Daylight.I.day > D.day) { if (WithMother) { Daylight.I.day = D.day; Daylight.I.hour = 23.9f; } else { D.day = Daylight.I.day; Fresh(); } }
@@ -117,7 +117,7 @@ namespace Prehistoric
         void End(float dt)
         {
             Black = Mathf.MoveTowards(Black, 1, dt * .35f); Prompt = null; if (Black < .9f) return; if ((cardT -= dt) > 0) return; if (reel.Count > 0) { var (s, t) = reel.Dequeue(); Card = s; cardT = t; return; }
-            if (!Summary) { Card = null; if (!Choosing) { Choosing = true; OfferAt = 0; } int d = Pad.Pick + Pad.Flick; if (d != 0) { OfferAt = (OfferAt + (d > 0 ? 1 : -1) + Gifts.Length) % Gifts.Length; Sfx.Play("pickup", .4f); } if (Pad.Use || Pad.Jump) { Chapters.KeepSea(OfferAt); Choosing = false; Summary = true; Sfx.Play("grown", .8f); Card = $"END OF THE INDOHYUS CHAPTER\n \nPassed on to the animals of the sea: {Gifts[OfferAt].name.ToLower()}.\n \nIndohyus was found in Kashmir. Its ear bones are like a whale's, and its heavy bones are those of a wader.\nThat it fled into the water is what its discoverers think; a small deer of Africa does so today.\nThe walking whale Ambulocetus lived at about the same time, a few hundred kilometres away.\nThat they met, the eagle, and the mother's lessons are liberties.\n \n{Pad.N("A", "Space")}   Back to the chapters"; } return; }
+            if (!Summary) { Card = null; if (!Choosing) { Choosing = true; OfferAt = 0; } int d = Pad.Pick + Pad.Flick; if (d != 0) { OfferAt = (OfferAt + (d > 0 ? 1 : -1) + Gifts.Length) % Gifts.Length; Sfx.Play("pickup", .4f); } if (Pad.Use || Pad.Jump) { Chapters.KeepSea(OfferAt); Choosing = false; Summary = true; Sfx.Play("grown", .8f); Card = $"END OF THE INDOHYUS CHAPTER\n \nPassed on to the animals of the sea: {Gifts[OfferAt].name.ToLower()}.\n \nIndohyus was found in Kashmir. Its ear bones are like a whale's, and its heavy bones are those of a wader.\nThat it fled into the water is what its discoverers think; a small deer of Africa does so today.\nThe walking whale Ambulocetus lived at about the same time or a little later, a few hundred kilometres away.\nThat they met, the eagle, and the mother's lessons are liberties.\n \n{Pad.N("A", "Space")}   Back to the chapters"; } return; }
             if (Pad.Jump) Chapters.Open(null);
         }
         void Sounds(float dt)

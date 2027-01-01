@@ -80,7 +80,7 @@ namespace Prehistoric
 
         void Update()
         {
-            if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused) Save(); } if (Paused) { if (Pad.Quit) { Paused = false; Chapters.Open(null); } return; }
+            if (Guide.Over(Paused)) return; if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused) Save(); } if (Paused) { if (Pad.Quit) { Paused = false; Chapters.Open(null); } return; }
             float dt = Time.deltaTime; NoteT -= dt; HurtT -= dt * 1.2f; hurtWait -= dt; callWait -= dt; Listening = Mathf.Max(0, Listening - dt); if (rumble > 0 && (rumble -= dt) <= 0) Pad.Rumble(0, 0); Sounds(dt); Ash(dt); if (Ending) { End(dt); return; }
             if (Card != null && (cardT -= dt) < 0) { Card = null; if (Dead) Again(); } Black = Mathf.MoveTowards(Black, Dead && cardT < 4 || Resting ? 1 : 0, dt * .8f); if (Dead) return; if (Resting) { Sleep(dt); return; } if (Card == null) stepT += dt; float to = Hours[D.step]; if (Daylight.I.hour < to) Daylight.I.hour = Mathf.MoveTowards(Daylight.I.hour, to, dt * .016f);
             D.food = Mathf.Max(0, D.food - dt * (P.Running || P.Hanging ? 1.8f : 1) / 620); if (D.food <= 0) { D.health -= dt / 90; if (D.health <= 0) Die("You starved."); } else if (D.food > .2f) D.health = Mathf.Min(1, D.health + dt * .014f);

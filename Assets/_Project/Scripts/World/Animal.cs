@@ -12,12 +12,12 @@ namespace Prehistoric
         sealed class Leg { public Transform a, b, c, d; public float l1, l2, phase; public Vector3 rest, plant; public Quaternion cRest; public bool fore, up; }
         readonly List<Leg> legs = new List<Leg>(); readonly Dictionary<string, Transform> t = new Dictionary<string, Transform>(); readonly Dictionary<Transform, (Vector3 p, Quaternion q)> rest = new Dictionary<Transform, (Vector3, Quaternion)>();
         List<Transform> tail = new List<Transform>(), neck = new List<Transform>(); Transform hips, model; float bodyLag; bool biped; int mask = ~(1 << 2);
-        public Transform Bone(string n) => t.TryGetValue(n, out var x) ? x : null;
+        /* where head and hips are when it just stands, seen from its own feet */ public Vector3 HeadRest { get; private set; } public Vector3 HipsRest { get; private set; } public Transform Bone(string n) => t.TryGetValue(n, out var x) ? x : null;
 
         void Awake()
         {
             model = transform.GetChild(0); foreach (var x in GetComponentsInChildren<Transform>()) { t[x.name] = x; rest[x] = (x.localPosition, x.localRotation); }
-            hips = Bone("hips"); for (int i = 1; i < 6; i++) if (Bone("tail" + i)) tail.Add(Bone("tail" + i)); foreach (var n in new[] { "neck", "neck2", "head" }) if (Bone(n)) neck.Add(Bone(n)); biped = Bone("meta.L") != null;
+            hips = Bone("hips"); if (hips) HipsRest = transform.InverseTransformPoint(hips.position); if (Bone("head")) HeadRest = transform.InverseTransformPoint(Bone("head").position); for (int i = 1; i < 6; i++) if (Bone("tail" + i)) tail.Add(Bone("tail" + i)); foreach (var n in new[] { "neck", "neck2", "head" }) if (Bone(n)) neck.Add(Bone(n)); biped = Bone("meta.L") != null;
             foreach (var s in new[] { ".L", ".R" })
             {
                 bool L = s == ".L"; if (biped) Add("legU", "legL", "meta", s, L ? 0 : .5f, false); else { Add("armU", "armL", "hand", s, L ? 0 : .5f, true); Add("legU", "legL", "foot", s, L ? .55f : .05f, false); }

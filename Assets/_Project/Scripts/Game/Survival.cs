@@ -58,7 +58,7 @@ namespace Prehistoric
 
         void Update()
         {
-            if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused) Save(); } if (Paused) { if (Pad.Quit) Chapters.Open(null); return; }
+            if (Guide.Over(Paused)) return; if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused) Save(); } if (Paused) { if (Pad.Quit) Chapters.Open(null); return; }
             Daylight.I.minutesPerDay = impact.Running ? 14 : 10; float dt = Time.deltaTime, h = Daylight.I.hour; NoteT -= dt; HurtT -= dt * 1.2f; hurtWait -= dt; if (rumble > 0 && (rumble -= dt) <= 0) Pad.Rumble(0, 0);
             if (!Epilogue && Card != null && (cardT -= dt) < 0) { Card = null; if (Dead) NewLife(); } if (!Epilogue) Black = Mathf.MoveTowards(Black, Dead && cardT < 5.6f || Asleep && sleepT > .4f ? 1 : 0, dt * .8f); if (Reel(dt)) return; if (Asleep) { Sleep(dt); return; } if (Choosing) { Choose3(); Sounds(dt); return; } if (Dead) { Sounds(dt); return; } h = Daylight.I.hour;
             if (D.day == LastDay && h >= Impact.Hour && h < 20 && !impact.Running && !D.ended) impact.Begin(); if (!Asleep && Daylight.I.day > D.morning && h >= 6.5f) Morning(false); bool cold = Now == Season.Winter && !Safe && !Has(Trait.Fur);

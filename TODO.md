@@ -1,5 +1,14 @@
 # Active plan: Primal Legacy
 
+## Round 21 (version 0.21.0): animals out of the trees, who you are, and the animal guide (2026-12-31)
+Dan: "The mother is clipped through the tree", "some sort of indication on the pause screen telling me the animal", and a reference about the animals that keeps what is known apart from what is guessed.
+- `World/Bark.cs`: walking animals keep their whole body (head, chest, hips) out of trunks. `Game/ClipWatch.cs` (`-clip`) measures it in any chapter; `-nobark` shows the old behaviour. Stream: 28 walks, 2 through a tree before, 0 now.
+- `Paint.Who`: every pause screen names the animal, its time and its chapter (texts from `Title.Pages`).
+- `Game/Guide.cs`: the animal guide, opened with X on the chapter page and Y on any pause screen. Texts in `Resources/guide.json`, pictures made by `Tools/make_guide.py <animals.json>`; the source of every single line is in `Docs/guide-sources.md`. Change a text only together with its source.
+- Thirteen statements in the closing pages corrected after the research.
+- Test: `-title -guide` (a picture of every page), `-pausepic` in any chapter.
+- Next: the owl chapter.
+
 ## Round 20 (version 0.20.0): the coal swamps, one of the first reptiles (2026-12-31)
 Dan: "those sound good" (T. rex first, then the coal swamps) and four pictures. Tested by the test player from beginning to end, never played by hand.
 - You are Hylonomus, 20 cm long. Six parts (`SwampRules.D.step`): eat 7 insects, cross the fallen trunks, flee up a tree from a taken stump, ride an Arthropleura over the lagoon, climb the hill, line the hollow with 3 dry leaves, lay the eggs and bite the hunter's nose 5 times. Caught once costs only the tail (grows back after 3 insects); losing restarts only that part. Ending at the cliff of Joggins.

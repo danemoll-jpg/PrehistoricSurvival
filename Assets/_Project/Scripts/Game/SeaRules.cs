@@ -86,7 +86,7 @@ namespace Prehistoric
 
         void Update()
         {
-            if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused) Save(); } if (Paused) { if (Pad.Quit) { Paused = false; Chapters.Open(null); } return; }
+            if (Guide.Over(Paused)) return; if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused) Save(); } if (Paused) { if (Pad.Quit) { Paused = false; Chapters.Open(null); } return; }
             float dt = Time.deltaTime; NoteT -= dt; HurtT -= dt * 1.2f; hurtWait -= dt; CallT -= dt; ramWait -= dt; LastT += dt; guard -= dt; podCome -= dt; if (rumble > 0 && (rumble -= dt) <= 0) Pad.Rumble(0, 0); Sounds(dt); P.size = Mathf.MoveTowards(P.size, Later ? 1 : Size, dt * .02f); { float z = P.transform.position.z, k = Mathf.InverseLerp(800, 1500, z), k2 = Mathf.InverseLerp(1900, 2700, z); V.murk = Mathf.Lerp(Mathf.Lerp(.0088f, .0070f, k), .0056f, k2); V.tint = Vector3.Lerp(Vector3.Lerp(new Vector3(.11f, .36f, .37f), new Vector3(.055f, .27f, .38f), k), new Vector3(.030f, .17f, .36f), k2); }
             if (Ending) { End(dt); return; } if (Card != null && (cardT -= dt) < 0) { Card = null; if (Dead) Again(); } Black = Mathf.MoveTowards(Black, Dead && cardT < 5 || Resting && restT > .3f || Later && laterT < 0 ? 1 : 0, dt * .8f); if (Dead) return; if (Resting) { Rest(dt); return; }
             Breath(dt); Jaws(dt); Family(dt); Hearing = Mathf.Max(0, Hearing - dt); if (Pad.Sniff && Hearing < HearFor - 1) { Hearing = HearFor; D.listened = true; Sfx.Play("feel", .6f); } if (Later) { Year(dt); return; }
