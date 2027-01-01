@@ -45,6 +45,9 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/Owl.unity
     guid: c0fbc64ebe534c04091ac1e05e4e84c0
   - enabled: 1
+    path: Assets/_Project/Scenes/Giant.unity
+    guid: e23b1b4f42360794283bf825cc98c502
+  - enabled: 1
     path: Assets/_Project/Scenes/Lake.unity
     guid: 81d9dca71e051ef438cf82e95ff92f26
   - enabled: 1

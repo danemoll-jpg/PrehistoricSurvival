@@ -584,19 +584,23 @@ Lines marked *(the game)* describe what the game itself adds or leaves open, so 
 **What we know**
 
 - It had small back legs with knees and toes, far too small to walk on. [2]
+- The joints of its back were very long. That is what made the animal so long. [2]
 - Bones of young Dorudon and large fish were found where its stomach had been. [1]
 - Hundreds of whale skeletons lie in the Valley of the Whales in Egypt. [3]
 
 **Best guesses**
 
 - It probably bit young Dorudon on the head to kill them. [1]
+- Dorudon may have had its calves there, and Basilosaurus may have come to hunt them. [1]
 - Some of the meat may have been scavenged, but its teeth suggest a hunter. [1]
+- It probably swam by bending its whole long body up and down, and had small tail flukes. [2]
 - The tiny legs may have helped during mating. [2]
-- It probably had small tail flukes. [2]
 
 **Made up for the game**
 
-- The way it stalks and circles your family is invented. *(the game)*
+- Hunting from the dark below, and the way it circles a family, are our own idea. *(the game)*
+- Nobody knows how it looked after its calf. The chapter takes that from living whales. *(the game)*
+- The fight with another Basilosaurus and the calf in the lagoon are our own story. *(the game)*
 - Its colours and its voice are invented. *(the game)*
 
 1. [What Basilosaurus ate (PLOS ONE, 2019)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6326415)

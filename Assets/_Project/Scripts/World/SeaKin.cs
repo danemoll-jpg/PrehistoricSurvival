@@ -11,11 +11,12 @@ namespace Prehistoric
         protected virtual void Start() { head = body.Bone("head"); tail = body.Bone("tail5"); }
         public void Show(bool b) { if (shown == b) return; shown = b; foreach (var r in rs) r.enabled = b; }
         public void Put(Vector3 p, Vector3 d) { dir = d.normalized; vel = Vector3.zero; go = flying = false; transform.rotation = Quaternion.LookRotation(dir); transform.position = p - transform.up * (middle * size); }
-        public void Go(Vector3 to, float speed) { goal = to; want = speed; go = true; } public void Stay() => go = false; /// <summary>Up and out of the water.</summary>
+        public void Go(Vector3 to, float speed) { goal = to; want = speed; go = true; } public void Stay() => go = false; public float Agile { set => turnRate = value; } /// <summary>Turns towards this while it waits.</summary>
+        public Vector3? Facing; /// <summary>Up and out of the water.</summary>
         public void Leap() { if (leapWait > 0 || flying) return; if (Fluke.I) { Vector3 q = Fluke.I.transform.position - (Middle + dir * 25 * size); q.y = 0; if (q.magnitude < 34 * size) { leapWait = .5f; return; } } /* never on top of you */ leapWait = 6; leaping = 2.2f; } float leaping;
         protected virtual void Update()
         {
-            float dt = Mathf.Min(Time.deltaTime, .06f); if (dt <= 0 || !River.I) return; float lv = River.I.level; Vector3 m = Middle, d = goal - m; float l = d.magnitude; leapWait -= dt; if (go && l < 6 + 4 * size) go = false; breath -= dt; Vector3 to = go ? d / Mathf.Max(l, .1f) : new Vector3(dir.x, dir.y * .3f, dir.z).normalized; float sp = go ? want * Mathf.Clamp01(l / (24 * size) + .3f) : 2.5f;
+            float dt = Mathf.Min(Time.deltaTime, .06f); if (dt <= 0 || !River.I) return; float lv = River.I.level; Vector3 m = Middle, d = goal - m; float l = d.magnitude; leapWait -= dt; if (go && l < 6 + 4 * size) go = false; breath -= dt; Vector3 to = go ? d / Mathf.Max(l, .1f) : new Vector3(dir.x, dir.y * .3f, dir.z).normalized; if (Facing.HasValue) to = (Facing.Value - m).normalized; float sp = go ? want * Mathf.Clamp01(l / (24 * size) + .3f) : 2.5f;
             if (!noBreath && breath < 0) { float up = lv - 3.5f * size - m.y; to = new Vector3(to.x, Mathf.Clamp(up / 30, -.2f, .8f), to.z).normalized; sp = Mathf.Max(sp, 12); if (up < 2.5f * size) { breath = Random.Range(28, 55f); Blow(); } }
             if (leaping > 0) { leaping -= dt; to = (Vector3.ProjectOnPlane(dir, Vector3.up).normalized * .55f + Vector3.up).normalized; sp = 76; } Swim(to, sp, dt); body.jawOpen = Mathf.MoveTowards(body.jawOpen, open, dt * 5);
         }

@@ -1,5 +1,14 @@
 # Active plan: Primal Legacy
 
+## Round 23 (version 0.23.0): the Basilosaurus chapter (2027-01-01)
+Dan: "after this update lets keep adding". Tested by the test player from beginning to end (under 5 minutes), never played by hand.
+- The whale chapter's sea from the giant's side. Seven parts (`GiantRules.D.step`): swim to the rocks, catch 3 big fish (Pycnodus), give milk, hunt the Dorudon family and carry the young one away, drive off a bigger Basilosaurus (3 bites in the side), fetch the calf out of the lagoon past the family, out to the deep. Ending in the Valley of the Whales. Losing restarts only that part.
+- Code: `Scripts/Game/GiantPod` (the family: alert, flight, ramming), `GiantRival`, `GiantFish`, `GiantRules/GiantHud/GiantCheck`; you are `Player/Fluke.cs` with `heavy` > 0 (slow turns); `Editor/GiantBuilder.cs` (`WorldBuilder.GiantMake`: opens the Sea scene, swaps the animals, lays out the skeletons, saves `Giant.unity`). After a change to the Sea scene run `GiantMake` again. Fish skin: `Tools/make_deepfish.py`.
+- Seen from below (more than 42 units under them) the family hardly notices you; noise counts most.
+- Test: `-chapter giant`, `-part views|photo|start|fish|hunt|rival|lagoon|end|whole`. `end` must stay last; `whole` must run alone.
+- To watch when Dan plays: whether the slow turning feels heavy or only sluggish, whether the fight is clear, whether the chapter is too short.
+- Next: Dan's notes first. Later list: gorgonopsian, mammoth, cave lion, Cambrian, Jurassic glider, Megalodon seas, VR.
+
 ## Round 22 (version 0.22.0): the owl chapter (2026-12-31)
 Dan: "after this update lets keep adding". Tested by the test player from beginning to end (under 3 minutes), never played by hand.
 - You are Primoptynx, 55 million years ago. Three nights (`OwlRules.D.step`): fly to the glade, listen, feed the young 3 times; in the rain drive a Vulpavus from the nest tree; drive another owl away, lead a young one over three branches, show it a catch, watch its first one.
