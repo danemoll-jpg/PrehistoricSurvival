@@ -34,7 +34,7 @@ namespace Prehistoric
         protected void Who(float W, float H, float y)
         {
             if (who.animal == null) who = Title.Who(Chapters.AsCat ? "Cat" : UnityEngine.SceneManagement.SceneManager.GetActiveScene().name); if (who.animal == null) { Text(new Rect(W / 2 - 500, y, 1000, 60), "PRIMAL LEGACY", big, Cream); return; }
-            var a = mid.alignment; mid.alignment = TextAnchor.MiddleCenter; Text(new Rect(W / 2 - 700, y - 96, 1400, 60), "You are " + (who.animal == "A single cell" ? "a single cell" : who.animal), big, Cream); Text(new Rect(W / 2 - 700, y - 34, 1400, 40), $"{who.name}, {who.when}", mid, new Color(1, .84f, .52f)); Text(new Rect(W / 2 - 700, y + 6, 1400, 36), "Chapter: " + who.head, mid, new Color(.80f, .77f, .70f)); mid.alignment = a;
+            var a = mid.alignment; mid.alignment = TextAnchor.MiddleCenter; Text(new Rect(W / 2 - 700, y - 96, 1400, 60), "You are " + (who.animal == "A single cell" ? "a single cell" : who.animal == "Woolly mammoth" ? "a woolly mammoth" : who.animal), big, Cream); Text(new Rect(W / 2 - 700, y - 34, 1400, 40), $"{who.name}, {who.when}", mid, new Color(1, .84f, .52f)); Text(new Rect(W / 2 - 700, y + 6, 1400, 36), "Chapter: " + who.head, mid, new Color(.80f, .77f, .70f)); mid.alignment = a;
             var b = small.alignment; small.alignment = TextAnchor.MiddleRight; Text(new Rect(W - 440, 22, 400, 32), "Primal Legacy " + GameVersion.Version, small, new Color(.7f, .68f, .62f)); small.alignment = b;
         }
         protected void Box(Rect r, Color c, Texture2D t = null) { GUI.color = c; GUI.DrawTexture(r, t ? t : w); GUI.color = Color.white; }

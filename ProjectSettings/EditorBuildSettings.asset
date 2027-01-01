@@ -48,6 +48,9 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/Giant.unity
     guid: e23b1b4f42360794283bf825cc98c502
   - enabled: 1
+    path: Assets/_Project/Scenes/Mammoth.unity
+    guid: c57a4dba82cb4d249a70750efff32159
+  - enabled: 1
     path: Assets/_Project/Scenes/Lake.unity
     guid: 81d9dca71e051ef438cf82e95ff92f26
   - enabled: 1

@@ -864,25 +864,33 @@ The weight comes from [4].
 
 **What we know**
 
-- It had a thick coat of hair and a sloping back. [1]
-- It first appeared in northeast Siberia, about 800,000 to 600,000 years ago. [1]
-- A flint point stuck in a mammoth rib from Poland shows that people hunted them about 25,000 years ago. [2]
+- It had a thick coat of hair, a sloping back, very small ears and a short tail. [1]
+- It ate mostly grass. Its trunk was split at the tip. [4]
+- The frozen young mammoth Yuka has healed scratches from a lion, and cuts very likely made by people. [5]
+- A flint point in a rib from Poland shows that people hunted them 25,000 years ago. [2]
 - A last small group lived on Wrangel Island until about 4,000 years ago. [1]
 
 **Best guesses**
 
-- It probably lived in herds led by an older female, like living elephants. Males were more often alone or with other males. [3]
+- It probably lived in herds led by an older female, like living elephants. [3]
+- The frozen calf Lyuba, about a month old, probably choked on mud while her herd crossed a river. [6]
+- It may have swept snow away with its tusks to reach the grass. This is not certain. [7]
 - A changing climate probably did most to wipe it out, but hunting may have helped. [1]
 - Its hair was probably a deep chocolate brown. [1]
 
 **Made up for the game**
 
-- The warning, the stamping and the charge are taken from living elephants. *(the game)*
-- A hunt like this one, 36,000 years ago in France, is invented. *(the game)*
+- The ring around the calf and the charge are taken from living elephants. *(the game)*
+- The story of this herd, and a hunt like this one 36,000 years ago in France, are invented. *(the game)*
+- Its voice is invented. *(the game)*
 
 1. [Were all mammoths woolly? (Natural History Museum, London)](https://www.nhm.ac.uk/discover/were-all-mammoths-woolly.html)
 2. [A flint point in a mammoth rib (Science in Poland)](https://scienceinpoland.pl/en/news/news,32358,krakow-first-evidence-europe-man-was-hunting-mammoths-discovered.html)
 3. [Male mammoths and natural traps (EurekAlert, 2017)](https://www.eurekalert.org/news-releases/641111)
+4. [Woolly mammoth (US National Park Service)](https://www.nps.gov/bela/learn/historyculture/woolly-mammoth-page-2.htm)
+5. [Yuka, a mammoth hunted by lions (Phys.org, 2012)](https://phys.org/news/2012-04-mammoth-siberia-early-lions.html)
+6. [Lyuba (Wikipedia)](https://en.wikipedia.org/wiki/Lyuba_(mammoth))
+7. [Woolly mammoth (Yukon Beringia Centre)](https://beringia.com/exhibit/ice-age-animals/woolly-mammoth)
 
 ## Cave lion
 

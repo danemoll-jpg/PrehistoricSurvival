@@ -1,5 +1,14 @@
 # Active plan: Primal Legacy
 
+## Round 24 (version 0.24.0): the mammoth chapter (2027-01-01)
+Dan: "after this update lets keep adding". Tested by the test player from beginning to end, never played by hand.
+- The painted cave's valley from the mammoth's side. Six parts (`TuskRules.D.step`): clear the snow at two places and eat, pull the calf out of the river (4 pulls, each when it kicks), keep two cave lions from the calf at dusk, find the lost young one in a snowstorm by calling and go behind the rocks, drive five hunters away, through the stone arch. Ending: somebody without a spear watches, and draws you on the cave wall. Losing restarts only that part.
+- Code: `Player/Matriarch.cs` (you), `Player/TuskHead.cs` (own head, tusks, trunk), `World/Herdmate.cs`, `Calf.cs`, `SnowLion.cs`, `Spearmen.cs`, `SnowPatch.cs`, `Trunk.cs`, `Game/TuskRules/TuskHud/TuskCheck`; `Editor/TuskBuilder.cs` (`WorldBuilder.MammothMake`: opens the Ice scene, swaps the living things, saves `Mammoth.unity`). After a change to the Ice scene run `MammothMake` again.
+- Skinned meshes: never copy over an old asset (`Keepmesh`), delete it first, or the animal is invisible in the build.
+- Test: `-chapter mammoth`, `-part views|photo|snow|ice|lions|storm|people|end|clumsy|whole`. `whole` must run alone.
+- To watch when Dan plays: whether the pull in time with the kicks is clear, whether two lions are too much, whether the hunters are too easy.
+- Next: Dan's notes first. Later list: gorgonopsian, cave lion, Cambrian, Jurassic glider, Megalodon seas, VR.
+
 ## Round 23 (version 0.23.0): the Basilosaurus chapter (2027-01-01)
 Dan: "after this update lets keep adding". Tested by the test player from beginning to end (under 5 minutes), never played by hand.
 - The whale chapter's sea from the giant's side. Seven parts (`GiantRules.D.step`): swim to the rocks, catch 3 big fish (Pycnodus), give milk, hunt the Dorudon family and carry the young one away, drive off a bigger Basilosaurus (3 bites in the side), fetch the calf out of the lagoon past the family, out to the deep. Ending in the Valley of the Whales. Losing restarts only that part.

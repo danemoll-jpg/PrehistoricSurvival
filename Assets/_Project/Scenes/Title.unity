@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &1186116225
+--- !u!1 &273058658
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,67 +127,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1186116227}
-  - component: {fileID: 1186116226}
-  m_Layer: 0
-  m_Name: Title
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1186116226
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1186116225}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 873b5a9fd4247c24ea8b8e330eee3db1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Prehistoric.Title
-  icons: []
-  poster: {fileID: 2800000, guid: e0f8ff72118145c42b6fcaeb8306ed6d, type: 3}
-  stream: {fileID: 2800000, guid: b757729c79ffd0642a395305daa8233a, type: 3}
-  mouth: {fileID: 2800000, guid: 953ece8b29544fc43b3e5b0b65b9dbfe, type: 3}
-  sea: {fileID: 2800000, guid: dd492ec9822b1d643852b0c5c5fbbca6, type: 3}
-  valley: {fileID: 2800000, guid: dc35f1b36246ad449832c7f9a68f6fae, type: 3}
-  cat: {fileID: 2800000, guid: 989fbb8351cb91b46b4b8c302aa34fa5, type: 3}
-  ape: {fileID: 2800000, guid: 7f61253d8d194474f80d736ecd5e6e66, type: 3}
-  lake: {fileID: 2800000, guid: 420d0ef54f68df047a93b60ef7aead4a, type: 3}
-  ice: {fileID: 2800000, guid: 6549bc5c960a4b169461d25b9d9c9483, type: 3}
-  swamp: {fileID: 2800000, guid: c1bb7a7eb9987f04ab80469c30958630, type: 3}
-  owl: {fileID: 2800000, guid: a11593dedae3ed14098ec04eaa95dfbe, type: 3}
-  giant: {fileID: 2800000, guid: 2c07d237786e7c643a8cc1b167616461, type: 3}
---- !u!4 &1186116227
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1186116225}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1925860538
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1925860542}
-  - component: {fileID: 1925860541}
-  - component: {fileID: 1925860540}
-  - component: {fileID: 1925860539}
+  - component: {fileID: 273058662}
+  - component: {fileID: 273058661}
+  - component: {fileID: 273058660}
+  - component: {fileID: 273058659}
   m_Layer: 0
   m_Name: Eyes
   m_TagString: Untagged
@@ -195,13 +138,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1925860539
+--- !u!114 &273058659
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1925860538}
+  m_GameObject: {fileID: 273058658}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
@@ -239,21 +182,21 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!81 &1925860540
+--- !u!81 &273058660
 AudioListener:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1925860538}
+  m_GameObject: {fileID: 273058658}
   m_Enabled: 1
---- !u!20 &1925860541
+--- !u!20 &273058661
 Camera:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1925860538}
+  m_GameObject: {fileID: 273058658}
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
@@ -298,13 +241,71 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!4 &1925860542
+--- !u!4 &273058662
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1925860538}
+  m_GameObject: {fileID: 273058658}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2097501835
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2097501837}
+  - component: {fileID: 2097501836}
+  m_Layer: 0
+  m_Name: Title
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2097501836
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097501835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 873b5a9fd4247c24ea8b8e330eee3db1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Prehistoric.Title
+  icons: []
+  poster: {fileID: 2800000, guid: e0f8ff72118145c42b6fcaeb8306ed6d, type: 3}
+  stream: {fileID: 2800000, guid: b757729c79ffd0642a395305daa8233a, type: 3}
+  mouth: {fileID: 2800000, guid: 953ece8b29544fc43b3e5b0b65b9dbfe, type: 3}
+  sea: {fileID: 2800000, guid: dd492ec9822b1d643852b0c5c5fbbca6, type: 3}
+  valley: {fileID: 2800000, guid: dc35f1b36246ad449832c7f9a68f6fae, type: 3}
+  cat: {fileID: 2800000, guid: 989fbb8351cb91b46b4b8c302aa34fa5, type: 3}
+  ape: {fileID: 2800000, guid: 7f61253d8d194474f80d736ecd5e6e66, type: 3}
+  lake: {fileID: 2800000, guid: 420d0ef54f68df047a93b60ef7aead4a, type: 3}
+  ice: {fileID: 2800000, guid: 6549bc5c960a4b169461d25b9d9c9483, type: 3}
+  swamp: {fileID: 2800000, guid: c1bb7a7eb9987f04ab80469c30958630, type: 3}
+  owl: {fileID: 2800000, guid: a11593dedae3ed14098ec04eaa95dfbe, type: 3}
+  giant: {fileID: 2800000, guid: 2c07d237786e7c643a8cc1b167616461, type: 3}
+  mammoth: {fileID: 2800000, guid: 5aafdc9cbb3629448b889887023cd2a3, type: 3}
+--- !u!4 &2097501837
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097501835}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -317,5 +318,5 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1925860542}
-  - {fileID: 1186116227}
+  - {fileID: 273058662}
+  - {fileID: 2097501837}

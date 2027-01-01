@@ -1348,43 +1348,6 @@
    ]
   },
   {
-   "id": "woolly-mammoth",
-   "name": "Woolly mammoth",
-   "kind": "An Ice Age relative of elephants",
-   "when": "From about 700,000 to 4,000 years ago",
-   "where": "Europe, northern Asia and North America",
-   "size": "About 3 to 3.5 metres (10 to 11.5 feet) at the shoulder and 4 to 6 tonnes",
-   "known": [
-    "It had a thick coat of hair and a sloping back.",
-    "It first appeared in northeast Siberia, about 800,000 to 600,000 years ago.",
-    "A flint point stuck in a mammoth rib from Poland shows that people hunted them about 25,000 years ago.",
-    "A last small group lived on Wrangel Island until about 4,000 years ago."
-   ],
-   "guessed": [
-    "It probably lived in herds led by an older female, like living elephants. Males were more often alone or with other males.",
-    "A changing climate probably did most to wipe it out, but hunting may have helped.",
-    "Its hair was probably a deep chocolate brown."
-   ],
-   "madeUp": [
-    "The warning, the stamping and the charge are taken from living elephants.",
-    "A hunt like this one, 36,000 years ago in France, is invented."
-   ],
-   "sources": [
-    {
-     "title": "Were all mammoths woolly? (Natural History Museum, London)",
-     "url": "https://www.nhm.ac.uk/discover/were-all-mammoths-woolly.html"
-    },
-    {
-     "title": "A flint point in a mammoth rib (Science in Poland)",
-     "url": "https://scienceinpoland.pl/en/news/news,32358,krakow-first-evidence-europe-man-was-hunting-mammoths-discovered.html"
-    },
-    {
-     "title": "Male mammoths and natural traps (EurekAlert, 2017)",
-     "url": "https://www.eurekalert.org/news-releases/641111"
-    }
-   ]
-  },
-  {
    "id": "cave-lion",
    "name": "Cave lion",
    "kind": "A large Ice Age cat, closely related to living lions",
@@ -1456,6 +1419,63 @@
     {
      "title": "Everyday life (French Ministry of Culture)",
      "url": "https://archeologie.culture.gouv.fr/chauvet/en/everyday-life"
+    }
+   ]
+  },
+  {
+   "id": "woolly-mammoth",
+   "name": "Woolly mammoth",
+   "kind": "An Ice Age relative of elephants",
+   "when": "From about 700,000 to 4,000 years ago",
+   "where": "Europe, northern Asia and North America",
+   "size": "About 3 to 3.5 metres (10 to 11.5 feet) at the shoulder and 4 to 6 tonnes",
+   "known": [
+    "It had a thick coat of hair, a sloping back, very small ears and a short tail.",
+    "It ate mostly grass. Its trunk was split at the tip.",
+    "The frozen young mammoth Yuka has healed scratches from a lion, and cuts very likely made by people.",
+    "A flint point in a rib from Poland shows that people hunted them 25,000 years ago.",
+    "A last small group lived on Wrangel Island until about 4,000 years ago."
+   ],
+   "guessed": [
+    "It probably lived in herds led by an older female, like living elephants.",
+    "The frozen calf Lyuba, about a month old, probably choked on mud while her herd crossed a river.",
+    "It may have swept snow away with its tusks to reach the grass. This is not certain.",
+    "A changing climate probably did most to wipe it out, but hunting may have helped.",
+    "Its hair was probably a deep chocolate brown."
+   ],
+   "madeUp": [
+    "The ring around the calf and the charge are taken from living elephants.",
+    "The story of this herd, and a hunt like this one 36,000 years ago in France, are invented.",
+    "Its voice is invented."
+   ],
+   "sources": [
+    {
+     "title": "Were all mammoths woolly? (Natural History Museum, London)",
+     "url": "https://www.nhm.ac.uk/discover/were-all-mammoths-woolly.html"
+    },
+    {
+     "title": "A flint point in a mammoth rib (Science in Poland)",
+     "url": "https://scienceinpoland.pl/en/news/news,32358,krakow-first-evidence-europe-man-was-hunting-mammoths-discovered.html"
+    },
+    {
+     "title": "Male mammoths and natural traps (EurekAlert, 2017)",
+     "url": "https://www.eurekalert.org/news-releases/641111"
+    },
+    {
+     "title": "Woolly mammoth (US National Park Service)",
+     "url": "https://www.nps.gov/bela/learn/historyculture/woolly-mammoth-page-2.htm"
+    },
+    {
+     "title": "Yuka, a mammoth hunted by lions (Phys.org, 2012)",
+     "url": "https://phys.org/news/2012-04-mammoth-siberia-early-lions.html"
+    },
+    {
+     "title": "Lyuba (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Lyuba_(mammoth)"
+    },
+    {
+     "title": "Woolly mammoth (Yukon Beringia Centre)",
+     "url": "https://beringia.com/exhibit/ice-age-animals/woolly-mammoth"
     }
    ]
   }
