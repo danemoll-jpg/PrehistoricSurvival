@@ -25,7 +25,7 @@ namespace Prehistoric
         }
         public string Aim() => D.strength >= Grown ? "You are full grown. Find the lake, and lay your eggs in its shallows." : Pool == 2 ? "This lake will last. Eat until you are full grown." : "Eat, and grow strong enough for the walk to deeper water.";
         void Home() { var h = V.pools[D.at]; bool dry = V.level < h.hide.y + 1.5f; P.Place(dry ? new Vector3(h.at.x, V.level - 1.5f, h.at.y) : h.hide, h.hideDir); Air = Skin = 1; }
-        void Say(string s) { Note = s; NoteT = 6; } public void Tell(string s) => Say(s);
+        void Say(string s) { Note = s; NoteT = 6; Words.Say(s, 6); } public void Tell(string s) => Say(s);
         public void Hunted(BigFish b) { Say("It has felt you. Get to the shallows, or lie still on the bottom."); Sfx.Play("hyneria_near", .8f); P.Shake = .25f; Pad.Rumble(.4f, .1f); rumble = .3f; }
         public void Escaped(int how) { if (Dead) return; Say(how == 0 ? "Too shallow for it. It turns away." : how == 1 ? "It cannot reach you here." : "You lay still, and it lost you."); }
         public void Hurt(float d, string how, Vector3 from)
@@ -43,7 +43,7 @@ namespace Prehistoric
         {
             if (Guide.Over(Paused)) return; if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused) Save(); } if (Paused) { if (Pad.Quit) { Paused = false; Chapters.Open(null); } return; }
             float dt = Time.deltaTime; NoteT -= dt; HurtT -= dt * 1.2f; hurtWait -= dt; splash -= dt; gulp -= dt; if (rumble > 0 && (rumble -= dt) <= 0) Pad.Rumble(0, 0); Sounds(dt); D.day = Mathf.Max(D.day, Daylight.I.day);
-            if (Ending) { End(dt); return; } if (Card != null && (cardT -= dt) < 0) { Card = null; if (Dead) Again(); } Black = Mathf.MoveTowards(Black, Dead && cardT < 5 || Resting && restT > .3f ? 1 : 0, dt * .8f); if (Dead) return; if (Resting) { Rest(dt); return; }
+            if (Ending) { End(dt); return; } if (Card != null && (cardT = Words.Hold(Card, cardT, dt, Dead)) < 0) { Card = null; if (Dead) Again(); } Black = Mathf.MoveTowards(Black, Dead && cardT < 5 || Resting && restT > .3f ? 1 : 0, dt * .8f); if (Dead) return; if (Resting) { Rest(dt); return; }
             D.food = Mathf.Max(0, D.food - dt * (P.Running ? 2.3f : P.Speed > 1 ? 1.3f : .8f) / 430f); if (D.food <= 0) Drain(dt / 70f, "You starved."); 
             // breath: this warm, still water holds little air, so it must come up and gulp
             bool under = P.Under; if (under && !Hidden) { Air = Mathf.Max(0, Air - dt / (P.Running || P.Dart > 0 ? 34f : P.Still ? 105f : 62f)); if (Air <= 0) Drain(dt / 14f, "You ran out of air."); if (Air < .3f && (warnAir -= dt) < 0) { warnAir = 12; Say("You need air. Come up and gulp."); } } else if (!under) Air = Mathf.MoveTowards(Air, 1, dt * .8f);
@@ -90,7 +90,7 @@ namespace Prehistoric
         }
         void End(float dt)
         {
-            Black = Mathf.MoveTowards(Black, 1, dt * .35f); Prompt = null; if (Black < .9f) return; if ((cardT -= dt) > 0) return; if (reel.Count > 0) { var (s, t) = reel.Dequeue(); Card = s; cardT = t; return; }
+            Black = Mathf.MoveTowards(Black, 1, dt * .35f); Prompt = null; if (Black < .9f) return; if ((cardT = Words.Reel(Card, cardT, dt)) > 0) return; if (reel.Count > 0) { var (s, t) = reel.Dequeue(); Card = s; cardT = t; return; }
             if (!Summary) { Card = null; if (!Choosing) { Choosing = true; OfferAt = 0; } int d = Pad.Pick + Pad.Flick; if (d != 0) { OfferAt = (OfferAt + (d > 0 ? 1 : -1) + Gifts.Length) % Gifts.Length; Sfx.Play("pickup", .4f); } if (Pad.Use || Pad.Jump) { Chapters.Keep("River", Gifts[OfferAt].t); Choosing = false; Summary = true; Sfx.Play("grown", .8f); Card = $"END OF THE RIVER CHAPTER\n \nPassed on to your children: {Gifts[OfferAt].name.ToLower()}. {Gifts[OfferAt].what}.\n \nTiktaalik was found in 2004 in the Canadian Arctic, which lay near the equator then.\nIt had gills and scales like a fish, and a neck, ribs and shoulders like yours.\nHyneria is a liberty: it lived a little later, and somewhere else.\n \n{Pad.N("A", "Space")}   On to the next chapter, 124 million years later"; } return; }
             if (Pad.Jump) Chapters.Open("Burrow");
         }

@@ -36,7 +36,7 @@ namespace Prehistoric
                 if (S.Ash) { float d = P.transform.position.z - S.Front; Box(new Rect(W - 214, H - 134, 42, 42), d < 50 ? Blink : Cream, cloud); Text(new Rect(W - 164, H - 130, 200, 34), d > 0 ? $"{d / 10:0} m behind" : "here!", small, d < 50 ? Red : Cream); }
                 if (S.Prompt != null) Plate(x, H - 250, S.Prompt, Gold);
             }
-            if (S.NoteT > 0 && S.Note != null && S.Card == null) { float a = Mathf.Clamp01(S.NoteT); float h = mid.CalcHeight(new GUIContent(S.Note), 1200); Box(new Rect(x - 760, 58, 1520, h + 90), new Color(0, 0, 0, .55f * a), soft); Text(new Rect(x - 600, 96, 1200, h + 6), S.Note, mid, new Color(.96f, .92f, .82f, a)); }
+            if (S.Card == null) News(x);
             if (S.Card != null && !S.Paused) { if (!S.Summary && S.Black < .6f) Box(S.Ending ? new Rect(x - 900, H * .74f, 1800, 260) : new Rect(x - 1000, H * .2f - 80, 2000, 420), new Color(0, 0, 0, .8f), soft); Text(S.Summary ? new Rect(x - 860, 110, 1720, 860) : S.Ending ? new Rect(x - 800, H * .78f, 1600, 150) : new Rect(x - 800, H * .2f, 1600, 260), S.Card, card, Cream); }
             if (S.Paused) Menu(W, H);
         }

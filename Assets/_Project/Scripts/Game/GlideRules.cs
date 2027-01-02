@@ -20,7 +20,7 @@ namespace Prehistoric
             var c = P.cam.transform; aDay = Sfx.Loop("forest_day", c); aAir = Sfx.Loop("glide_air", c); aHeart = Sfx.Loop("heart", c); aWind = Sfx.Loop("wind", c); aRumble = Sfx.Loop("ash_wind", c); Enter(D.step, true);
             if (!D.seen) { D.seen = true; Card = "A FOREST IN CHINA, 160 MILLION YEARS AGO\nYou are a Maiopatagium, as long as a squirrel. Between your arms and legs you have a wide fold of skin.\nToday your mother takes you along. She does not wait for long."; cardT = 11; } else Say(Aim(), 8);
         }
-        void Buzz(float a, float b, float t) { Pad.Rumble(a, b); rumble = t; } void Say(string s, float t = 6) { Note = s; NoteT = t; } void Once(string k, string s, float t) { if (once.Add(k)) Say(s, t); } static string A => Pad.N("A", "Space"); static string LT => Pad.N("Left trigger", "Ctrl"); static string RT => Pad.N("Right trigger", "Shift"); static string RB => Pad.N("Right bumper", "R");
+        void Buzz(float a, float b, float t) { Pad.Rumble(a, b); rumble = t; } void Say(string s, float t = 6) { Note = s; NoteT = t; Words.Say(s, t); } void Once(string k, string s, float t) { if (once.Add(k)) Say(s, t); } static string A => Pad.N("A", "Space"); static string LT => Pad.N("Left trigger", "Ctrl"); static string RT => Pad.N("Right trigger", "Shift"); static string RB => Pad.N("Right bumper", "R");
         // ---------------------------------------------------------------- what to do, and where
         public string Aim() => D.step switch { 0 => "Follow your mother from tree to tree.", 1 => $"Eat soft cones: {D.cones} of {Cones}.", 2 => "Get away from Anchiornis. Reach the lake.", 3 => "Cross the lake over the dead trees.", _ => P.transform.position.z > L.cliff ? "Glide down to the green trees." : "Carry your young to the cliff, ahead of the ash." };
         public Vector3? Goal => D.step switch { 0 => mother.Middle, 1 => NearCone(), 2 => NextTree(L.lakeA - 14), 3 => NextTree(L.lakeB + 16), _ => P.transform.position.z > L.cliff - 8 ? L.Mid(L.green[0], L.trunks[L.green[0]].y + 70) : Ahead() };
@@ -31,7 +31,7 @@ namespace Prehistoric
         // ---------------------------------------------------------------- steps
         public void Enter(int s, bool fresh = false)
         {
-            D.step = s; StepT = 0; wait = -1; Prompt = null; if (fresh) { Note = null; NoteT = 0; } Daylight.I.hour = s switch { 0 => 7.4f, 1 => 9.2f, 2 => 11.5f, 3 => 15.5f, _ => 16.6f }; if (s != 2) hunter.Go(); if (s != 1) guard.Go(); foreach (var f in flyers) if (s != 3) f.Go(); mother.gameObject.SetActive(s < 2); foreach (var q in pups) q.gameObject.SetActive(false); Front = -1e6f;
+            D.step = s; StepT = 0; wait = -1; Prompt = null; if (fresh) { Note = null; NoteT = 0; Words.Clear(); } Daylight.I.hour = s switch { 0 => 7.4f, 1 => 9.2f, 2 => 11.5f, 3 => 15.5f, _ => 16.6f }; if (s != 2) hunter.Go(); if (s != 1) guard.Go(); foreach (var f in flyers) if (s != 3) f.Go(); mother.gameObject.SetActive(s < 2); foreach (var q in pups) q.gameObject.SetActive(false); Front = -1e6f;
             var R = L.route; Vector3 on(int a, int b) => (L.trunks[b] - L.trunks[a]).normalized; switch (s)
             {
                 case 0: Shown = 1; if (fresh) Cling(R[0], 78, on(R[0], R[1])); mother.Put(Trunk(R[1], 62, on(R[1], R[0])), Vector3.up); break;
@@ -58,7 +58,7 @@ namespace Prehistoric
         {
             if (Guide.Over(Paused)) return; if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused) Save(); } if (Paused) { if (Pad.Quit) { Paused = false; Chapters.Open(null); } return; }
             float dt = Time.deltaTime; NoteT -= dt; HurtT -= dt * 1.2f; hurtWait -= dt; since += dt; if (rumble > 0 && (rumble -= dt) <= 0) Pad.Rumble(0, 0); Sounds(dt); if (Ending) { End(dt); return; }
-            if (Card != null && (cardT -= dt) < 0) { Card = null; if (Dead) Again(); else Say(Aim(), 7); } if (Card != null && !Dead && cardT < 9 && (Pad.Jump || Pad.Use)) cardT = 0; P.Locked = Dead || Card != null || wet > 0; if (wet > 0 && !Dead) { wet -= dt; Black = Mathf.MoveTowards(Black, 1, dt * 1.6f); if (wet <= 0) { P.enabled = true; int t = L.Tree(P.Safe, out float o); if (o > 30 || L.trunks[t].z < L.lakeA - 60) t = Nearest(P.Safe, -1); Cling(t, 55, Vector3.forward); Say("You pulled yourself out of the water, on to the trunk. Climb up high before you jump.", 6); } return; }
+            if (Card != null && (cardT = Words.Hold(Card, cardT, dt, Dead)) < 0) { Card = null; if (Dead) Again(); else Say(Aim(), 7); } if (Card != null && !Dead && cardT < 9 && (Pad.Jump || Pad.Use)) cardT = 0; P.Locked = Dead || Card != null || wet > 0; if (wet > 0 && !Dead) { wet -= dt; Black = Mathf.MoveTowards(Black, 1, dt * 1.6f); if (wet <= 0) { P.enabled = true; int t = L.Tree(P.Safe, out float o); if (o > 30 || L.trunks[t].z < L.lakeA - 60) t = Nearest(P.Safe, -1); Cling(t, 55, Vector3.forward); Say("You pulled yourself out of the water, on to the trunk. Climb up high before you jump.", 6); } return; }
             Black = Mathf.MoveTowards(Black, Dead && cardT < 3 ? 1 : 0, dt * .7f); if (Dead || Card != null) return; StepT += dt; Tree = L.Tree(P.transform.position, out float off); OnTree = P.Grounded && off < 30 && P.Ground != "litter"; if (since > 6) D.health = Mathf.Min(1, D.health + dt * .02f);
             Sense = Mathf.Max(0, Sense - dt); if (Pad.Sniff && Sense < SenseFor - 1) { Sense = SenseFor; Sfx.Play("sniff", .7f); } Story(dt); if (NoteT < 0 && (hint -= dt) < 0) { hint = 24; Say(Hint(), 7); }
         }
@@ -81,7 +81,7 @@ namespace Prehistoric
             }
         }
         // ---------------------------------------------------------------- the end: the slab
-        void Finish() { Ending = true; D.done = true; endT = 0; scene = 0; P.Locked = true; try { File.WriteAllText(file, JsonUtility.ToJson(D)); } catch (IOException) { } Chapters.Done("Glide"); Prompt = Card = Note = null; NoteT = 0; Music.Swell(90); Pad.Rumble(0, 0); }
+        void Finish() { Ending = true; D.done = true; endT = 0; scene = 0; P.Locked = true; try { File.WriteAllText(file, JsonUtility.ToJson(D)); } catch (IOException) { } Chapters.Done("Glide"); Prompt = Card = Note = null; NoteT = 0; Words.Clear(); Music.Swell(90); Pad.Rumble(0, 0); }
         void End(float dt)
         {
             endT += dt; var c = P.cam.transform; if (scene == 0) { Black = Mathf.MoveTowards(Black, 1, dt * .55f); if (endT < 2.4f) return; scene = 1; endT = 0; P.enabled = false; P.own.gameObject.SetActive(false); if (P.paws) P.paws.SetActive(false); foreach (var q in pups) q.gameObject.SetActive(false); slab.SetActive(true); Daylight.I.ash = 0; Daylight.I.hour = 15; Daylight.I.haze = 0; Front = -1e6f; P.cam.fieldOfView = 40; }

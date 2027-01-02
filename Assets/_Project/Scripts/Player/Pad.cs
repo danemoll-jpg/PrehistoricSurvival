@@ -16,7 +16,7 @@ namespace Prehistoric
         /// <summary>The right stick to the sides, for turning in the headset.</summary>
         public static float Turning => G != null ? Dead(G.rightStick.ReadValue(), .2f).x : 0;
         static bool Tap(ref bool s) { bool r = s; s = false; return r; }
-        public static bool Jump => Scripted ? Tap(ref SJump) : (G != null && G.buttonSouth.wasPressedThisFrame) || (K != null && K.spaceKey.wasPressedThisFrame);
+        public static bool Jump => Scripted ? Tap(ref SJump) : !Words.Waiting && ((G != null && G.buttonSouth.wasPressedThisFrame) || (K != null && K.spaceKey.wasPressedThisFrame));
         public static bool JumpHeld => Scripted ? SJumpHold : (G != null && G.buttonSouth.isPressed) || (K != null && K.spaceKey.isPressed);
         /// <summary>Chapters where the two triggers are the two hands: then a click on the left stick runs until you let go of it, and B alone keeps still.</summary>
         public static bool Hands; static bool runs; public static bool SLeft, SRight; public static bool Left => Scripted ? SLeft : (G != null && G.leftTrigger.ReadValue() > .3f) || (Mouse.current != null && Mouse.current.leftButton.isPressed); public static bool Right => Scripted ? SRight : (G != null && G.rightTrigger.ReadValue() > .3f) || (Mouse.current != null && Mouse.current.rightButton.isPressed);
@@ -33,9 +33,9 @@ namespace Prehistoric
         static float flickWas; static int flickFrame = -1, flickVal;
         /// <summary>-1 / +1 once per push of the left stick, for choosing on a card</summary>
         public static int Flick { get { if (flickFrame == Time.frameCount) return flickVal; flickFrame = Time.frameCount; float x = Move.x; flickVal = Mathf.Abs(x) > .6f && Mathf.Abs(flickWas) < .4f ? (int)Mathf.Sign(x) : 0; if (Mathf.Abs(x) < .4f || flickVal != 0) flickWas = x; return flickVal; } }
-        public static bool Use => Scripted ? Tap(ref SUse) : (G != null && G.buttonWest.wasPressedThisFrame) || (K != null && K.eKey.wasPressedThisFrame);
+        public static bool Use => Scripted ? Tap(ref SUse) : !Words.Waiting && ((G != null && G.buttonWest.wasPressedThisFrame) || (K != null && K.eKey.wasPressedThisFrame));
         public static bool UseHeld => Scripted ? SHold : (G != null && G.buttonWest.isPressed) || (K != null && K.eKey.isPressed);
-        public static bool Eat => Scripted ? Tap(ref SEat) : (G != null && G.buttonNorth.wasPressedThisFrame) || (K != null && K.qKey.wasPressedThisFrame);
+        public static bool Eat => Scripted ? Tap(ref SEat) : !Words.Waiting && ((G != null && G.buttonNorth.wasPressedThisFrame) || (K != null && K.qKey.wasPressedThisFrame));
         public static bool SBack; public static bool Back => Scripted ? Tap(ref SBack) : (G != null && G.buttonEast.wasPressedThisFrame) || (K != null && K.escapeKey.wasPressedThisFrame); public static bool SPause; public static bool Pause => Scripted ? SPause : ((G != null && G.startButton.wasPressedThisFrame) || (K != null && K.escapeKey.wasPressedThisFrame));
         public static bool Quit => !Scripted && ((G != null && G.selectButton.wasPressedThisFrame) || (K != null && K.f10Key.wasPressedThisFrame));
         public static void Rumble(float low, float high) { if (Scripted || G == null) return; G.SetMotorSpeeds(low, high); Vr.Buzz(low, high); }

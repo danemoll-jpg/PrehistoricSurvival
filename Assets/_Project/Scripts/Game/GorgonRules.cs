@@ -21,7 +21,7 @@ namespace Prehistoric
             foreach (var s in N.snags) { var t = s.gameObject.AddComponent<Topple>(); t.Hit = () => Hurt(.4f, "When a tree creaks, step to the side at once."); Trees.Add(t); } var c = P.cam.transform; aDay = Sfx.Loop("desert_day", c); aStorm = Sfx.Loop("dust_storm", c); aHeart = Sfx.Loop("heart", c);
             Enter(D.step, true); if (!D.seen) { D.seen = true; Card = "SOUTH AFRICA, 252 MILLION YEARS AGO\nYou are an Inostrancevia, a sabre-toothed hunter from long before the dinosaurs.\nFar away in Siberia the earth has split open. Here the rivers are drying up, and there are fewer animals every year."; cardT = 11; } else Say(Aim(), 8);
         }
-        void Say(string s, float t = 6) { Note = s; NoteT = t; } static string X => Pad.N("X", "E"); static string A => Pad.N("A", "Space"); static string Y => Pad.N("Y", "Q"); static string LT => Pad.N("Left trigger", "Ctrl"); static string RT => Pad.N("Right trigger", "Shift"); static float Far(Vector3 a, Vector3 b) => Heavy.Far(a, b); static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0, v.z); static ValleyLand L => ValleyLand.I;
+        void Say(string s, float t = 6) { Note = s; NoteT = t; Words.Say(s, t); } static string X => Pad.N("X", "E"); static string A => Pad.N("A", "Space"); static string Y => Pad.N("Y", "Q"); static string LT => Pad.N("Left trigger", "Ctrl"); static string RT => Pad.N("Right trigger", "Shift"); static float Far(Vector3 a, Vector3 b) => Heavy.Far(a, b); static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0, v.z); static ValleyLand L => ValleyLand.I;
         public string Aim() => D.step switch { 0 => Part == 0 ? "Creep up to the herd at the water, and bite one of them." : Part == 1 ? "Follow the bleeding one, and keep away from its tusks." : "Go to your kill.", 1 => "Eat until you are full, and keep the two thieves away.", 2 => Part == 0 ? "Find water. Walk from shade to shade." : "This water is bad. Go on to the next pool.", 3 => "Drink beside the giant, but only while its head is down.", 4 => Part == 0 ? "Find the other one of your kind in the storm." : "Lie down beside the other one.", _ => "" };
         public Vector3? Mark => D.step switch { 0 => Part == 2 ? Kill + Vector3.up * 6 : (Vector3?)null, 2 => (Part == 0 ? N.bad : N.lastShore) + Vector3.up * 8, 4 => Part == 1 ? N.lee + Vector3.up * 8 : (Vector3?)null, _ => null };
         static readonly float[] Hours = { 7.4f, 9.2f, 11.6f, 15.5f, 18.1f }, Until = { 9.0f, 10.5f, 13.4f, 16.8f, 18.7f }; public int NextShade { get; private set; } = -1; float shadeT;
@@ -58,7 +58,7 @@ namespace Prehistoric
         {
             if (Guide.Over(Paused)) return; if (Pad.Pause && !Dead && !Ending) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused) Save(); } if (Paused) { if (Pad.Quit) { Paused = false; Chapters.Open(null); } return; }
             float dt = Time.deltaTime; NoteT -= dt; HurtT -= dt * 1.2f; hurtT -= dt; growlT -= dt; Heard -= dt; sinceHit += dt; if (rumble > 0 && (rumble -= dt) <= 0) Pad.Rumble(0, 0); Sounds(dt); if (Ending) { End(dt); return; }
-            if (Card != null && (cardT -= dt) < 0) { Card = null; if (Dead) Again(); } if (Card != null && !Dead && cardT < 9 && (Pad.Jump || Pad.Use)) cardT = 0; fade = Mathf.MoveTowards(fade, 0, dt * .5f); Black = Mathf.Max(fade, Mathf.MoveTowards(Black, Dead && cardT < 3.5f ? 1 : 0, dt * .9f)); P.Locked = Dead || Card != null; if (Dead || Card != null) return; StepT += dt; Daylight.I.hour = Mathf.MoveTowards(Daylight.I.hour, Until[D.step], dt * .016f); Daylight.I.dust = Mathf.MoveTowards(Daylight.I.dust, D.step == 4 ? .36f : D.step == 3 && Water > .6f ? .12f : 0, dt * .05f); if (sinceHit > 5 && Heat < 1) D.health = Mathf.Min(1, D.health + dt * .02f);
+            if (Card != null && (cardT = Words.Hold(Card, cardT, dt, Dead)) < 0) { Card = null; if (Dead) Again(); } if (Card != null && !Dead && cardT < 9 && (Pad.Jump || Pad.Use)) cardT = 0; fade = Mathf.MoveTowards(fade, 0, dt * .5f); Black = Mathf.Max(fade, Mathf.MoveTowards(Black, Dead && cardT < 3.5f ? 1 : 0, dt * .9f)); P.Locked = Dead || Card != null; if (Dead || Card != null) return; StepT += dt; Daylight.I.hour = Mathf.MoveTowards(Daylight.I.hour, Until[D.step], dt * .016f); Daylight.I.dust = Mathf.MoveTowards(Daylight.I.dust, D.step == 4 ? .36f : D.step == 3 && Water > .6f ? .12f : 0, dt * .05f); if (sinceHit > 5 && Heat < 1) D.health = Mathf.Min(1, D.health + dt * .02f);
             Shade = N.Shade(P.Feet); Teeth(); Paws(dt); if (!Dead) Story(dt);
             if (NoteT < 0 && (hint -= dt) < 0) { hint = 20; Say(D.step switch { 0 => Part == 0 ? $"{LT}: creep through the high plants. They look up from time to time; then stop." : "It loses blood all the time. Follow the red drops, and wait.", 1 => $"{Y}: eat. When you hear one of them coming, look for it and snap: {A}.", 2 => "The leaf shows the next shade.", 3 => $"{Y}: drink while its head is down. {LT} and no step: then it calms down.", _ => Part == 0 ? $"{Y}: call, and go where the answer comes from." : Aim() }, 6); }
         }
@@ -88,7 +88,7 @@ namespace Prehistoric
             if (D.step == 1)
             {
                 bool free = robbers.Count(r => r.Near) == 0 && StepT > 5; foreach (var r in robbers) { r.Turn(Eating, free && Eaten > .04f); if (r.Near) free = false; if (r.State == Robber.S.Tear) Meat -= dt * .058f; } if (Meat < .5f && !told2) { told2 = true; Say("They have half of it already!", 4); } if (Meat <= 0) { Die("They carried off all the meat."); return; }
-                if (Eaten >= 1) { Stand(); wait = 2.5f; foreach (var r in robbers) while (r.Here) { r.nerve = 1; r.Bitten(); } NoteT = 0; Say("You are full. The rest is theirs.", 5); if (!D.done) Music.Swell(8); }
+                if (Eaten >= 1) { Stand(); wait = 2.5f; foreach (var r in robbers) while (r.Here) { r.nerve = 1; r.Bitten(); } NoteT = 0; Words.Clear(); Say("You are full. The rest is theirs.", 5); if (!D.done) Music.Swell(8); }
             }
             if (D.step == 2)
             {
@@ -105,7 +105,7 @@ namespace Prehistoric
             }
         }
         // ---------------------------------------------------------------- the end of the storm
-        void Finish() { Ending = true; P.Locked = true; D.done = true; endT = 0; Stand(); try { File.WriteAllText(file, JsonUtility.ToJson(D)); } catch (IOException) { } Chapters.Done("Gorgon"); Prompt = Card = Note = null; NoteT = 0; Music.Swell(80); }
+        void Finish() { Ending = true; P.Locked = true; D.done = true; endT = 0; Stand(); try { File.WriteAllText(file, JsonUtility.ToJson(D)); } catch (IOException) { } Chapters.Done("Gorgon"); Prompt = Card = Note = null; NoteT = 0; Words.Clear(); Music.Swell(80); }
         void End(float dt)
         {
             float was = endT; endT += dt; var c = P.cam.transform; Vector3 f = N.leeLook, r = Vector3.Cross(Vector3.up, f); if (endT < 2.5f) { Black = Mathf.MoveTowards(Black, 1, dt * .7f); return; }

@@ -18,8 +18,8 @@ namespace Prehistoric
     public sealed class Vr : MonoBehaviour
     {
         public static bool On { get; private set; } public static Vr I { get; private set; } public static string Trouble { get; private set; }
-        /// <summary>Turning with the right stick: in steps (kinder to the stomach) or smoothly. Ring: the sides darken while you move.</summary>
-        public static bool Steps { get => PlayerPrefs.GetInt("vrSteps", 1) == 1; set => PlayerPrefs.SetInt("vrSteps", value ? 1 : 0); } public static bool Ring { get => PlayerPrefs.GetInt("vrRing", 1) == 1; set => PlayerPrefs.SetInt("vrRing", value ? 1 : 0); }
+        /// <summary>Turning with the right stick: in steps (kinder to the stomach) or smoothly. Ring: the sides darken while you move. Dan wants both off until somebody switches them on.</summary>
+        public static bool Steps { get => PlayerPrefs.GetInt("vrTurnSteps", 0) == 1; set => PlayerPrefs.SetInt("vrTurnSteps", value ? 1 : 0); } public static bool Ring { get => PlayerPrefs.GetInt("vrDarkRing", 0) == 1; set => PlayerPrefs.SetInt("vrDarkRing", value ? 1 : 0); }
         static bool flat;
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Init() { On = false; flat = GameArgs.Has("-vrFlat"); if (flat || GameArgs.Has("-vr")) Begin(); if (GameArgs.Value("-vrTwice") != null) { var g = new GameObject("Twice"); DontDestroyOnLoad(g); g.AddComponent<Vr.Twice>().dir = GameArgs.Value("-vrTwice"); } }
@@ -54,7 +54,7 @@ namespace Prehistoric
         // ---- set up
         Camera eye, game; Transform rig; Material panel, cover; MeshRenderer sheet; RenderTexture page; Camera lens; UniversalRenderPipelineAsset was; VolumeProfile quiet; GameObject vol; Gamepad touch;
         /// <summary>The camera the marks on the sheet are worked out with: it sees exactly what the sheet covers.</summary>
-        public static Camera Lens => I.lens; public static Camera Eye => I ? I.eye : null; const float High = 54, Far = 1.7f;
+        public static Camera Lens => I.lens; public static Camera Eye => I ? I.eye : null; /* smaller while you play, so that the gauges are not at the edge of what you can see */ static float High => Still ? 54 : 48; static bool Still => Time.timeScale == 0 || Menu || Guide.Up; const float Far = 1.7f;
         void Awake()
         {
             I = this; rig = new GameObject("Rig").transform; rig.SetParent(transform, false); var e = new GameObject("Eye"); e.transform.SetParent(rig, false); eye = e.AddComponent<Camera>(); e.tag = "MainCamera"; eye.stereoTargetEye = StereoTargetEyeMask.Both; eye.GetUniversalAdditionalCameraData().renderPostProcessing = true;
@@ -101,7 +101,7 @@ namespace Prehistoric
             System.Collections.IEnumerator Shot(string n) { yield return new WaitForEndOfFrame(); var t = ScreenCapture.CaptureScreenshotAsTexture(flat ? ScreenCapture.StereoScreenCaptureMode.LeftEye : ScreenCapture.StereoScreenCaptureMode.BothEyes); System.IO.File.WriteAllBytes($"{dir}/{n}.jpg", t.EncodeToJPG(90)); Destroy(t); }
             foreach (var s in all)
             {
-                Pad.Scripted = false; FakeLook = Vector2.zero; Chapters.Open(s == "Title" ? null : s); yield return new WaitForSecondsRealtime(s == "Title" ? 5 : 15); yield return Shot(s + "_1"); if (s == "Title") { Pad.Scripted = true; Pad.SUse = true; yield return new WaitForSecondsRealtime(1.5f); yield return Shot("Title_2"); Pad.SBack = true; yield return new WaitForSecondsRealtime(.5f); continue; } if (!game) { rep.AppendLine($"FAIL  {s}: no camera"); bad++; continue; }
+                Pad.Scripted = false; FakeLook = Vector2.zero; Chapters.Open(s == "Title" ? null : s); yield return new WaitForSecondsRealtime(s == "Title" ? 5 : 15); yield return Shot(s + "_1"); if (s != "Title") { Pad.Scripted = Words.Patient = true; for (int q = 0; q < 3; q++) { Words.SPress = true; yield return new WaitForSecondsRealtime(.8f); } Words.SPress = Words.Patient = Pad.Scripted = false; yield return new WaitForSecondsRealtime(4); /* the opening card waits for a button and holds the animal still until then */ } if (s == "Title") { Pad.Scripted = true; Pad.SUse = true; yield return new WaitForSecondsRealtime(1.5f); yield return Shot("Title_2"); Pad.SBack = true; yield return new WaitForSecondsRealtime(.5f); continue; } if (!game) { rep.AppendLine($"FAIL  {s}: no camera"); bad++; continue; }
                 string line = ""; bool ok = true; foreach (var k in new[] { new Vector2(50, 12), new Vector2(-50, -12), new Vector2(0, 0) })
                 {
                     float off = yawOff; FakeLook = k; float t0 = Time.realtimeSinceStartup; int f0 = Time.frameCount; yield return new WaitForSecondsRealtime(1.5f); float fps = (Time.frameCount - f0) / (Time.realtimeSinceStartup - t0); var head = Quaternion.Euler(0, yawOff, 0) * hr * Vector3.forward; var body = game.transform.forward; float a = Mathf.DeltaAngle(Mathf.Atan2(head.x, head.z) * Mathf.Rad2Deg, Mathf.Atan2(body.x, body.z) * Mathf.Rad2Deg), b = (Mathf.Asin(body.y) - Mathf.Asin(head.y)) * Mathf.Rad2Deg, roll = Mathf.Abs(Mathf.DeltaAngle(0, eye.transform.eulerAngles.z)), far = (eye.transform.position - game.transform.position).magnitude / Scale, own = Mathf.Abs(Mathf.DeltaAngle(off, yawOff));
@@ -131,7 +131,7 @@ namespace Prehistoric
         public static Vector2 Steer() { lookAt = Time.frameCount; return steer; }
         void Update()
         {
-            if (!game) Find(); if (!game) return; Head(); Sharp(); if (touch != null) Touch(); Choices(); if (page == null) { if (page) page.Release(); page = new RenderTexture(1920, 1080, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { useMipMap = true, autoGenerateMips = false, anisoLevel = 8 }; panel.mainTexture = page; } lens.aspect = Wide / 1080;
+            if (!game) Find(); if (!game) return; Head(); Sharp(); if (touch != null) Touch(); Choices(); if (page == null || page.width != Screen.width || page.height != Screen.height) { if (page) { page.Release(); Destroy(page); } /* texts are always laid out for the whole window: a smaller sheet showed only its top left part (a 4K screen: no gauges, half a menu) */ page = new RenderTexture(Screen.width, Screen.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { useMipMap = true, autoGenerateMips = false, anisoLevel = 8 }; panel.mainTexture = page; } lens.aspect = Wide / 1080;
             if (!Menu && Time.timeScale > 0 && !Pad.Scripted)
             {
                 float x = Pad.Turning; if (Steps) { if (Mathf.Abs(x) < .35f) turnArm = 0; else if (Mathf.Abs(x) > .7f && turnArm == 0) { turnArm = 1; yawOff += 30 * Mathf.Sign(x); blink = Mathf.Max(blink, .55f); } } else yawOff += x * Mathf.Abs(x) * 110 * Time.deltaTime;
@@ -158,19 +158,19 @@ namespace Prehistoric
             if (!game || !On) return; bool first = done != Time.frameCount; done = Time.frameCount; Place(!first); if (!first) return; eye.clearFlags = game.clearFlags; eye.backgroundColor = Menu ? new Color(.012f, .016f, .013f) : game.backgroundColor; if (Menu) { eye.clearFlags = CameraClearFlags.SolidColor; eye.cullingMask = 1; } else eye.cullingMask = game.cullingMask; if (flat) eye.fieldOfView = 80;
             // the sheet follows the head softly; while a menu or a card is up it stands still, unless you turn well away from it
             var e = hr.eulerAngles; var want = Quaternion.Euler(Mathf.Clamp(Mathf.DeltaAngle(0, e.x), -60, 60) * .8f, e.y, 0); float off = Quaternion.Angle(sheetAt, want), dt = Time.unscaledDeltaTime; bool still = Time.timeScale == 0 || Menu || Guide.Up; if (!placed || blink == 1) { sheetAt = want; placed = true; } else if (still) { if (off > 38) hold = 1; if (hold > 0) { sheetAt = Quaternion.Slerp(sheetAt, want, 1 - Mathf.Exp(-dt * 4)); if (off < 4) hold = 0; } } else if (off > 2) sheetAt = Quaternion.Slerp(sheetAt, want, (1 - Mathf.Exp(-dt * 7)) * Mathf.Clamp01((off - 2) / 8));
-            lens.transform.localPosition = hp; lens.transform.localRotation = sheetAt; lens.nearClipPlane = eye.nearClipPlane; float d = Far, h = 2 * d * Mathf.Tan(High * .5f * Mathf.Deg2Rad); sheet.transform.localPosition = new Vector3(0, 0, d); sheet.transform.localScale = new Vector3(h * lens.aspect, h, 1);
-            var c = covers; if (blink > 0) c = Over(c, new Color(0, 0, 0, Mathf.SmoothStep(0, 1, blink))); cover.SetColor("_Cover", c); cover.SetColor("_Edge", edges); cover.SetFloat("_Tunnel", tunnel);
+            lens.fieldOfView = High; lens.transform.localPosition = hp; lens.transform.localRotation = sheetAt; lens.nearClipPlane = eye.nearClipPlane; float d = Far, h = 2 * d * Mathf.Tan(High * .5f * Mathf.Deg2Rad); sheet.transform.localPosition = new Vector3(0, 0, d); sheet.transform.localScale = new Vector3(h * lens.aspect, h, 1);
+            var c = covers; if (blink > 0) c = Over(c, new Color(0, 0, 0, Mathf.SmoothStep(0, 1, blink))); cover.SetColor("_Cover", c); cover.SetColor("_Edge", Color.clear); cover.SetFloat("_Tunnel", tunnel);
         }
         int done = -1;
 
         // ---- the sheet
-        Color covers, edges, covers1, edges1; static Color Over(Color under, Color c) { float a = c.a + under.a * (1 - c.a); if (a < .001f) return Color.clear; var r = (c * c.a + under * (under.a * (1 - c.a))) / a; r.a = a; return r; }
+        Color covers, covers1; static Color Over(Color under, Color c) { float a = c.a + under.a * (1 - c.a); if (a < .001f) return Color.clear; var r = (c * c.a + under * (under.a * (1 - c.a))) / a; r.a = a; return r; }
         /// <summary>true: this box over the whole screen goes round the player instead of on the sheet.</summary>
-        public static bool Takes(Rect r, Color c, bool sides) { if (!On || !I || Menu || Guide.Up || r.x > 1 || r.y > 1 || r.height < 1078 || r.width < Wide - 2) return false; if (Event.current.type == EventType.Repaint) { if (sides) I.edges1 = Over(I.edges1, c); else { I.covers1 = Over(I.covers1, c); if (c.a > .5f && c.maxColorComponent < .2f && I.page && RenderTexture.active == I.page) GL.Clear(false, true, Color.clear); /* what lay under it is gone, as on the screen */ } } return true; }
+        public static bool Takes(Rect r, Color c) { if (!On || !I || Menu || Guide.Up || r.x > 1 || r.y > 1 || r.height < 1078 || r.width < Wide - 2) return false; if (Event.current.type == EventType.Repaint) { { I.covers1 = Over(I.covers1, c); if (c.a > .5f && c.maxColorComponent < .2f && I.page && RenderTexture.active == I.page) GL.Clear(false, true, Color.clear); /* what lay under it is gone, as on the screen */ } } return true; }
         /// <summary>How wide the sheet is, 1080 high: narrower while you play, so that nothing sits at the edge of what you can see.</summary>
-        public static float Wide => Menu || Guide.Up ? 1920 : 1620;
-        internal void PageStart() { if (!page) return; covers1 = edges1 = Color.clear; before = RenderTexture.active; RenderTexture.active = page; GL.Clear(true, true, Color.clear); } RenderTexture before;
-        internal void PageEnd() { if (!page) return; RenderTexture.active = before; page.GenerateMips(); covers = covers1; edges = edges1; if (flat || GameArgs.Has("-vrPage")) return; }
+        public static float Wide => Menu || Guide.Up ? 1920 : Still ? 1620 : 1440;
+        internal void PageStart() { if (!page) return; covers1 = Color.clear; before = RenderTexture.active; RenderTexture.active = page; GL.Clear(true, true, Color.clear); } RenderTexture before;
+        internal void PageEnd() { if (!page) return; RenderTexture.active = before; page.GenerateMips(); covers = covers1; if (flat || GameArgs.Has("-vrPage")) return; }
 
         // ---- the two controllers, as one gamepad: A B X Y, sticks and triggers as on a gamepad; either grip = the shoulder buttons; the right stick up or down = the next or last thing you carry
         void Touch()
@@ -191,7 +191,7 @@ namespace Prehistoric
             var g = Gamepad.current; if (g.leftStickButton.wasPressedThisFrame) Flip(0); if (g.leftShoulder.wasPressedThisFrame) Flip(1); if (g.rightShoulder.wasPressedThisFrame) Flip(2);
         }
         static void Flip(int w) { if (w == 0) Steps = !Steps; else if (w == 1) Ring = !Ring; else Centre(); if (w < 2) PlayerPrefs.Save(); Sfx.Play("pickup", .3f); }
-        public static string[] Lines() => new[] { $"{(Hands ? "Press the left stick" : Pad.N("Press the left stick", "T"))}: you turn {(Steps ? "in steps" : "smoothly")}", $"{(Hands ? "Left grip" : Pad.N("Left bumper", "R"))}: dark ring while you move {(Ring ? "on" : "off")}", $"{(Hands ? "Right grip" : Pad.N("Right bumper", "C"))}: make this direction straight ahead" };
+        public static string[] Lines() => new[] { $"{(Hands ? "Press the left stick" : Pad.N("Press the left stick", "T"))}: you turn {(Steps ? "in steps" : "smoothly")}", $"{(Hands ? "Left grip" : Pad.N("Left bumper", "R"))}: the dark ring while you move is {(Ring ? "on" : "off")}", $"{(Hands ? "Right grip" : Pad.N("Right bumper", "C"))}: make this direction straight ahead" };
         GamepadState sent; static bool Same(GamepadState a, GamepadState b) => a.buttons == b.buttons && a.leftStick == b.leftStick && a.rightStick == b.rightStick && a.leftTrigger == b.leftTrigger && a.rightTrigger == b.rightTrigger;
         public static void Buzz(float low, float high) { if (!On || flat) return; float a = Mathf.Clamp01(Mathf.Max(low, high * .8f)); foreach (var n in new[] { XRNode.LeftHand, XRNode.RightHand }) { var d = InputDevices.GetDeviceAtXRNode(n); if (!d.isValid) continue; if (a < .01f) d.StopHaptics(); else d.SendHapticImpulse(0, a, .2f); } }
         /// <summary>Puts "ahead" where you are looking now.</summary>

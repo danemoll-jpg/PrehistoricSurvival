@@ -56,7 +56,7 @@ namespace Prehistoric.EditorTools
             var vp = AssetDatabase.LoadAssetAtPath<VolumeProfile>(Set + "Look.asset"); if (vp == null) { vp = ScriptableObject.CreateInstance<VolumeProfile>(); AssetDatabase.CreateAsset(vp, Set + "Look.asset"); }
             T Get<T>() where T : VolumeComponent { if (!vp.TryGet<T>(out var c)) { c = vp.Add<T>(true); AssetDatabase.AddObjectToAsset(c, vp); } return c; }
             var tm = Get<Tonemapping>(); tm.mode.Override(TonemappingMode.ACES); var bl = Get<Bloom>(); bl.threshold.Override(1.05f); bl.intensity.Override(.55f); bl.scatter.Override(.72f);
-            var ca = Get<ColorAdjustments>(); ca.postExposure.Override(.42f); ca.contrast.Override(2); ca.saturation.Override(8); var vg = Get<Vignette>(); vg.intensity.Override(.27f); vg.smoothness.Override(.45f);
+            var ca = Get<ColorAdjustments>(); ca.postExposure.Override(.42f); ca.contrast.Override(2); ca.saturation.Override(8); var vg = Get<Vignette>(); vg.intensity.Override(0); vg.smoothness.Override(.45f);
             var fg = Get<FilmGrain>(); fg.intensity.Override(.16f); fg.response.Override(.8f); var df = Get<DepthOfField>(); df.mode.Override(DepthOfFieldMode.Gaussian); df.gaussianStart.Override(110); df.gaussianEnd.Override(420); df.gaussianMaxRadius.Override(.8f);
             var mb = Get<MotionBlur>(); mb.intensity.Override(.12f); EditorUtility.SetDirty(vp);
         }

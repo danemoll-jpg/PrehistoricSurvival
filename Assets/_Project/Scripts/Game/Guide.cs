@@ -14,11 +14,11 @@ namespace Prehistoric
         [System.Serializable] sealed class Book { public Entry[] animals; }
         // the animal you play in each chapter, in the order of the guide; the others of a chapter follow it
         static readonly Dictionary<string, string> Own = new Dictionary<string, string> { { "Cell", "first-cell" }, { "River", "tiktaalik" }, { "Swamp", "hylonomus" }, { "Burrow", "thrinaxodon" }, { "Forest", "cimolodon" }, { "Rex", "tyrannosaurus" }, { "Canopy", "teilhardina" }, { "Owl", "primoptynx" }, { "Stream", "indohyus" }, { "Estuary", "ambulocetus" }, { "Sea", "dorudon" }, { "Giant", "basilosaurus" }, { "Mega", "megalodon" }, { "Glide", "maiopatagium" }, { "Ape", "ekembo" }, { "Valley", "australopithecus" }, { "Cat", "dinofelis" }, { "Lake", "homo-erectus" }, { "Ice", "homo-sapiens" }, { "Mammoth", "woolly-mammoth" }, { "Lion", "cave-lion" }, { "Gorgon", "inostrancevia" }, { "Dawn", "haikouichthys" } };
-        static Guide me; static int shut = -1; public static Entry[] All { get; private set; } public static bool Up => me != null || shut == Time.frameCount; public static int At => me ? me.at : -1;
+        static Guide me; static int shut = -1; public static Entry[] All { get; private set; } public static bool Up => me != null || shut == Time.frameCount || Messages.Up; public static int At => me ? me.at : -1;
         readonly List<(string text, int i)> rows = new List<(string, int)>(); readonly Dictionary<string, Texture2D> pics = new Dictionary<string, Texture2D>(); int at; float top, held, wheel; bool stick; Rect list;
 
         /// <summary>For the chapters: true as long as the guide is open. Y on the pause screen opens it.</summary>
-        public static bool Over(bool paused) { if (Up) return true; if (!paused || !Pad.Eat) return false; Open(Chapters.AsCat ? "Cat" : UnityEngine.SceneManagement.SceneManager.GetActiveScene().name); return true; }
+        public static bool Over(bool paused) { if (Up) return true; Words.Tick(paused); if (paused && Pad.Use) { Messages.Open(); return true; } if (!paused || !Pad.Eat) return false; Open(Chapters.AsCat ? "Cat" : UnityEngine.SceneManagement.SceneManager.GetActiveScene().name); return true; }
         public static void Open(string scene) { if (me) return; me = new GameObject("Guide").AddComponent<Guide>(); me.at = Mathf.Max(0, System.Array.FindIndex(All, e => Own.TryGetValue(scene, out var id) && e.id == id)); me.top = -1; Sfx.Play("pickup", .4f); }
         static void Close() { if (!me) return; shut = Time.frameCount; var g = me; me = null; Destroy(g.gameObject); }
         protected override void Awake()

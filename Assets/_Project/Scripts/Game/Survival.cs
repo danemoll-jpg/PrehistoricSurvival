@@ -29,7 +29,7 @@ namespace Prehistoric
         public int Bits => bits.Count; public bool BitAt(int i, out Food k, out Vector3 p) { var b = bits[i]; k = b.k; p = b.g ? b.g.transform.position : Vector3.zero; return b.g; } public static bool KeepsWell(Food k) => Keeps[(int)k];
         public float Sniffing { get; private set; } float smellHint = 5;
         void Smell(float dt) { Sniffing = Mathf.Max(0, Sniffing - dt); if (Pad.Sniff && Sniffing < 5.2f) { Sniffing = 6; D.sniffed = true; Sfx.Play("sniff", .7f); } if (!D.sniffed && !Safe && Card == null && NoteT <= 0 && (smellHint -= dt) < 0) { smellHint = 40; Say($"{Pad.N("Right bumper", "R")}: sniff the air for food"); } }
-        void Say(string s) { Note = s; NoteT = 6; }
+        void Say(string s) { Note = s; NoteT = 6; Words.Say(s, 6); }
         public void Tell(string s) => Say(s);
         /// <summary>One item out of the store, if there is one.</summary>
         public bool Steal() { if (D.stored <= 0) return false; D.stored--; Pile(); return true; }
@@ -60,7 +60,7 @@ namespace Prehistoric
         {
             if (Guide.Over(Paused)) return; if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused) Save(); } if (Paused) { if (Pad.Quit) Chapters.Open(null); return; }
             Daylight.I.minutesPerDay = impact.Running ? 14 : 10; float dt = Time.deltaTime, h = Daylight.I.hour; NoteT -= dt; HurtT -= dt * 1.2f; hurtWait -= dt; if (rumble > 0 && (rumble -= dt) <= 0) Pad.Rumble(0, 0);
-            if (!Epilogue && Card != null && (cardT -= dt) < 0) { Card = null; if (Dead) NewLife(); } if (!Epilogue) Black = Mathf.MoveTowards(Black, Dead && cardT < 5.6f || Asleep && sleepT > .4f ? 1 : 0, dt * .8f); if (Reel(dt)) return; if (Asleep) { Sleep(dt); return; } if (Choosing) { Choose3(); Sounds(dt); return; } if (Dead) { Sounds(dt); return; } h = Daylight.I.hour;
+            if (!Epilogue && Card != null && (cardT = Words.Hold(Card, cardT, dt, Dead)) < 0) { Card = null; if (Dead) NewLife(); } if (!Epilogue) Black = Mathf.MoveTowards(Black, Dead && cardT < 5.6f || Asleep && sleepT > .4f ? 1 : 0, dt * .8f); if (Reel(dt)) return; if (Asleep) { Sleep(dt); return; } if (Choosing) { Choose3(); Sounds(dt); return; } if (Dead) { Sounds(dt); return; } h = Daylight.I.hour;
             if (D.day == LastDay && h >= Impact.Hour && h < 20 && !impact.Running && !D.ended) impact.Begin(); if (!Asleep && Daylight.I.day > D.morning && h >= 6.5f) Morning(false); bool cold = Now == Season.Winter && !Safe && !Has(Trait.Fur);
             float effort = P.Running ? 2.6f : P.Speed > 1 ? 1.4f : 1; D.food = Mathf.Max(0, D.food - dt * effort * (cold ? 1.6f : 1) / 420f); if (D.food <= 0) { D.health -= dt / 70f; if (D.health <= 0) { D.health = .001f; Hurt(1, "You starved.", Vector3.up); } } else if (D.food > .35f && !cold && !(impact.Running && impact.T > 95)) D.health = Mathf.Min(1, D.health + dt * (Safe ? .02f : .006f));
             if (chew > 0) chew -= dt; Smell(dt); Reach(); if (h > 18 && !warnedDusk) { warnedDusk = true; Say(D.stored < Need ? $"It is getting dark. The store has {D.stored} of {Need}." : "It is getting dark. Go home and sleep."); } if (!impact.Running) { Weather(dt); Visitors(dt); } Sounds(dt);

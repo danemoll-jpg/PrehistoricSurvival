@@ -33,7 +33,7 @@ namespace Prehistoric
             Vector3 a = W.den, d = new Vector3(.12f, -.52f, 1).normalized; a.y += .75f; for (int i = 0; i < 9; i++) E.Dig(a + d * (i * .95f), 1.25f + (i > 6 ? .25f : 0), true); var e = a + d * 8.6f; E.Dig(e + new Vector3(1.0f, .1f, .4f), 1.45f, true); E.Dig(e + new Vector3(-.9f, .1f, .8f), 1.45f, true); D.home = e - Vector3.up * 1.1f;
         }
         void Home() { var h = D.home; if (E.Field(h + Vector3.up * .6f) > 0) h = W.den + Vector3.up * .3f; P.Place(h, W.den - h); }
-        void Say(string s) { Note = s; NoteT = 6; } public void Tell(string s) => Say(s);
+        void Say(string s) { Note = s; NoteT = 6; Words.Say(s, 6); } public void Tell(string s) => Say(s);
 
         // ---------------------------------------------------------------- the hunter's side
         public void Hunted(Protero h) { Say("It has seen you. Get under the ground, or run."); P.Shake = .3f; Pad.Rumble(.5f, .1f); rumble = .3f; }
@@ -90,7 +90,7 @@ namespace Prehistoric
         {
             if (Guide.Over(Paused)) return; if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused) Save(); } if (Paused) { if (Pad.Quit) { Paused = false; Chapters.Open(null); } return; }
             float dt = Time.deltaTime; NoteT -= dt; HurtT -= dt * 1.2f; hurtWait -= dt; stoneT -= dt; if (rumble > 0 && (rumble -= dt) <= 0) Pad.Rumble(0, 0); Daylight.I.cover = Mathf.MoveTowards(Daylight.I.cover, Mathf.Clamp01(P.Cover / 3), dt * 3); Sounds(dt); if (Flooded) Water(dt); else { D.day = Mathf.Max(D.day, Daylight.I.day); float lv = DryLand.LevelAt(Days); W.level = Mathf.Abs(lv - W.level) > .6f ? lv : Mathf.MoveTowards(W.level, lv, dt * .1f); }
-            if (Ending) { End(dt); return; } if (Card != null && (cardT -= dt) < 0) { Card = null; if (Dead) Again(); } Black = Mathf.MoveTowards(Black, Dead && cardT < 4.6f || Resting && restT > .3f ? 1 : 0, dt * .8f); if (Dead) return; if (Resting) { Rest(dt); return; }
+            if (Ending) { End(dt); return; } if (Card != null && (cardT = Words.Hold(Card, cardT, dt, Dead)) < 0) { Card = null; if (Dead) Again(); } Black = Mathf.MoveTowards(Black, Dead && cardT < 4.6f || Resting && restT > .3f ? 1 : 0, dt * .8f); if (Dead) return; if (Resting) { Rest(dt); return; }
             if (!Flooded) { Needs(dt); Storm(dt); if ((saveT += dt) > 60) { saveT = 0; Save(); } }
             if (P.Bites > 0 && Time.frameCount % 20 == 0) { float was = D.deep; D.deep = E.Deepest(out _); if (was < Deep && D.deep >= Deep && !Flooded) { Sfx.Play("grown", .7f); Say(D.fat >= Fat ? Aim() : "Deep enough: the heat will not reach you here. Now grow fat."); } }
             Sniffing = Mathf.Max(0, Sniffing - dt); if (Pad.Sniff && Sniffing < 5.2f) { Sniffing = 6; D.sniffed = true; Sfx.Play("sniff", .7f); } if (!Flooded) Food(dt); Mouth(dt); Hints(dt);
@@ -162,10 +162,10 @@ namespace Prehistoric
         }
         void End(float dt)
         {
-            if (D.stage == 1 && !D.done) { Black = Mathf.MoveTowards(Black, 1, dt * .4f); if (Black < 1 || (cardT -= dt) > 0) return; if (reel.Count > 0) { var (s, t) = reel.Dequeue(); Card = s; cardT = t; if (s.Contains("thunder")) Sfx.Play("thunder", .8f); return; } StartFlood(); return; }
+            if (D.stage == 1 && !D.done) { Black = Mathf.MoveTowards(Black, 1, dt * .4f); if (Black < 1 || (cardT = Words.Reel(Card, cardT, dt)) > 0) return; if (reel.Count > 0) { var (s, t) = reel.Dequeue(); Card = s; cardT = t; if (s.Contains("thunder")) Sfx.Play("thunder", .8f); return; } StartFlood(); return; }
             // first a look at the land when the green has come back
             if (calmT >= 0) { calmT += dt; if (calmT < 2.6f) { Black = Mathf.MoveTowards(Black, 1, dt * .6f); P.Locked = true; return; } if (Daylight.I.rain > 0) { Daylight.I.rain = 0; Daylight.I.hour = 7.6f; W.green = 1; W.damp = .35f; W.level = -1.8f; W.clear = 2; W.Apply(); foreach (var k in kin.GetComponentsInChildren<Kin>()) k.doze = 0; var a = kin.transform.position; Vector3 dn = new Vector3(-.35f, 0, -1).normalized, me = a - dn * 5 + Vector3.Cross(Vector3.up, dn) * 3; me.y = E.H(me) + .1f; P.Place(me, dn); kin.transform.rotation = Quaternion.LookRotation(new Vector3(-.7f, 0, -1)); Card = "A few weeks later"; } Black = Mathf.MoveTowards(Black, calmT > 14 ? 1 : 0, dt * .5f); P.Locked = calmT > 14; if (calmT > 7) Card = null; if (calmT < 16.5f) return; calmT = -1; cardT = 0; }
-            Prompt = null; if ((cardT -= dt) > 0) return; if (reel.Count > 0) { var (s, t) = reel.Dequeue(); Card = s; cardT = t; return; }
+            Prompt = null; if ((cardT = Words.Reel(Card, cardT, dt)) > 0) return; if (reel.Count > 0) { var (s, t) = reel.Dequeue(); Card = s; cardT = t; return; }
             if (!Summary) { Card = null; if (!Choosing) { Choosing = true; OfferAt = 0; } int d = Pad.Pick + Pad.Flick; if (d != 0) { OfferAt = (OfferAt + (d > 0 ? 1 : -1) + Gifts.Length) % Gifts.Length; Sfx.Play("pickup", .4f); } if (Pad.Use || Pad.Jump) { Chapters.Keep("Burrow", Gifts[OfferAt].t); Choosing = false; Summary = true; Sfx.Play("grown", .8f); Card = $"END OF THE BURROW CHAPTER\n \nPassed on to your children: {Gifts[OfferAt].name.ToLower()}. {Gifts[OfferAt].what}.\n \nThrinaxodon is known from South Africa and Antarctica. One was found curled up in its burrow,\nprobably asleep through the dry season, when a flood filled the tunnel and buried it.\nProterosuchus lived in the same place, by the same drying rivers.\nWhether Thrinaxodon had fur is a good guess, not a known fact.\n \n{Pad.N("A", "Space")}   On to the next chapter, 185 million years later"; } return; }
             if (Pad.Jump) Chapters.Open("Forest");
         }

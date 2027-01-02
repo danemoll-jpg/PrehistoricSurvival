@@ -13,7 +13,7 @@ namespace Prehistoric
         public bool HasSpot { get; private set; } public Vector3 Spot { get; private set; } public Vector3 SpotN { get; private set; } Transform spotT; Limber spotL; public static readonly System.Collections.Generic.List<Limber> limbers = new System.Collections.Generic.List<Limber>();
         Vector3 bow; float mount, tired; Vector3 mFrom, mTo, mN, seatAt; Transform seat, mOn; static readonly RaycastHit[] hits = new RaycastHit[16];
         protected override float Tall => .42f; protected override float EyeAt => .73f; protected override float EyeFwd => .20f;
-        protected override bool Balances => false; protected override bool Guides => false; /* it has its own ways, see below */
+        protected override bool Balances => false; protected override bool Exact => !Before; protected override bool Guides => false; /* it has its own ways, see below */
         protected override void Awake() { S = Size; base.Awake(); I = this; if (Chapters.ApeGift == 0) Strength = 1.4f; walk = 15; run = 38; gravity = 62; jumpUp = 21; jumpOut = 21; Pad.Hands = true; limbers.Clear(); limbers.AddRange(FindObjectsByType<Limber>()); }
         void OnDestroy() => Pad.Hands = false;
         public new void Place(Vector3 p, Vector3 fwd) { Release(0); Release(1); mount = 0; seat = null; base.Place(p, fwd); }
@@ -26,15 +26,39 @@ namespace Prehistoric
         protected override void Update()
         {
             float dt = Mathf.Min(Time.deltaTime, .04f); if (dt <= 0) return; if (Grounded && seat) { Vector3 d = seat.TransformPoint(seatAt) - transform.position; if (d.sqrMagnitude < 25) transform.position += d; }
-            tired -= dt; Seek(); for (int i = 0; i < 2; i++) Fingers(i, !Locked && tired <= 0 && (i == 0 ? Pad.Left : Pad.Right), dt);
+            tired -= dt; Seek(); if (CanStep) { var c = spotT.GetComponentInChildren<CapsuleCollider>(); Keep(c ? c.transform : spotT, Spot + Vector3.up * (c ? c.radius : .3f), Vector3.up); } else if (CanCross) Keep(spotT, Spot, SpotN); for (int i = 0; i < 2; i++) Fingers(i, !Locked && tired <= 0 && (i == 0 ? Pad.Left : Pad.Right), dt);
             if (Grounded && Up.y < -.3f && !Holding && Stamina < .03f) { Grounded = false; air = 0; vel = Up * 6; }
             on = null; bool was = Grounded; base.Update(); if (Grounded && Up.y < -.3f) Stamina = Mathf.Max(0, Stamina - dt * .20f); // clinging under a limb is work; a trunk always holds you, so that a tired ape can still get away
             if (Grounded && was && Holding) Tether();
             if (Grounded && on) { seat = on; seatAt = seat.InverseTransformPoint(transform.position); } else if (!Grounded) seat = null; Under = Grounded && seat ? seat.GetComponentInParent<Limber>() : null;
-            Clamber(dt);
+            if (!Before && Grounded && !Under && Ground != "litter" && Woods.I) { Vector3 fl = Woods.Floor(transform.position); if (transform.position.y < fl.y - 1.2f) { Turn(Quaternion.FromToRotation(Up, Vector3.up)); transform.position = fl; Ground = "litter"; seat = null; vel = Vector3.zero; } } /* down a root, and never on under the ground */
+            if (!Foot(dt)) Clamber(dt);
             // where the weight goes: on the feet, or shared by the hands
             if (Under) Under.Load(transform.position, Holding ? .55f : 1); int n = (hand[0].on ? 1 : 0) + (hand[1].on ? 1 : 0); if (!Grounded) foreach (var h in hand) if (h.on && h.limb) h.limb.Load(h.P, 1f / n);
         }
+
+        // ---------------------------------------------------------------- on a wide limb
+        float across1; /// <summary>A limb is round: without this the feet drift down its side, and the view and the steering turn with them. Going along it you stay on top; over its side only when you keep pushing that way.</summary>
+        protected override Vector3 Balance(Vector3 want, float dt)
+        {
+            OnLimb = false; if (Before || Ground == "litter" || Holding || !Woods.I || !Woods.I.Limb(transform.position, out _, out var ax, out var tp) || Mathf.Abs(Vector3.Dot(Up, ax)) > .6f) { across1 = 0; return want; } float high = Vector3.Dot(Up, tp); if (high < .1f) return want; /* hanging on below is allowed: the eagle cannot reach you there */
+            OnLimb = true; axis = ax; top = tp; Vector3 al = Vector3.ProjectOnPlane(ax, Up).normalized, side = Vector3.Cross(al, Up).normalized; if (Vector3.Dot(side, tp) < 0) side = -side; float all = want.magnitude, s = Vector3.Dot(want, side), off = Vector3.Angle(Up, tp), k = Mathf.Clamp01((off - 6) / 24);
+            if (all < 1) { across1 = 0; return off > 25 ? side * (walk * .4f * k) : want; } if (Mathf.Abs(s) > .8f * all) { across1 += dt; if (s > 0 || across1 > .45f) return want; return want - side * (s * Mathf.Clamp01((.9f - high) / .2f)); }
+            across1 = 0; Vector3 go = al * (Mathf.Sign(Vector3.Dot(want, al)) * all); return Vector3.Lerp(want, go, .75f) - side * (Mathf.Min(s, 0) * .25f) + side * (all * .6f * k);
+        }
+
+        // ---------------------------------------------------------------- up a trunk
+        /// <summary>Is there free air all the way from a to b? Bark has only one side for a ray, so both ways are looked along.</summary>
+        public static bool Before; /* for a test that compares: without the two checks of 0.33 */ static bool Clear(Vector3 a, Vector3 b) => Before || !Physics.Linecast(a, b, ~(1 << 2), QueryTriggerInteraction.Ignore) && !Physics.Linecast(b, a, ~(1 << 2), QueryTriggerInteraction.Ignore);
+        float foot; /// <summary>On the ground, walking up to a trunk: both hands on the bark in front of you, and up. Never round it or past it.</summary>
+        bool Foot(float dt)
+        {
+            Vector2 mv = Locked ? Vector2.zero : Pad.Move; if (Before || !Grounded || Holding || mount > 0 || mv.magnitude < .5f || !Woods.I || Ground != "litter" && (Up.y < .55f || transform.position.y > Woods.Floor(transform.position).y + 9) /* the roots are still the ground */) { foot = 0; return false; }
+            Vector3 f = Vector3.ProjectOnPlane(Fwd, Vector3.up).normalized, d = (f * mv.y + Vector3.Cross(Vector3.up, f) * mv.x).normalized, p = transform.position; Vector3 sd = Vector3.Cross(Vector3.up, d) * 3; if (!Bark(p + Vector3.up * 3.4f, d, 6.5f, out var h) && !Bark(p + Vector3.up * 3.4f + sd, d, 6.5f, out h) && !Bark(p + Vector3.up * 3.4f - sd, d, 6.5f, out h)) /* as wide as its shoulders */ { foot = 0; return false; } if ((foot += dt) < .12f) return false; Vector3 into = -Vector3.ProjectOnPlane(h.normal, Vector3.up).normalized;
+            for (float up = 9; up > 4; up -= 1.6f) { Vector3 o = p + Vector3.up * up; if (Clear(p + Vector3.up * 3.4f, o) && Bark(o, into, 13, out var g) && Clear(o, g.point + g.normal * .5f)) { h = g; break; } }
+            foot = 0; GoTo(h); across = true; Grounded = false; seat = null; Climbs++; return true;
+        }
+        bool Bark(Vector3 o, Vector3 d, float l, out RaycastHit h) => Physics.SphereCast(o, .5f, d, out h, l, mask, QueryTriggerInteraction.Ignore) && Name(h) != "litter" && h.normal.y < .75f && h.normal.y > -.5f && Vector3.Dot(h.normal, d) < -.35f && !h.collider.GetComponentInParent<Limber>() && h.collider.bounds.size.y > 12; public int Climbs { get; private set; }
 
         // ---------------------------------------------------------------- on a thin branch
         /// <summary>A thin branch is a path: you go along it and cannot slip off its side. At the thin end the feet step over to whatever is near enough.</summary>
@@ -57,18 +81,20 @@ namespace Prehistoric
         /// <summary>Where a limb meets the trunk, or over a bump: when pushing on brings you nowhere, the hands find the next bark and pull you over.</summary>
         void Clamber(float dt)
         {
-            Vector2 mv = Locked ? Vector2.zero : Pad.Move; if (!Grounded || Under || Holding || mount > 0 || mv.magnitude < .5f) { noGo = stuckT = 0; wasAt = transform.position; return; } if ((transform.position - wasAt).magnitude > 1.6f) { wasAt = transform.position; noGo = stuckT = 0; } if ((noGo += dt) < .22f) return; noGo = 0; bool hard = (stuckT += .22f) > .8f; /* nothing helped so far: reach further, and squeeze */
+            Vector2 mv = Locked ? Vector2.zero : Pad.Move; if (!Grounded || Under || Holding || mount > 0 || mv.magnitude < .5f) { noGo = stuckT = 0; wasAt = transform.position; return; } if ((transform.position - wasAt).magnitude > 1.6f) { wasAt = transform.position; noGo = stuckT = 0; } if ((noGo += dt) < .28f) return; noGo = 0; bool hard = (stuckT += .28f) > .8f; /* nothing helped so far: reach further, and squeeze */
             Vector3 f = Vector3.ProjectOnPlane(Fwd, Up).normalized, r = Vector3.Cross(Up, f), d = (f * mv.y + r * mv.x).normalized, p = transform.position; float look = Vector3.Dot(cam.transform.forward, Up); RaycastHit h;
-            bool Try(Vector3 o, Vector3 dir, float l, float more) { if (!Physics.SphereCast(o, .5f, dir, out h, l, mask, QueryTriggerInteraction.Ignore) || Vector3.Angle(h.normal, Up) < 12 && (h.point - p).magnitude < 2.5f) return false; if (more > 0) { Vector3 g = Vector3.ProjectOnPlane(Up * Mathf.Sign(look + .3f) + d * .3f, h.normal).normalized; if (Physics.SphereCast(h.point + g * more + h.normal * 2.5f, .5f, -h.normal, out var h2, 5, mask, QueryTriggerInteraction.Ignore) && Vector3.Angle(h2.normal, h.normal) < 60) h = h2; } if ((h.point - p).magnitude < 1.7f || !hard && Time.time - cameT < 4 && (h.point - cameFrom).magnitude < 2.6f /* not straight back again */ || Physics.CheckSphere(h.point + h.normal * 2.6f, hard ? .3f : .9f, mask, QueryTriggerInteraction.Ignore)) return false; cameFrom = p; cameT = Time.time; GoTo(h); across = true; Grounded = false; seat = null; Clambers++; return true; }
+            bool Try(Vector3 o, Vector3 dir, float l, float more) { if (!Clear(p + Up * 2.4f, o) /* never from inside the wood, or from behind it */) { h = default; return false; } if (!Physics.SphereCast(o, .5f, dir, out h, l, mask, QueryTriggerInteraction.Ignore) || Vector3.Angle(h.normal, Up) < 12 && (h.point - p).magnitude < 2.5f) return false; if (more > 0) { Vector3 g = Vector3.ProjectOnPlane(Up * Mathf.Sign(look + .3f) + d * .3f, h.normal).normalized; if (Physics.SphereCast(h.point + g * more + h.normal * 2.5f, .5f, -h.normal, out var h2, 5, mask, QueryTriggerInteraction.Ignore) && Vector3.Angle(h2.normal, h.normal) < 60) h = h2; } if ((h.point - p).magnitude < 1.7f || !hard && Time.time - cameT < 4 && (h.point - cameFrom).magnitude < 2.6f /* not straight back again */ || Physics.CheckSphere(h.point + h.normal * 2.6f, hard ? .3f : .9f, mask, QueryTriggerInteraction.Ignore) || !Way(p, h.point, h.normal)) return false; cameFrom = p; cameT = Time.time; GoTo(h); across = true; Grounded = false; seat = null; Clambers++; return true; }
             for (int s = 0; s < (hard ? 9 : 5); s++) { Vector3 e = Quaternion.AngleAxis((s + 1) / 2 * (s % 2 == 0 ? 24 : -24), Up) * d; if (hard && (Try(p + Up * 3, e, 11, 4) || Try(p + Up * 3, (e + Up * .8f).normalized, 11, 3))) return; if (Try(p + Up * 2.4f, e, 6.5f, 3) || Try(p + Up * 2.4f, e, 6.5f, 0) || Try(p + Up * 4.2f, e, 7.5f, 1.5f) || Try(p + Up * 3.2f + e * 4.5f, -Up, 9, 0) || Try(p - Up * 2.5f + e * 4.5f, -e, 6, 0)) return; }
             for (int s = 0; s < 3; s++) { Vector3 e = Quaternion.AngleAxis((s + 1) / 2 * (s % 2 == 0 ? 24 : -24), Up) * d; for (float w = 3.5f; w < 11; w += 1.5f) if (Try(p + Up * 4 + e * w, -Up, 15, 0)) return; } // a gap an arm can reach across
         }
+        /// <summary>The body can get there without going through anything: straight, or in a bow over an edge.</summary>
+        bool Way(Vector3 p, Vector3 q, Vector3 n) { Vector3 a = p + Up * 2.4f, b = q + n * 2.4f; if (Clear(a, b)) return true; Vector3 m = (a + b) / 2 + (Up + n).normalized * 4.5f; return Clear(a, m) && Clear(m, b); }
         void GoTo(RaycastHit h) => GoTo(h.collider.transform, h.point, h.normal);
         void GoTo(Transform t, Vector3 pt, Vector3 nn) { across = false; bow = (Up + nn).normalized; mount = 1; mFrom = transform.position; mOn = t; mTo = mOn.InverseTransformPoint(pt); mN = nn; Pulled?.Invoke(); }
 
         // ---------------------------------------------------------------- the hands
         /// <summary>Out on a thin branch, not only on the thick end of it.</summary>
-        public bool OnThin => Under && Under.Along(transform.position, out _) > .15f; static Transform TreeOf(Transform t) { while (t && t.parent && t.parent.name != "Trees") t = t.parent; return t; }
+        public bool OnThin => Under && Under.Along(transform.position, out _) > .15f; Transform kT; Vector3 kP, kN; float kTime = -9; /* the step over that was offered last: the eye wanders off the mark just as you press, and a leap into the air is not what you asked for */ void Keep(Transform t, Vector3 p, Vector3 n) { kT = t; kP = t.InverseTransformPoint(p); kN = n; kTime = Time.time; } static Transform TreeOf(Transform t) { while (t && t.parent && t.parent.name != "Trees") t = t.parent; return t; }
         /// <summary>The jump button would take you across to the limb of another tree you look at.</summary>
         public bool CanCross => Grounded && !Holding && mount <= 0 && HasSpot && !spotL && seat && SpotN.y > .5f && Ground != "litter" && (Under || TreeOf(spotT) != TreeOf(seat));
         /// <summary>The jump button would take you on to the thin branch you look at.</summary>
@@ -100,13 +126,13 @@ namespace Prehistoric
         protected override void Leap(Vector2 mv)
         {
             if (Holding) { Hang(); vel += Fwd * (9 * mv.y) + Vector3.up * 3; return; }
-            if (CanStep) { var c = spotT.GetComponentInChildren<CapsuleCollider>(); GoTo(c ? c.transform : spotT, Spot + Vector3.up * (c ? c.radius : .3f), Vector3.up); across = true; Grounded = false; seat = null; Under = null; return; } if (CanCross) { GoTo(spotT, Spot, SpotN); across = true; Grounded = false; seat = null; Under = null; return; } base.Leap(mv);
+            if (CanStep) { var c = spotT.GetComponentInChildren<CapsuleCollider>(); GoTo(c ? c.transform : spotT, Spot + Vector3.up * (c ? c.radius : .3f), Vector3.up); across = true; Grounded = false; seat = null; Under = null; return; } if (CanCross) { GoTo(spotT, Spot, SpotN); across = true; Grounded = false; seat = null; Under = null; return; } if (!Before && kT && Grounded && !Holding && Time.time - kTime < .45f && (kT.TransformPoint(kP) - transform.position).magnitude < 20) { GoTo(kT, kT.TransformPoint(kP), kN); kTime = -9; across = true; Grounded = false; seat = null; Under = null; return; } base.Leap(mv);
         }
 
         // ---------------------------------------------------------------- hanging and falling
         protected override void Fly(float dt)
         {
-            if (mount > 0) { mount -= dt / (across ? .42f : .62f); float u = 1 - Mathf.Clamp01(mount), a = Mathf.SmoothStep(0, 1, Mathf.Clamp01(u * 1.7f)), b = Mathf.SmoothStep(0, 1, Mathf.Clamp01(u * 1.7f - .7f)); Vector3 to = mOn ? mOn.TransformPoint(mTo) : mTo; transform.position = new Vector3(Mathf.Lerp(mFrom.x, to.x, b), Mathf.Lerp(mFrom.y, to.y + .8f, a) - .8f * b, Mathf.Lerp(mFrom.z, to.z, b)); if (across) { float s = Mathf.SmoothStep(0, 1, u); transform.position = Vector3.Lerp(mFrom, to, s) + bow * (Mathf.Sin(s * Mathf.PI) * 1.2f); } Up = Vector3.Slerp(Up, mN, 1 - Mathf.Exp(-dt * (across ? 11 : 8))); vel = Vector3.zero; Speed = 0; if (mount <= 0) { mount = 0; on = mOn; Catch(to, mN, "bark"); vel = Vector3.zero; } return; }
+            if (mount > 0) { mount -= dt / (across ? .42f : .62f); float u = 1 - Mathf.Clamp01(mount), a = Mathf.SmoothStep(0, 1, Mathf.Clamp01(u * 1.7f)), b = Mathf.SmoothStep(0, 1, Mathf.Clamp01(u * 1.7f - .7f)); Vector3 to = mOn ? mOn.TransformPoint(mTo) : mTo; transform.position = new Vector3(Mathf.Lerp(mFrom.x, to.x, b), Mathf.Lerp(mFrom.y, to.y + .8f, a) - .8f * b, Mathf.Lerp(mFrom.z, to.z, b)); if (across) { float s = Mathf.SmoothStep(0, 1, u); transform.position = Vector3.Lerp(mFrom, to, s) + bow * (Mathf.Sin(s * Mathf.PI) * 1.2f); } Turn(Quaternion.FromToRotation(Up, Vector3.Slerp(Up, mN, 1 - Mathf.Exp(-dt * (across ? 11 : 8))))); /* the way you face turns with you: into the trunk becomes up the trunk */ vel = Vector3.zero; Speed = 0; if (mount <= 0) { mount = 0; on = mOn; Catch(to, mN, "bark"); vel = Vector3.zero; } return; }
             if (!Holding) { base.Fly(dt); return; }
             air = 0; Vector2 mv = Locked ? Vector2.zero : Pad.Move; Up = Vector3.Slerp(Up, Vector3.up, 1 - Mathf.Exp(-dt * 5)); Vector3 up = Vector3.up * Chest, c = transform.position + up, f = Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up).normalized, r = Vector3.Cross(Vector3.up, f); int n = (hand[0].on ? 1 : 0) + (hand[1].on ? 1 : 0); float look = cam.transform.forward.y;
             bool pull = mv.y > .4f && look > .12f, down = mv.y < -.4f && look > .12f; Stamina = Mathf.Clamp01(Stamina - dt * (n == 2 ? .022f : .050f) * breath / Strength - (pull ? dt * .05f : 0)); if (Stamina <= 0) { LoseGrip(); return; }

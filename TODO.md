@@ -1,5 +1,14 @@
 # Active plan: Primal Legacy
 
+## Round 33 (version 0.33.0): what Dan found in 0.32.0 (2027-01-02)
+Dan played the early ape in VR (Quest 3, runs smoothly, text readable) and on the screen.
+- VR showed no gauges and half a menu: on a 4K screen only the top left part of the page reached the headset. The page is now as big as the window (`Core/Vr.cs`). ALWAYS test VR at 3840x2160 too (`local/vr/any.sh ... 3840 2160`).
+- Dan hates vignettes: none anywhere, and no comfort settings unless switched on (new keys vrTurnSteps, vrDarkRing).
+- Messages (`Core/Words.cs`, `Game/Messages.cs`): stay until read, close with the right stick (Tab), cards wait for A, and everything can be read again on the pause page (X, E). Test: `-words <dir> [-wordsIn Ape,Rex]`.
+- Climbing: pushing at a trunk from the ground goes up it in every climbing chapter (`Climber.Trunk`, `Ape.Foot`); nobody goes through wood (`Ape.Clear`); a limb no longer turns under you, because the feet land exactly where the step goes (`Exact`); no fall where two limbs touch (`Climber.Hold`); pressing A a moment after the mark is gone still steps over (`Ape.Keep`).
+- Tests: `-feet` with any climbing chapter (trunks and limbs, before and now), `-chapter ape -part foot|steady|trees [-compare] [-falls]`.
+- Early ape: fruit bigger, ripe red, the nearest one you need is always marked; clearer goals.
+
 ## Round 32 (version 0.32.0): VR, first version (2027-01-01)
 Dan has a Quest 3 and streams from the PC (Virtual Desktop). Tested ONLY with Unity's pretend headset, never in a real one.
 - On the title page Start (key V) goes into the headset and back; it never starts by itself. Everything is in `Core/Vr.cs` (`VrPageStart`, `VrPageEnd`, `Resources/Vr/`). The chapters know nothing of it: their camera is where the head is, and looking with the head turns the animal. The text and bars that `Paint` draws go onto a sheet in front of the eyes.

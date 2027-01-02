@@ -20,7 +20,7 @@ namespace Prehistoric
 
         // ---- keeping your feet on a limb: it is round, so walking a little off line used to carry you round its side, and the view and the steering turned with you
         /// <summary>The help on limbs; off only in a test that compares.</summary>
-        public static bool Steady = true, Tracing; public static string Trace = "", Ask = ""; /* for tests: what the feet did last */ protected virtual bool Balances => true; public bool OnLimb { get; private set; } Vector3 axis, top; Vector3 endAt; float landT, edgeT, freeT, sideT; readonly Vector3[] around = new Vector3[9];
+        public static bool Steady = true, Tracing; public static string Trace = "", Ask = ""; /* for tests: what the feet did last */ protected virtual bool Balances => true; protected virtual bool Exact => !Inexact; public static bool Inexact; /* for a test that compares */ public Vector3 Axis => axis; public Vector3 Top => top; public float Size1 => S; public bool OnLimb { get; protected set; } protected Vector3 axis, top; Vector3 endAt; float landT, edgeT, freeT, sideT; readonly Vector3[] around = new Vector3[9];
         void FeelLimb()
         {   // the way the bark curves under and beside the feet gives the direction of the limb
             Vector3 u = Vector3.ProjectOnPlane(Fwd, Up).normalized; if (u.sqrMagnitude < .5f) { OnLimb = false; return; } Vector3 v = Vector3.Cross(Up, u); int n = 0; Vector3 o = transform.position + Up * (1.3f * S); float mu = 0, mv = 0;
@@ -32,9 +32,25 @@ namespace Prehistoric
             }
             OnLimb = Mathf.Abs(axis.y) < .72f; top = Vector3.ProjectOnPlane(Vector3.up, axis).normalized;
         }
-        protected Vector3 Balance(Vector3 want, float dt)
+        float low, mountT; bool takes; Vector3 mountN; /// <summary>Walking at a trunk from the ground: up it, not along a root or round the side.</summary>
+        bool Trunk(ref Vector3 want, float dt)
         {
-            landT -= dt; freeT -= dt; if (!Steady || !Balances) { OnLimb = false; return want; } FeelLimb(); if (!OnLimb) return want; Vector3 side = Vector3.Cross(axis, Up).normalized; if (Vector3.Dot(side, top) < 0) side = -side; float s = Vector3.Dot(want, side), all = want.magnitude, high = Vector3.Dot(Up, top), off = Vector3.Angle(Up, top);
+            takes = false; low = Ground == "litter" ? 0 : low + dt; Vector2 mv = Locked ? Vector2.zero : Pad.Move; if (mv.y < .5f || Mathf.Abs(mv.x) > .6f || low > 2.2f || Pad.Look.magnitude > 2.5f) { mountT = 0; return false; }
+            if (mountT <= 0)
+            {
+                if (low > 1.2f) return false; Vector3 d = new Vector3(Fwd.x, 0, Fwd.z), o = transform.position + Vector3.up * (1.5f * S); if (d.magnitude < .4f) return false; d.Normalize(); if (!Physics.Raycast(o, d, out var h, 3.2f * S, mask, QueryTriggerInteraction.Ignore) || Name(h) == "litter" || Mathf.Abs(h.normal.y) > .6f || Vector3.Dot(h.normal, d) > -.25f) return false;
+                if (!Physics.Raycast(o + Vector3.up * (7 * S), d, out var h2, h.distance + 5 * S, mask, QueryTriggerInteraction.Ignore) || Name(h2) == "litter") return false; mountT = 1.3f; Vector3 n = h.normal + h2.normal; n.y = 0; mountN = n.normalized;
+            }
+            Vector3 o3 = transform.position + Up * (.5f * S) + Vector3.up * (1.1f * S); if (this is not Glider && Up.y > .5f && Physics.Raycast(o3, -mountN, out var b, 2.1f * S, mask, QueryTriggerInteraction.Ignore) && Name(b) != "litter" && b.normal.y < .6f)
+            {   // the bark is in reach: paws on it, a little above the ground, so that the corner at the foot of the tree cannot hold you
+                Turn(Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(Up, b.normal), 1 - Mathf.Exp(-dt * 16))); transform.position = Vector3.MoveTowards(transform.position, b.point, 12 * S * dt); takes = true; if (Up.y <= .5f) { transform.position = b.point; Ground = "bark"; }
+                want = Vector3.zero; vel = Vector3.ProjectOnPlane(Vector3.up, Up).normalized * walk * .5f; return true;
+            }
+            mountT -= dt; if (Up.y < .25f) mountT -= dt * 2; float a = want.magnitude; Vector3 go = Vector3.ProjectOnPlane(Up.y > .6f ? -mountN + Vector3.up * .6f : Vector3.up - mountN * .2f, Up).normalized; Fwd = Vector3.Slerp(Fwd, go, 1 - Mathf.Exp(-dt * 9)); Fwd = Vector3.ProjectOnPlane(Fwd, smoothUp).normalized; want = go * a; return true;
+        }
+        protected virtual Vector3 Balance(Vector3 want, float dt)
+        {
+            landT -= dt; freeT -= dt; if (!Steady || !Balances) { OnLimb = false; return want; } if (!Inexact) { if (Trunk(ref want, dt)) { OnLimb = false; return want; } if (Ground == "litter") { OnLimb = false; return want; } /* a root or a bump in the ground is not a limb */ } FeelLimb(); if (!OnLimb) return want; Vector3 side = Vector3.Cross(axis, Up).normalized; if (Vector3.Dot(side, top) < 0) side = -side; float s = Vector3.Dot(want, side), all = want.magnitude, high = Vector3.Dot(Up, top), off = Vector3.Angle(Up, top);
             if (high < .1f) return want - side * Mathf.Min(s, 0) + side * walk; // hanging on below: up again, whatever the stick says
             if (all > 1 && Mathf.Abs(s) > .8f * all)
             {   // across the limb: over its shoulder only when you keep pushing, and never underneath
@@ -85,7 +101,7 @@ namespace Prehistoric
             {
                 Vector3 f = Vector3.ProjectOnPlane(Fwd, Up).normalized, r = Vector3.Cross(Up, f); float steep = Mathf.Clamp01(Up.y * .5f + .5f); Vector3 want = (f * mv.y + r * mv.x) * (Running ? run : walk) * Mathf.Lerp(grip ? .92f : .62f, 1, steep);
                 Vector3 asked = want; want = Balance(want, dt); if (Tracing) Ask = $"asked {asked:0.0} got {want:0.0} vel {vel:0.0}"; vel = Vector3.MoveTowards(vel, want, (want.sqrMagnitude > vel.sqrMagnitude ? 95 : 130) * dt); vel = Vector3.ProjectOnPlane(vel, Up); Speed = vel.magnitude;
-                if (!Locked && Pad.Jump && !Frozen) { Leap(mv); }
+                if (!Locked && Pad.Jump && !Frozen) { Leap(mv); } else if (takes) { }
                 else { float left = Speed * dt; int n = Mathf.Clamp(Mathf.CeilToInt(left / (.22f * S)), 1, 8); for (int i = 0; i < n && Grounded; i++) Crawl(dt / n); }
             }
             else Fly(dt);
@@ -104,11 +120,24 @@ namespace Prehistoric
             }
             if (len > 1e-5f && AtEnd(dir, dt)) { if (Tracing) Trace = $"end {edgeT:0.00}"; vel = Vector3.zero; if (Cast(p + Up * (Tall * S), -Up, (Tall + .9f) * S, out var stay)) Settle(stay, dt); return; } if (freeT <= 0 && edgeT > 0) edgeT = len > 1e-5f && (p - endAt).magnitude < .9f * S ? edgeT + dt /* still pushing at the same place: on rough bark the end is only felt now and then */ : Mathf.Max(0, edgeT - dt * .5f);
             Vector3 np = p + step;
-            if (Cast(np + Up * (Tall * S), -Up, (Tall + .9f) * S, out var h) && Vector3.Angle(Up, h.normal) < 80) { if (Tracing) Trace = $"step {len:0.00} landed {Vector3.Dot(h.point - p, dir):0.00} ahead, bark {Vector3.Angle(Up, h.normal):0}, on limb {OnLimb} axis {axis:0.0} speed {Speed:0.0}"; Settle(h, dt); return; }
+            if (Cast(np + Up * (Tall * S), -Up, (Tall + .9f) * S, out var h) && Vector3.Angle(Up, h.normal) < 80) { if (OnLimb && Exact && Physics.Raycast(np + Up * (Tall * S), -Up, out var g, (Tall + .9f) * S, mask, QueryTriggerInteraction.Ignore) && (g.point - h.point).sqrMagnitude < R * R * 2) h = g; /* the ball touches a round limb a little to one side of where the step went: every step back to the top was lost that way */ if (Tracing) Trace = $"step {len:0.00} landed {Vector3.Dot(h.point - p, dir):0.00} ahead, bark {Vector3.Angle(Up, h.normal):0}, on limb {OnLimb} axis {axis:0.0} speed {Speed:0.0}"; Settle(h, dt); return; }
             // over an edge: reach round and hold the far side
             for (int i = 1; i <= 3; i++) if (Cast(np - Up * (.35f * S * i) + dir * (.35f * S), -dir, 1.6f * S, out h)) { var q = Quaternion.FromToRotation(Up, h.normal); if (Tracing) Trace = "round the edge"; Turn(q); transform.position = h.point; on = h.collider.transform; Ground = Name(h); return; }
             if (Cast(p + Up * (Tall * S), -Up, (Tall + 1.4f) * S, out h)) { if (Tracing) Trace = "back"; Settle(h, dt); vel *= .5f; return; }
+            if (!Inexact && Hold(p)) { if (Tracing) Trace = "held on"; vel *= .5f; return; }
             Grounded = false; air = 0;
+        }
+        /// <summary>No bark where the next step should be, often in a fork where two limbs touch. Nobody lets go of a tree for that: take the nearest bark round about instead of falling.</summary>
+        bool Hold(Vector3 p)
+        {
+            if (Ground == "litter") return false; float near = 1e9f; RaycastHit best = default; Vector3 a = Vector3.Cross(Up, Mathf.Abs(Up.y) < .9f ? Vector3.up : Vector3.right).normalized, b = Vector3.Cross(Up, a);
+            foreach (float high in new[] { .25f, .8f, 1.5f })
+            {
+                Vector3 o = p + Up * (high * S); if (Physics.Linecast(p + Up * (.1f * S), o, mask, QueryTriggerInteraction.Ignore)) break;
+                for (int i = 0; i < 26; i++) { float y = i < 2 ? (i == 0 ? -1 : 1) : ((i - 2) / 8 - 1) * .7f, t = i * Mathf.PI / 4; Vector3 d = i < 2 ? Up * y : (Up * y + (a * Mathf.Cos(t) + b * Mathf.Sin(t)) * Mathf.Sqrt(1 - y * y)).normalized; if (Physics.Raycast(o, d, out var h, 3.2f * S, mask, QueryTriggerInteraction.Ignore) && Name(h) != "litter" && Vector3.Dot(h.normal, d) < -.15f && h.distance < near) { near = h.distance; best = h; } }
+                if (near < 1e8f) break;
+            }
+            if (near > 1e8f) return false; Turn(Quaternion.FromToRotation(Up, best.normal)); transform.position = best.point; on = best.collider.transform; Ground = Name(best); return true;
         }
         void Settle(RaycastHit h, float dt)
         {

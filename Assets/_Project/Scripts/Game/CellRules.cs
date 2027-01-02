@@ -24,7 +24,7 @@ namespace Prehistoric
         /// <summary>Everything as the save says.</summary>
         public void Setup() { Drop.I.era = D.stage == 2 ? 1 : 0; Drop.I.Apply(); P.strong = D.stage > 0; P.collars = D.stage == 2; P.own.bits.Clear(); if (D.stage > 0) for (int i = 0; i < (D.stage == 2 ? 3 : 1); i++) P.own.Add(new Vector3(i == 1 ? .66f : -.62f + i * .1f, -.36f + i * .06f, .70f - i * .08f) * .6f, .05f, Inside[2]); P.SetCells(D.cells, false); hunter.Away(D.stage == 2 ? 16 : 10); }
         public string Aim() => D.stage == 0 ? Seeking ? "Something red is moving out there. Swallow it." : "Swim into the small ones and swallow them." : Ready ? D.stage == 1 ? "You are big enough to split in two." : "Split again, and hold on." : D.stage == 1 ? "Eat until you are big enough to split in two." : TooBig ? "One more time." : "Eat enough to feed all your cells.";
-        void Say(string s) { Note = s; NoteT = 6; }
+        void Say(string s) { Note = s; NoteT = 6; Words.Say(s, 6); }
         public void Hunted() { met = true; Say($"A hunter has felt you. Swim away{(P.strong ? $", dash with {Pad.N("A", "Space")}," : "")} or hold still while it is far"); Sfx.Play("engulfer_near", .8f); P.Shake = .3f; Buzz(.3f, .1f, .3f); }
         public void Bulged() { Sfx.At("engulfer_reach", hunter.At, .9f, 60); P.Shake = .2f; }
         public void Caught() { Pulls = 0; HurtT = .6f; P.Shake = .8f; Sfx.Play("engulf", .9f); Buzz(.7f, .4f, .4f); }
@@ -62,7 +62,7 @@ namespace Prehistoric
         {
             if (Guide.Over(Paused)) return; if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused && !Scene) Save(); } if (Paused) { if (Pad.Quit) { Paused = false; Chapters.Open(null); } return; }
             float dt = Time.deltaTime; NoteT -= dt; HurtT -= dt * 1.2f; hurtWait -= dt; if (rumble > 0 && (rumble -= dt) <= 0) Pad.Rumble(0, 0); Sounds(dt); if (Ending) { End(dt); return; }
-            if (!Scene && Card != null && (cardT -= dt) < 0) { Card = null; if (Dead) Again(); } Black = Mathf.MoveTowards(Black, black || Dead && cardT < 4.2f ? 1 : 0, dt * .9f); if (Dead) { hunter.Tick(dt, 30, 50); return; }
+            if (!Scene && Card != null && (cardT = Words.Hold(Card, cardT, dt, Dead)) < 0) { Card = null; if (Dead) Again(); } Black = Mathf.MoveTowards(Black, black || Dead && cardT < 4.2f ? 1 : 0, dt * .9f); if (Dead) { hunter.Tick(dt, 30, 50); return; }
             Prompt = null; if (Scene) { if (hunter.State == Engulfer.S.Stage || hunter.State == Engulfer.S.Drift) hunter.Tick(dt, 1e5f, 1e6f); return; }
             bugs.Red(Seeking); if (hunter.Here || D.stage == 1 && D.meals >= 3 || D.stage == 2) hunter.Tick(dt, TooBig ? 14 : 24, TooBig ? 22 : 38); D.health = Mathf.Min(1, D.health + dt * .012f);
             string x = Pad.N("X", "E"), a = Pad.N("A", "Space"); if (P.Held) { Splitting = 0; Prompt = $"{a}  {a}  {a}   Tear yourself loose!"; if (Pad.Jump) { Pulls++; P.Shake = .5f; Sfx.Play("cell_arm", .7f, .2f); Buzz(.5f, .5f, .15f); if (Pulls >= Need3) { hunter.Torn(); D.torn++; D.health -= .3f; HurtT = 1; Sfx.Play("cell_free", .9f); if (D.health <= .02f) Swallowed(); else Say("You are loose, but you left a piece of yourself behind."); } } return; }
@@ -80,7 +80,7 @@ namespace Prehistoric
         }
         float blackEnd; void End(float dt)
         {
-            Prompt = null; P.Out = Mathf.MoveTowards(P.Out, 1, dt / 5); if (P.Out >= 1 && P.Cells < 32) P.SetCells(32, true); Black = Mathf.MoveTowards(Black, reel.Count == 0 && cardT < 1.5f ? 1 : 0, dt * .5f); if (P.Out < .6f) return; if ((cardT -= dt) > 0) return; if (reel.Count > 0) { var (s, t) = reel.Dequeue(); Card = s; cardT = t; return; } if (Black < .98f) { Card = null; return; }
+            Prompt = null; P.Out = Mathf.MoveTowards(P.Out, 1, dt / 5); if (P.Out >= 1 && P.Cells < 32) P.SetCells(32, true); Black = Mathf.MoveTowards(Black, reel.Count == 0 && cardT < 1.5f ? 1 : 0, dt * .5f); if (P.Out < .6f) return; if ((cardT = Words.Reel(Card, cardT, dt)) > 0) return; if (reel.Count > 0) { var (s, t) = reel.Dequeue(); Card = s; cardT = t; return; } if (Black < .98f) { Card = null; return; }
             if (!Summary) { Summary = true; Sfx.Play("grown", .8f); Card = $"END OF THE FIRST CHAPTER\n \nThat one cell swallowed another and kept it is well supported: the small engines in your own cells\nstill carry their own bacterial genes. When it happened is not sure, perhaps 1.5 to 2 billion years ago.\nAnimals may have begun some 800 million years ago; that is an estimate, there are no fossils of it.\nIn a laboratory, single-celled algae kept with a hunter have begun to live in clumps.\nThe hunter here, and your sister, are made up.\n \n{Pad.N("A", "Space")}   On to the next chapter, almost 300 million years later"; return; }
             if (Pad.Jump) Chapters.Open("Dawn");
         }

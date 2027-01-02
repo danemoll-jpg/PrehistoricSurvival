@@ -33,7 +33,7 @@ namespace Prehistoric
         }
         public string Aim() => WithMother ? "Stay close to your mother." : D.strength >= Grown ? "You are full grown. Cross the wide water and find others of your kind." : "Eat until you are full grown. The best fruit lies further down the stream.";
         void Home() { var h = V.pools[D.at]; P.Place(h.hide - Vector3.up * 2.3f, h.hideDir * (WithMother ? -1 : 1)); Air = 1; }
-        void Say(string s, float t = 6) { Note = s; NoteT = t; } public void Tell(string s) => Say(s);
+        void Say(string s, float t = 6) { Note = s; NoteT = t; Words.Say(s, t); } public void Tell(string s) => Say(s);
         // ---------------------------------------------------------------- what the hunters do
         public void Circling() { Say("An eagle above the trees! Get under water, or in among the tall ferns."); Pad.Rumble(.2f, .2f); rumble = .3f; }
         public void Diving() { Say("It is coming down! Under water, or jump at the last moment!", 3); P.Shake = .2f; Pad.Rumble(.5f, .3f); rumble = .3f; }
@@ -52,7 +52,7 @@ namespace Prehistoric
         {
             if (Guide.Over(Paused)) return; if (Pad.Pause && !Dead) { Paused = !Paused; Time.timeScale = Paused ? 0 : 1; AudioListener.pause = Paused; if (Paused) Save(); } if (Paused) { if (Pad.Quit) { Paused = false; Chapters.Open(null); } return; }
             float dt = Time.deltaTime; NoteT -= dt; HurtT -= dt * 1.2f; hurtWait -= dt; splash -= dt; bite -= dt; if (rumble > 0 && (rumble -= dt) <= 0) Pad.Rumble(0, 0); Sounds(dt);
-            if (Ending) { End(dt); return; } if (Card != null && (cardT -= dt) < 0) { Card = null; if (Dead) Again(); } Black = Mathf.MoveTowards(Black, Dead && cardT < 5 || Resting && restT > .3f || Later && laterT < 0 ? 1 : 0, dt * .8f); if (Dead) return; if (Resting) { Rest(dt); return; } if (Later) { Year(dt); return; }
+            if (Ending) { End(dt); return; } if (Card != null && (cardT = Words.Hold(Card, cardT, dt, Dead)) < 0) { Card = null; if (Dead) Again(); } Black = Mathf.MoveTowards(Black, Dead && cardT < 5 || Resting && restT > .3f || Later && laterT < 0 ? 1 : 0, dt * .8f); if (Dead) return; if (Resting) { Rest(dt); return; } if (Later) { Year(dt); return; }
             if (Daylight.I.day > D.day) { if (WithMother) { Daylight.I.day = D.day; Daylight.I.hour = 23.9f; } else { D.day = Daylight.I.day; Fresh(); } }
             D.food = Mathf.Max(0, D.food - dt * (P.Running ? 2.2f : P.Speed > 1 ? 1.25f : .8f) / 430f); if (D.food <= 0) Drain(dt / 70f, "You starved."); Breath(dt); if (D.food > .3f && Air > .1f) D.health = Mathf.Min(1, D.health + dt * (Hidden ? .03f : .010f));
             int pool = Pool; if (pool > D.at && V.Depth(P.Feet) > 1) { D.at = pool; Say(pool == 3 ? "The wide water. There are others of your kind on the far side." : "Another pool, with a hollow trunk to rest in."); Sfx.Play("grown", .6f); Save(); }
@@ -116,7 +116,7 @@ namespace Prehistoric
         }
         void End(float dt)
         {
-            Black = Mathf.MoveTowards(Black, 1, dt * .35f); Prompt = null; if (Black < .9f) return; if ((cardT -= dt) > 0) return; if (reel.Count > 0) { var (s, t) = reel.Dequeue(); Card = s; cardT = t; return; }
+            Black = Mathf.MoveTowards(Black, 1, dt * .35f); Prompt = null; if (Black < .9f) return; if ((cardT = Words.Reel(Card, cardT, dt)) > 0) return; if (reel.Count > 0) { var (s, t) = reel.Dequeue(); Card = s; cardT = t; return; }
             if (!Summary) { Card = null; if (!Choosing) { Choosing = true; OfferAt = 0; } int d = Pad.Pick + Pad.Flick; if (d != 0) { OfferAt = (OfferAt + (d > 0 ? 1 : -1) + Gifts.Length) % Gifts.Length; Sfx.Play("pickup", .4f); } if (Pad.Use || Pad.Jump) { Chapters.KeepSea(OfferAt); Choosing = false; Summary = true; Sfx.Play("grown", .8f); Card = $"END OF THE INDOHYUS CHAPTER\n \nPassed on to the animals of the sea: {Gifts[OfferAt].name.ToLower()}.\n \nIndohyus was found in Kashmir. Its ear bones are like a whale's, and its heavy bones are those of a wader.\nThat it fled into the water is what its discoverers think; a small deer of Africa does so today.\nThe walking whale Ambulocetus lived at about the same time, a few hundred kilometres away.\nThat they met, the eagle, and the mother's lessons are liberties.\n \n{Pad.N("A", "Space")}   Back to the chapters"; } return; }
             if (Pad.Jump) Chapters.Open(null);
         }
